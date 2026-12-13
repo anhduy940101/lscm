@@ -100,8 +100,8 @@
 <body>
 <header>
   <h1>Course Management System – Logistics &amp; Supply Chain Management</h1>
-  <p>Course syllabi for 2026 and later years: CLO – PLO – PI alignment, revision flags, and change requests (BM10 / BM11) under QT-CNCT08/25/HSU ver3.</p>
-  <nav class="topnav"><button class="tn on" data-view="courses">Courses &amp; alignment</button><button class="tn" data-view="forms">Change requests (BM10 / BM11)</button></nav>
+  <p>Course syllabi for 2026 and later years: CLO – PLO – PI alignment, revision flags, change requests (BM10 / BM11) under QT-CNCT08/25/HSU ver3, HD–F rubrics, and sending course packs to lecturers.</p>
+  <nav class="topnav"><button class="tn on" data-view="courses">Courses &amp; alignment</button><button class="tn" data-view="forms">Change requests (BM10 / BM11)</button><button class="tn" data-view="rubrics">Rubrics (HD – F)</button><button class="tn" data-view="send">Send to lecturers</button></nav>
 </header>
 <main>
   <div class="err" id="err"></div>
@@ -209,6 +209,9 @@
     </ul>
   </section>
   </div>
+
+  <div id="viewRubrics" class="hidden"></div>
+  <div id="viewSend" class="hidden"></div>
 </main>
 <footer>Course Management System · Logistics and Supply Chain Management Programme · Faculty of Logistics – International Trade, Hoa Sen University</footer>
 <div id="printArea"></div>
@@ -221,17 +224,20 @@
 <script src="preview.js"></script>
 <script src="app.js"></script>
 <script src="cms.js"></script>
+<script src="rubrics.js"></script>
+<script src="send.js"></script>
 <script>
   (function () {
     function go(v) {
       document.querySelectorAll('.tn').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
-      document.getElementById('viewCourses').classList.toggle('hidden', v !== 'courses');
-      document.getElementById('viewForms').classList.toggle('hidden', v !== 'forms');
+      var V = { courses: 'viewCourses', forms: 'viewForms', rubrics: 'viewRubrics', send: 'viewSend' };
+      Object.keys(V).forEach(function (k) { document.getElementById(V[k]).classList.toggle('hidden', v !== k); });
       window.scrollTo(0, 0);
     }
     window.CMS_GOTO = go;
     document.querySelectorAll('.tn').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.view); }); });
     window.CMS.init();
+    try { window.Rubrics.init(); window.Sender.init(); } catch (e) { console.error(e); }
   })();
 </script>
 </body>
