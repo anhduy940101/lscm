@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSCM Syllabi – Course update / adjustment requests (BM10/BM11)</title>
+<meta name="claude:search" content="A working tool that compares a signed university course outline (Word .docx) with its revised version, section by section. It decides whether a BM10 update request or a BM11 adjustment request is needed and shows the official form filled in for editing, printing and download, with a batch list for BM25. English interface; the forms themselves stay in Vietnamese.">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff; --accent:#0b5cad; --ok:#1d7a46; --warn:#a15c00; --bm10:#6b3fa0; --bm11:#0b5cad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#0f2a4a; color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:20px; font-weight:600; }
+  header p { margin:4px 0 0; color:#c9d6e8; font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  h2 .n { display:inline-block; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; text-align:center; font-size:13px; line-height:24px; margin-right:8px; }
+  .hint { color:var(--muted); font-size:13px; }
+  .drops { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:18px; text-align:center; cursor:pointer; transition:.15s; background:#fbfcfd; }
+  .drop:hover, .drop.over { border-color:var(--accent); background:#f1f6fc; }
+  .drop.done { border-style:solid; border-color:var(--ok); background:#f2faf5; }
+  .drop b { display:block; margin-bottom:4px; }
+  .drop .file { font-size:13px; color:var(--ok); margin-top:6px; word-break:break-all; }
+  input[type=file] { display:none; }
+  .banner { border-radius:10px; padding:14px 18px; color:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .banner.BM10 { background:var(--bm10); } .banner.BM11 { background:var(--bm11); } .banner.NONE { background:var(--ok); }
+  .banner .big { font-size:22px; font-weight:700; white-space:nowrap; }
+  .banner .why { flex:1; min-width:260px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; font-weight:600; }
+  .pill.ch { background:#fde8c8; color:var(--warn); } .pill.same { background:#e2f3e8; color:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  th { background:#f0f3f7; font-weight:600; }
+  td.small { white-space:nowrap; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 14px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:3px; }
+  input[type=text], select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  textarea { min-height:70px; resize:vertical; }
+  .row-edit textarea { min-height:60px; font-size:13px; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  button { font:inherit; border:0; border-radius:7px; padding:9px 16px; cursor:pointer; background:var(--accent); color:#fff; font-weight:600; }
+  button.sec { background:#e8edf4; color:var(--ink); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .err { background:#fdecec; color:#9b1c1c; border:1px solid #f5c2c2; border-radius:8px; padding:10px 14px; margin-bottom:14px; display:none; }
+  .hidden { display:none; }
+  details summary { cursor:pointer; color:var(--accent); font-size:14px; margin-top:6px; }
+  .rules li { margin-bottom:4px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+  #previewWrap { background:#e9edf2; border-radius:10px; padding:16px; overflow-x:auto; margin-top:10px; }
+  #previewBox .sheet { box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  #previewBox .ed:hover, #previewBox td.ed:hover { background:#fffbe6; outline:1px dashed #c9a400; }
+  #previewBox .ed:focus { background:#fff7cc; outline:none; }
+  #printArea { display:none; }
+  @media print {
+    body > *:not(#printArea) { display:none !important; }
+    #printArea { display:block; }
+    #printArea .sheet { box-shadow:none; padding:0; max-width:none; }
+    @page { size:A4; margin:15mm; }
+  }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .tab { background:#e8edf4; color:var(--ink); }
+  .tab.on { background:var(--accent); color:#fff; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; }
+  .badge.BM10 { background:var(--bm10); } .badge.BM11 { background:var(--bm11); } .badge.NONE { background:var(--ok); } .badge.ERR { background:#9b1c1c; }
+  .warn { color:var(--warn); font-size:12.5px; }
+  tr.sel td { background:#eef4fb; }
+  .scroll { overflow-x:auto; }
+  @media (max-width:700px) { .drops { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>LSCM Syllabi – Course update / adjustment requests (BM10 / BM11)</h1>
+  <p>Compare the signed course syllabus (ĐCHP) with the revised one → the tool picks BM10 (update) or BM11 (adjustment) under QT-CNCT08/25/HSU ver3, then you can preview, edit, print or download the form.</p>
+</header>
+<main>
+  <div class="err" id="err"></div>
+
+  <nav class="tabs">
+    <button class="tab on" data-mode="batch">Many courses</button>
+    <button class="tab" data-mode="single">One course</button>
+  </nav>
+
+  <section class="card" id="batchCard">
+    <h2><span class="n">1</span>Upload syllabi (.docx) <span class="hint">· Drop many files at once; pairs are matched by course code</span></h2>
+    <div class="drops">
+      <div class="drop" id="dropOldB"><b>Signed syllabi (old versions)</b><span class="hint">Drag and drop, or click to choose several files</span><div class="file" id="nameOldB"></div><input type="file" id="fileOldB" accept=".docx" multiple></div>
+      <div class="drop" id="dropNewB"><b>Revised syllabi (new versions)</b><span class="hint">Drag and drop, or click to choose several files</span><div class="file" id="nameNewB"></div><input type="file" id="fileNewB" accept=".docx" multiple></div>
+    </div>
+    <div class="btns" style="margin-top:12px"><button class="sec" id="btnBlank10">⬇ Blank BM10</button><button class="sec" id="btnBlank11">⬇ Blank BM11</button></div>
+    <p class="hint">Files are processed in your browser and never uploaded. Scanned PDFs cannot be read yet: use the Word file that was signed.</p>
+    <div id="batchStatus" class="hint"></div>
+    <div id="batchBox"></div>
+    <div class="btns hidden" id="batchBtns">
+      <button id="btnZip">⬇ Download all filled forms + BM25 (.zip)</button>
+      <button class="sec" id="btnBatchCSV">⬇ Summary table (.csv)</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="singleCard">
+    <h2><span class="n">1</span>Upload both versions of the syllabus (.docx)</h2>
+    <div class="drops">
+      <div class="drop" id="dropOld"><b>Signed syllabus (old version)</b><span class="hint">Drag and drop, or click to choose</span><div class="file" id="nameOld"></div><input type="file" id="fileOld" accept=".docx"></div>
+      <div class="drop" id="dropNew"><b>Revised syllabus (new version)</b><span class="hint">Drag and drop, or click to choose</span><div class="file" id="nameNew"></div><input type="file" id="fileNew" accept=".docx"></div>
+    </div>
+    <p class="hint">Files are processed in your browser and never uploaded.</p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card" style="padding:0;border:0;background:none">
+      <div class="banner" id="banner"><div class="big" id="decision"></div><div class="why" id="reason"></div></div>
+      <div id="warnBox"></div>
+    </div>
+
+    <section class="card">
+      <h2><span class="n">2</span>What changed</h2>
+      <div id="cloBox"></div>
+      <h3 style="font-size:14px;margin:16px 0 8px">Changed items covered by the form</h3>
+      <div id="areasBox"></div>
+      <div id="otherBox"></div>
+    </section>
+
+    <section class="card" id="formCard">
+      <h2><span class="n">3</span>Form preview <span class="hint">· Laid out like the official form (in Vietnamese). Click any text to edit, then print or download.</span></h2>
+      <div class="grid noprint">
+        <div><label>Form</label><select id="form"><option value="BM10">BM10 – Course update request</option><option value="BM11">BM11 – Course adjustment request</option></select></div>
+        <div><label>&nbsp;</label><label style="color:var(--ink);font-size:14px"><input type="checkbox" id="isGDCT" checked> Proposer is the Programme Director (send to the QA office, P.KT-ĐBCL)</label></div>
+      </div>
+      <div class="btns noprint">
+        <button id="btnPrint">🖨 Print form</button>
+        <button class="sec" id="btnDownload">⬇ Download Word (.docx)</button>
+        <button class="sec" id="btnPrintFile">⬇ Print file (.html)</button>
+        <button class="sec" id="btnReset">↺ Refill from comparison</button>
+        <button class="sec" id="btnBM25">＋ Add to BM25 list</button>
+        <button class="sec" id="btnCopy">Copy summary (for Notion)</button>
+      </div>
+      <p class="hint noprint" id="copied"></p>
+      <div id="previewWrap"><div id="previewBox"></div></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span>BM25 list for this round <span class="hint">· Adjusted / updated syllabi</span></h2>
+      <div id="bm25Box" class="hint">No courses yet.</div>
+      <div class="btns"><button class="sec" id="btnCSV">⬇ Export BM25 (.csv, opens in Excel)</button><button class="sec" id="btnClear">Clear list</button></div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h2>Rules used</h2>
+    <ul class="rules hint">
+      <li><b>BM10 – Course update request:</b> course objectives or learning outcomes change by 50% or more (counting COs/CLOs whose wording or PLO mapping changed, or that were added or removed).</li>
+      <li><b>BM11 – Course adjustment request:</b> smaller changes: COs/CLOs under 50%, materials, number and weights of assessments, assessment methods, assessment description, teaching schedule, credits, periods, prerequisites, course code, typos.</li>
+      <li><b>No form needed:</b> formatting only (font, spacing, indentation, tables) or changes in sections not covered by the forms.</li>
+      <li><b>Addressee (Kính gửi):</b> the Programme Director who manages the course; if the proposer is the Programme Director, send it to the Testing and Quality Assurance Office. Each round goes with a BM25 list.</li>
+      <li>Results are suggestions: always check the rows before signing.</li>
+    </ul>
+  </section>
+</main>
+<footer>LSCM Syllabi Management · Logistics and Supply Chain Management Programme · Faculty of Logistics – International Trade, Hoa Sen University</footer>
+<div id="printArea"></div>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="templates.js"></script>
+<script src="engine.js"></script>
+<script src="preview.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
