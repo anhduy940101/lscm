@@ -65,6 +65,9 @@
     $('cmsOwner').addEventListener('change', (e) => { st.owner = e.target.value; render(); });
     $('cmsQ').addEventListener('input', (e) => { st.q = e.target.value; const p = e.target.selectionStart; render(); const q = $('cmsQ'); q.focus(); q.setSelectionRange(p, p); });
     $('cmsBody').querySelectorAll('tr.crow').forEach((tr) => tr.addEventListener('click', () => { st.sel = +tr.dataset.i; render(); $('cmsDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    // Close the detail panel when the selected course is hidden by the current filters,
+    // so one lecturer's course never shows under another lecturer's list.
+    if (st.sel != null && !rows.some((x) => x.i === st.sel)) st.sel = null;
     if (st.sel != null) renderDetail(st.sel);
   }
   const bar = (x) => `<div class="bar"><span style="width:${Math.round(x * 100)}%" class="${x < 0.15 ? 'lo' : x < 0.3 ? 'mid' : 'hi'}"></span></div><span class="hint">${Math.round(x * 100)}%</span>`;
@@ -119,7 +122,7 @@
   function jumpLinks() {
     $('cmsBody').querySelectorAll('.jump').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault(); const i = st.data.courses.findIndex((c) => c.code === a.dataset.code); if (i < 0) return;
-      st.sub = 'courses'; st.filter = 'all'; st.sel = i; render(); $('cmsDetail').scrollIntoView({ behavior: 'smooth' });
+      st.sub = 'courses'; st.filter = 'all'; st.owner = ''; st.q = ''; st.sel = i; render(); $('cmsDetail').scrollIntoView({ behavior: 'smooth' });
     }));
   }
 
