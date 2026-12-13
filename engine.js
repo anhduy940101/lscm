@@ -81,8 +81,6 @@
   }
   const isNum = (s) => /^\s*\d+(?:[.,]\d+)?\s*$/.test(s || '');
 
-  // "C O 1", "C01", "CLO l" (OCR) -> "CO1", "CLO1"
-  const ocrId = (raw) => raw.toUpperCase().replace(/\s/g, '').replace(/^C0/, 'CO').replace(/^CL0/, 'CLO').replace(/(?<=\D)[LI](?=$)/, '1').replace(/(?<=\d)[LI]/g, '1');
   // ---------- parse BM17 ----------
   const HEADING = /^\s*([A-K])\s*[.)]\s*[\p{L}]/u;
   const HEADING_PREFIX = /^\s*[A-K]\s*[.)]\s*/;
@@ -99,24 +97,10 @@
     ['J', /^(phân công giảng dạy|teaching staff|lecturers?|instructors?)/i],
     ['K', /^(kế hoạch giảng dạy|learning schedule|teaching (plan|schedule)|course schedule|outline of topics)/i],
   ];
-  // OCR'd scans often drop letters with descenders (g, j, q, y) or leave a gap in their place
-  // ("Course ob ectives", "Prere uisites"), so headings are also matched with those letters and spaces removed.
-  const loose = (t) => (t || '').toLowerCase().replace(/[gjqy\s]/g, '');
-  const LOOSE_TITLES = [
-    ['D', ['courseobectives', 'courseobective', 'muctieuhocphan', 'muctieucuahocphan']],
-    ['E', ['courselearninoutcomes', 'courselearninoutcome', 'chuandaurahocphan', 'chuandauracuahocphan']],
-    ['F', ['instructionalmodes', 'instructionalmode', 'modesofinstruction', 'teachinmethods', 'teachinandlearninmethods']],
-    ['G', ['learninmaterials', 'learninresources', 'coursematerials', 'textbooks']],
-    ['H', ['studentassessment', 'courseassessment', 'assessment']],
-    ['K', ['learninschedule', 'teachinplan', 'teachinschedule', 'courseschedule']],
-  ];
-  const deaccent = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
   function titleLetter(t) {
     const x = clean(t).replace(/^[A-K]\s*[.)]\s*/, '');
     if (x.length > 90) return null;
     for (const [L, re] of TITLES) if (re.test(x)) return L;
-    const lx = loose(deaccent(x));
-    for (const [L, keys] of LOOSE_TITLES) if (keys.some((k) => lx.startsWith(k))) return L;
     return null;
   }
   const END_MARK = /^\s*(rubric|phụ lục|appendix|annex)\b/i;
@@ -214,8 +198,8 @@
       }
     if (!s.co.length)
       parasIn('D').forEach((t) => {
-        const m = t.match(/^(C[O0]\s*[\dlI]+|O\d+)\s*[:.\-–]?\s*(.+)/i);
-        if (m) s.co.push({ id: ocrId(m[1]), text: clean(m[2]) });
+        const m = t.match(/^(CO\s*\d+|O\d+)\s*[:.\-–]?\s*(.+)/i);
+        if (m) s.co.push({ id: m[1].replace(/\s/g, '').toUpperCase(), text: clean(m[2]) });
       });
     // E CLOs
     s.clo = [];
@@ -230,24 +214,6 @@
         const text = rest.filter(Boolean).join(' ') || clean(r[i]).replace(/^CLO\s*\d+\s*[:.]?/i, '');
         if (!s.clo.find((x) => x.id === id)) s.clo.push({ id, text: clean(text), plo: clean(plo) });
       }
-    // OCR'd files: CLO table may come out as paragraphs or as rows with "C LO1" / "CL01"
-    if (!s.clo.length) {
-      for (const t of tablesIn('E'))
-        for (const r of t.rows) {
-          const i = r.findIndex((c) => /^C\s*L\s*[O0]\s*[\dlI]+\b/i.test(clean(c)));
-          if (i < 0) continue;
-          const id = ocrId(clean(r[i]).match(/^C\s*L\s*[O0]\s*[\dlI]+/i)[0]);
-          const rest = r.slice(i + 1).map(clean);
-          let plo = '';
-          if (rest.length > 1 && /PLO/i.test(rest[rest.length - 1]) && rest[rest.length - 1].length < 80) plo = rest.pop();
-          const text = rest.filter(Boolean).join(' ') || clean(r[i]).replace(/^C\s*L\s*[O0]\s*[\dlI]+\s*[:.]?/i, '');
-          if (!s.clo.find((x) => x.id === id)) s.clo.push({ id, text: clean(text), plo: clean(plo) });
-        }
-      parasIn('E').forEach((t) => {
-        const m = t.match(/^(C\s*L\s*[O0]\s*[\dlI]+)\s*[:.\-–]?\s*(.+)/i);
-        if (m && !s.clo.find((x) => x.id === ocrId(m[1]))) s.clo.push({ id: ocrId(m[1]), text: clean(m[2]), plo: '' });
-      });
-    }
     // F, G
     s.modes = linesIn('F', false);
     s.materials = linesIn('G', false).filter((l) => !HEADING.test(l));
@@ -369,15 +335,8 @@
     const fmtP = (p) => p.slice(1).map((v, i) => `${labels[i + 1] || 'Cột ' + (i + 2)}: ${v}`).join('; ');
     a.comp = { changed: P(o).slice(1).join('|') !== P(n).slice(1).join('|'), old: P(o).length ? [fmtP(P(o))] : [], new: P(n).length ? [fmtP(P(n))] : [] };
     const mco = matchItems(o.co, n.co), mclo = matchItems(o.clo, n.clo);
-    // If one file's list could not be read, the share is unknown, not 100%.
-    const coOK = o.co.length > 0 && n.co.length > 0, cloOK = o.clo.length > 0 && n.clo.length > 0;
-    if (!coOK) { mco.share = 0; mco.unknown = true; }
-    if (!cloOK) { mclo.share = 0; mclo.unknown = true; }
     a.co = { changed: mco.anyText, old: listItems(o.co), new: listItems(n.co), share: mco.share, detail: mco };
     a.clo = { changed: mclo.anyText, old: listItems(o.clo), new: listItems(n.clo), share: mclo.share, detail: mclo };
-    const MISSING = '(Không đọc được từ ĐCHP cũ – vui lòng nhập tay)';
-    if (!o.co.length && n.co.length) a.co.old = [MISSING];
-    if (!o.clo.length && n.clo.length) a.clo.old = [MISSING];
     a.coclo = { changed: mco.anyText || mclo.anyText, old: [...(mco.anyText ? listItems(o.co) : []), ...(mclo.anyText ? listItems(o.clo) : [])], new: [...(mco.anyText ? listItems(n.co) : []), ...(mclo.anyText ? listItems(n.clo) : [])] };
     const wmap = (L) => L.map((x) => `${x.name}: ${x.weight}`);
     const wnum = (L) => L.map((x) => ((x.weight || '').match(/\d+(?:[.,]\d+)?/) || [''])[0].replace(',', '.'));
@@ -406,21 +365,17 @@
     const warnings = [];
     if (lang(o.code) && lang(n.code) && (lang(o.code) === 'DV') !== (lang(n.code) === 'DV'))
       warnings.push(`The two versions are in different languages (${lang(o.code)} ↔ ${lang(n.code)}): comparing a translation gives wrong results. Compare versions in the same language.`);
-    const which = (ol, nl) => (!ol.length && !nl.length ? 'either file' : !ol.length ? 'the signed (old) file' : 'the revised (new) file');
-    const scanHint = /[a-z]{2,} (uisites|uirements|ectives|lish|ration)\b/i.test(o.allText || '') ? ' It looks like an OCR scan with missing letters: check its text, or use the original Word file.' : '';
-    if (!coOK) warnings.push(`Could not read the course objectives (section D) in ${which(o.co, n.co)}, so they were not used to choose BM10/BM11 – please check the objectives by hand.${!o.co.length ? scanHint : ''}`);
-    if (!cloOK) warnings.push(`Could not read the learning outcomes (section E) in ${which(o.clo, n.clo)}, so they were not used to choose BM10/BM11 – please check the outcomes by hand.${!o.clo.length ? scanHint : ''}`);
+    if (!o.clo.length || !n.clo.length) warnings.push('Could not read the learning outcomes table (section E) in one of the two files.');
     const substantive = ['name', 'code', 'level', 'credits', 'total', 'comp', 'prereq', 'coclo', 'materials', 'weights', 'form', 'explain', 'schedule'];
     const changedAreas = substantive.filter((k) => a[k].changed);
     let decision, reason;
     const pct = (x) => Math.round(x * 100) + '%';
     if (mco.share >= 0.5 || mclo.share >= 0.5) {
       decision = 'BM10';
-      const part = (m, lab) => (m.unknown ? `${lab} could not be compared` : `${lab} changed ${m.changedCount}/${m.total} (${pct(m.share)})`);
-      reason = `${part(mco, 'Course objectives')}, ${part(mclo, 'learning outcomes')}; 50% or more → course update request (BM10).`;
+      reason = `Course objectives changed ${mco.changedCount}/${mco.total} (${pct(mco.share)}), learning outcomes changed ${mclo.changedCount}/${mclo.total} (${pct(mclo.share)}); 50% or more → course update request (BM10).`;
     } else if (changedAreas.length) {
       decision = 'BM11';
-      reason = `${changedAreas.length} item(s) changed (${changedAreas.map((k) => AREAS_EN[k]).join('; ')}); objectives/outcomes changed by less than 50% (CO ${mco.unknown ? 'not compared' : pct(mco.share)}, CLO ${mclo.unknown ? 'not compared' : pct(mclo.share)}) → course adjustment request (BM11).`;
+      reason = `${changedAreas.length} item(s) changed (${changedAreas.map((k) => AREAS_EN[k]).join('; ')}); objectives/outcomes changed by less than 50% (CO ${pct(mco.share)}, CLO ${pct(mclo.share)}) → course adjustment request (BM11).`;
     } else if (a.typo.changed) {
       decision = 'NONE';
       reason = `Only minor wording edits (${a.typo.count}) → usually no form needed; if the QA office asks for one, use BM11 row 15 "Sửa lỗi chính tả" (typo corrections).`;

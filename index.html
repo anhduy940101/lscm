@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LSCM Syllabi – Course update / adjustment requests (BM10/BM11)</title>
+<title>Course Management System – Logistics & SCM (HSU)</title>
 <meta name="claude:search" content="A working tool that compares a signed university course outline (Word .docx) with its revised version, section by section. It decides whether a BM10 update request or a BM11 adjustment request is needed and shows the official form filled in for editing, printing and download, with a batch list for BM25. English interface; the forms themselves stay in Vietnamese.">
 <style>
   :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff; --accent:#0b5cad; --ok:#1d7a46; --warn:#a15c00; --bm10:#6b3fa0; --bm11:#0b5cad; }
@@ -23,12 +23,6 @@
   .drop.done { border-style:solid; border-color:var(--ok); background:#f2faf5; }
   .drop b { display:block; margin-bottom:4px; }
   .drop .file { font-size:13px; color:var(--ok); margin-top:6px; word-break:break-all; }
-  .drop .flist { list-style:none; margin:8px 0 0; padding:0; text-align:left; }
-  .drop .flist li { display:flex; align-items:center; gap:8px; justify-content:space-between; background:#fff; border:1px solid var(--line); border-radius:6px; padding:4px 6px 4px 10px; margin-top:4px; color:var(--ink); }
-  .drop .flist li span { flex:1; word-break:break-all; }
-  .drop .xbtn { border:0; background:#fde8e8; color:#b42318; border-radius:5px; width:26px; height:26px; padding:0; font-size:14px; line-height:26px; cursor:pointer; flex:none; }
-  .drop .xbtn:hover { background:#f9caca; }
-  .drop .clearall { margin-top:6px; font-size:12px; background:none; border:0; color:#b42318; text-decoration:underline; cursor:pointer; padding:2px; }
   input[type=file] { display:none; }
   .banner { border-radius:10px; padding:14px 18px; color:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
   .banner.BM10 { background:var(--bm10); } .banner.BM11 { background:var(--bm11); } .banner.NONE { background:var(--ok); }
@@ -73,16 +67,67 @@
   .warn { color:var(--warn); font-size:12.5px; }
   tr.sel td { background:#eef4fb; }
   .scroll { overflow-x:auto; }
+  .topnav { display:flex; gap:6px; margin-top:12px; }
+  .tn { background:rgba(255,255,255,.12); color:#dfe8f3; }
+  .tn.on { background:#fff; color:#0f2a4a; }
+  .toolbar { display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; }
+  .toolbar select { min-width:320px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:10px; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:#fbfcfd; }
+  .kpi .v { font-size:24px; font-weight:700; } .kpi .k { font-size:12.5px; color:var(--muted); }
+  .kpi.cRev .v { color:#b42318; } .kpi.cChk .v { color:var(--warn); } .kpi.cOk .v { color:var(--ok); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .filters select, .filters input { width:auto; min-width:180px; }
+  .fbtn.on { background:var(--accent); color:#fff; }
+  .st { display:inline-block; padding:2px 9px; border-radius:20px; font-size:12px; font-weight:700; color:#fff; }
+  .st.Revise { background:#b42318; } .st.Check { background:#c27a00; } .st.OK { background:var(--ok); }
+  .sp { display:inline-block; padding:1px 7px; border-radius:6px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+  .sevH { background:#fde4e1; color:#b42318; } .sevM { background:#fdf0d5; color:#8a5300; } .sevL { background:#e9eef5; color:#3b4a60; }
+  .pi { display:inline-block; padding:0 6px; border-radius:5px; font-size:12px; font-weight:600; margin:1px 0; text-decoration:none; }
+  .pi.ok { background:#e2f3e8; color:var(--ok); } .pi.check { background:#fdf0d5; color:#8a5300; } .pi.fix { background:#fde4e1; color:#b42318; } .pi.miss { background:#eee; color:#777; }
+  tr.crow { cursor:pointer; } tr.crow:hover td { background:#f6f9fd; }
+  .bar { display:inline-block; width:70px; height:8px; background:#e9edf2; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
+  .bar span { display:block; height:100%; } .bar .lo { background:#d9534f; } .bar .mid { background:#e0a100; } .bar .hi { background:var(--ok); }
+  .detail { margin-top:16px; border-color:#b9c7d8; } .detail h3 { font-size:15px; margin:18px 0 8px; } .detail h4 { font-size:13.5px; margin:12px 0 6px; }
+  .dhead { font-size:16px; }
+  ul.flags { margin:0; padding-left:18px; } ul.flags li { margin-bottom:8px; } .fix { color:#1d4f86; font-size:13.5px; margin-top:2px; }
+  table.matrix td, table.matrix th { text-align:center; padding:4px 5px; font-size:12px; } table.matrix td:first-child { text-align:left; min-width:150px; }
+  table.matrix th.vert { writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; } table.matrix td.hit { background:#e6f0fb; font-weight:600; }
+  #cmsAddFile, #cmsLoadFile { display:none; }
   @media (max-width:700px) { .drops { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>LSCM Syllabi – Course update / adjustment requests (BM10 / BM11)</h1>
-  <p>Compare the signed course syllabus (ĐCHP) with the revised one → the tool picks BM10 (update) or BM11 (adjustment) under QT-CNCT08/25/HSU ver3, then you can preview, edit, print or download the form.</p>
+  <h1>Course Management System – Logistics &amp; Supply Chain Management</h1>
+  <p>Course syllabi for 2026 and later years: CLO – PLO – PI alignment, revision flags, and change requests (BM10 / BM11) under QT-CNCT08/25/HSU ver3.</p>
+  <nav class="topnav"><button class="tn on" data-view="courses">Courses &amp; alignment</button><button class="tn" data-view="forms">Change requests (BM10 / BM11)</button></nav>
 </header>
 <main>
   <div class="err" id="err"></div>
+
+  <div id="viewCourses">
+    <section class="card">
+      <div class="toolbar">
+        <div><label>Dataset (programme · cohort · syllabus year)</label><select id="cmsSet"></select></div>
+        <div class="btns" style="margin-top:0">
+          <button class="sec" id="cmsAdd">＋ Add / replace syllabi (.docx)</button>
+          <button class="sec" id="cmsCSV">⬇ Revision flags (.csv)</button>
+          <button class="sec" id="cmsSave">⬇ Save dataset (.json)</button>
+          <button class="sec" id="cmsLoad">Load dataset (.json)</button>
+        </div>
+        <input type="file" id="cmsAddFile" accept=".docx" multiple><input type="file" id="cmsLoadFile" accept=".json">
+      </div>
+      <p class="hint" id="cmsSource"></p><p class="hint" id="cmsMsg"></p>
+      <div class="kpis" id="cmsCards"></div>
+    </section>
+    <nav class="tabs" id="cmsSub">
+      <button class="tab on" data-sub="courses">Courses</button><button class="tab" data-sub="pi">PI map (BM1)</button><button class="tab" data-sub="plo">PLO coverage</button><button class="tab" data-sub="prog">Programme flags &amp; method</button>
+    </nav>
+    <section class="card" id="cmsBody"></section>
+  </div>
+
+  <div id="viewForms" class="hidden">
 
   <nav class="tabs">
     <button class="tab on" data-mode="batch">Many courses</button>
@@ -154,7 +199,7 @@
   </section>
 
   <section class="card">
-    <h2>Rules used</h2>
+    <h2>Rules used for BM10 / BM11</h2>
     <ul class="rules hint">
       <li><b>BM10 – Course update request:</b> course objectives or learning outcomes change by 50% or more (counting COs/CLOs whose wording or PLO mapping changed, or that were added or removed).</li>
       <li><b>BM11 – Course adjustment request:</b> smaller changes: COs/CLOs under 50%, materials, number and weights of assessments, assessment methods, assessment description, teaching schedule, credits, periods, prerequisites, course code, typos.</li>
@@ -163,14 +208,31 @@
       <li>Results are suggestions: always check the rows before signing.</li>
     </ul>
   </section>
+  </div>
 </main>
-<footer>LSCM Syllabi Management · Logistics and Supply Chain Management Programme · Faculty of Logistics – International Trade, Hoa Sen University</footer>
+<footer>Course Management System · Logistics and Supply Chain Management Programme · Faculty of Logistics – International Trade, Hoa Sen University</footer>
 <div id="printArea"></div>
 
-<script src="jszip.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
 <script src="templates.js"></script>
+<script src="data/lg_k2026.js"></script>
+<script src="align.js"></script>
 <script src="engine.js"></script>
 <script src="preview.js"></script>
 <script src="app.js"></script>
+<script src="cms.js"></script>
+<script>
+  (function () {
+    function go(v) {
+      document.querySelectorAll('.tn').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+      document.getElementById('viewCourses').classList.toggle('hidden', v !== 'courses');
+      document.getElementById('viewForms').classList.toggle('hidden', v !== 'forms');
+      window.scrollTo(0, 0);
+    }
+    window.CMS_GOTO = go;
+    document.querySelectorAll('.tn').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.view); }); });
+    window.CMS.init();
+  })();
+</script>
 </body>
 </html>

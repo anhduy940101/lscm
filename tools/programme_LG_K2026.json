@@ -1,0 +1,3732 @@
+{
+ "programme": {
+  "code": "LG",
+  "name": "Logistics và Quản lý chuỗi cung ứng",
+  "cohort": "K2026",
+  "year": 2026,
+  "plos": [
+   {
+    "id": "PLO1",
+    "text": "Hiểu biết rõ các kiến thức kinh tế, xã hội, chính trị nền tảng như kinh tế vi mô, kinh tế vĩ mô, quản trị, marketing, thống kê kinh doanh để áp dụng trong thực tế hoặc học các chuyên ngành khác có liên quan.",
+    "levelText": "Kiến thức – Mức 3 (Vận dụng)",
+    "domain": "K",
+    "level": 3,
+    "type": "Chung"
+   },
+   {
+    "id": "PLO2",
+    "text": "Có khả năng quản lý hiệu quả chuỗi cung ứng từ khâu dự báo nhu cầu thu mua, sản xuất, thiết kế và bố trí kho hàng, vận chuyển hàng hóa từ nơi sản xuất đầu tiên đến các đại lý trên toàn cầu và chuyển đến nơi tiêu thụ cuối cùng sao cho chi phí thấp nhất và hiệu quả kinh doanh tối ưu.",
+    "levelText": "Kiến thức – Mức 6 (Sáng tạo)",
+    "domain": "K",
+    "level": 6,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO3",
+    "text": "Vận dụng kiến thức chuyên môn có liên quan đến quản trị chuỗi cung ứng quốc tế như quản lý và vận hành kho bãi; giao nhận hàng hóa xuất nhập khẩu; quản trị mua hàng, vận tải quốc tế và bảo hiểm hàng hóa..., ứng dụng công nghệ thông tin hiện đại vào các hoạt động dịch vụ logistics nhằm mang lại hiệu quả cao nhất.",
+    "levelText": "Kiến thức – Mức 3 (Vận dụng)",
+    "domain": "K",
+    "level": 3,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO4",
+    "text": "Vận dụng kiến thức nhằm đóng góp cho Chính phủ hoặc cơ quan đại diện của Chính phủ trong việc xây dựng chính sách phát triển ngành logistics của quốc gia.",
+    "levelText": "Kiến thức – Mức 3 (Vận dụng)",
+    "domain": "K",
+    "level": 3,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO5",
+    "text": "Kỹ năng tư duy phản biện, phân tích lập luận, kỹ năng nhận biết và giải quyết các vấn đề phát sinh trong chuỗi cung ứng.",
+    "levelText": "Kỹ năng – Mức 4 (Phối hợp)",
+    "domain": "S",
+    "level": 4,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO6",
+    "text": "Bản lĩnh vững vàng trong đàm phán với đối tác nước ngoài để đạt được thỏa thuận trong kinh doanh.",
+    "levelText": "Kỹ năng – Mức 5 (Thuần thục)",
+    "domain": "S",
+    "level": 5,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO7",
+    "text": "Kỹ năng làm việc theo nhóm, kỹ năng lãnh đạo ra quyết định.",
+    "levelText": "Kỹ năng – Mức 5 (Thuần thục)",
+    "domain": "S",
+    "level": 5,
+    "type": "Chung"
+   },
+   {
+    "id": "PLO8",
+    "text": "Kỹ năng tin học, có khả năng sử dụng các phần mềm chuyên ngành.",
+    "levelText": "Kỹ năng – Mức 3 (Làm chính xác)",
+    "domain": "S",
+    "level": 3,
+    "type": "Chuyên ngành"
+   },
+   {
+    "id": "PLO9",
+    "text": "Kỹ năng ngoại ngữ, trình độ tối thiểu tương đương B1.",
+    "levelText": "Kỹ năng – Mức 3 (Làm chính xác)",
+    "domain": "S",
+    "level": 3,
+    "type": "Chung"
+   },
+   {
+    "id": "PLO10",
+    "text": "Nâng cao khả năng tự nhận thức và thích ứng nhanh với những thay đổi của ngành nghề và xã hội.",
+    "levelText": "Năng lực tự chủ và trách nhiệm – Mức 5 (Đặc trưng hóa)",
+    "domain": "A",
+    "level": 5,
+    "type": "Chung"
+   },
+   {
+    "id": "PLO11",
+    "text": "Có khả năng tự nghiên cứu và tích lũy kinh nghiệm thực tế để phục vụ cho hướng công việc tương lai.",
+    "levelText": "Năng lực tự chủ và trách nhiệm – Mức 4 (Tổ chức)",
+    "domain": "A",
+    "level": 4,
+    "type": "Chung"
+   },
+   {
+    "id": "PLO12",
+    "text": "Thực hiện tốt trách nhiệm công dân và trách nhiệm xã hội, hiểu biết rõ và tuân thủ luật pháp Việt Nam và các cam kết quốc tế khi tham gia vào các hoạt động logistics quốc tế.",
+    "levelText": "Năng lực tự chủ và trách nhiệm – Mức 2 (Đáp ứng)",
+    "domain": "A",
+    "level": 2,
+    "type": "Chuyên ngành"
+   }
+  ],
+  "pis": [
+   {
+    "id": "PI 1.1",
+    "plo": "PLO1",
+    "text": "Giải thích các khái niệm nền tảng về kinh tế vi mô, kinh tế vĩ mô, quản trị và marketing trong bối cảnh hoạt động logistics và thương mại quốc tế. (Mức 2 – Hiểu)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG206DV01 – Nguyên lý logistics và quản lý chuỗi cung ứng",
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG206DV01",
+     "LG315DI01"
+    ],
+    "when": "HK2 (NH 2026-2027)\nHK2 (NH 2028-2029)",
+    "tool": "[LG206DV01] Điểm Kiểm tra giữa kỳ – thuyết trình nhóm (30%), phần đánh giá CLO1\n[LG315DI01] Điểm Bài kiểm tra 1 – bài tập, câu hỏi, tình huống (20%), các câu hỏi đánh giá CLO1",
+    "data": "[LG206DV01] Bảng điểm thành phần; Rubric thuyết trình; bài trình chiếu của nhóm\n[LG315DI01] Bảng điểm thành phần; đề kiểm tra và đáp án; bài làm mẫu (cao – trung bình – thấp)",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   },
+   {
+    "id": "PI 1.2",
+    "plo": "PLO1",
+    "text": "Vận dụng kiến thức kinh tế, quản trị và thống kê kinh doanh vào tình huống thực tế của hoạt động logistics và chuỗi cung ứng. (Mức 3 – Vận dụng)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG319DI01 – Logistics Services (FIATA)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG311DI01",
+     "LG312DI01"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK1 (NH 2028-2029)",
+    "tool": "[LG311DI01] Điểm Thi cuối kỳ – trắc nghiệm và bài tập (50%), các câu hỏi đánh giá CLO1\n[LG312DI01] Điểm Bài kiểm tra cá nhân tại doanh nghiệp (20%), phần đánh giá CLO3",
+    "data": "[LG311DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu\n[LG312DI01] Bảng điểm thành phần; đề kiểm tra, đáp án (Rubric 2); bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 2.1",
+    "plo": "PLO2",
+    "text": "Phân tích các hoạt động dự báo nhu cầu, thu mua, sản xuất, lưu kho và vận chuyển trong một chuỗi cung ứng cụ thể. (Mức 4 – Phân tích)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG206DV01 – Nguyên lý logistics và quản lý chuỗi cung ứng",
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)",
+     "LG203DV01 – Quản trị thu mua (TCBB)"
+    ],
+    "evidenceCourses": [
+     "LG206DV01",
+     "LG205DI01"
+    ],
+    "when": "HK2 (NH 2026-2027)\nHK2 (NH 2027-2028)",
+    "tool": "[LG206DV01] Điểm Thi cuối kỳ – báo cáo dự án nhóm phân tích chuỗi cung ứng của một doanh nghiệp (50%), tiêu chí đánh giá CLO2\n[LG205DI01] Điểm Thi cuối kỳ – trắc nghiệm và tình huống (60%), các câu hỏi đánh giá CLO3",
+    "data": "[LG206DV01] Bảng điểm thi; Rubric báo cáo; báo cáo dự án của các nhóm\n[LG205DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 2.2",
+    "plo": "PLO2",
+    "text": "Đánh giá các phương án vận hành chuỗi cung ứng theo tiêu chí chi phí, mức độ phục vụ khách hàng và hiệu quả kinh doanh. (Mức 5 – Đánh giá)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG316DI01 – Logistics Information Systems (FIATA) (TCBB)",
+     "LG203DV01 – Quản trị thu mua (TCBB)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG311DI01",
+     "LG314DI01"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK1 (NH 2028-2029)",
+    "tool": "[LG311DI01] Điểm Thi cuối kỳ (50%), các câu hỏi đánh giá CLO2\n[LG314DI01] Điểm Kiểm tra giữa kỳ – trắc nghiệm trên lớp (20%), các câu hỏi đánh giá CLO2",
+    "data": "[LG311DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu\n[LG314DI01] Bảng điểm thành phần; đề kiểm tra và đáp án; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 5
+   },
+   {
+    "id": "PI 2.3",
+    "plo": "PLO2",
+    "text": "Thiết kế giải pháp logistics cho một chuỗi cung ứng từ nơi sản xuất đến nơi tiêu thụ cuối cùng với mục tiêu chi phí thấp nhất và hiệu quả kinh doanh cao nhất. (Mức 6 – Sáng tạo)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG206DV01 – Nguyên lý logistics và quản lý chuỗi cung ứng",
+     "LG319DI01 – Logistics Services (FIATA)",
+     "LG322DV02 – Đề án ngành Logistics và Quản lý chuỗi cung ứng",
+     "LG450DE01/ LG451DE01 – Thực tập tốt nghiệp/ Khóa luận tốt nghiệp"
+    ],
+    "evidenceCourses": [
+     "LG319DI01",
+     "LG322DV02"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK1 (NH 2029-2030)",
+    "tool": "[LG319DI01] Điểm A3 – Hồ sơ dự thầu dịch vụ logistics của nhóm (Rubric 3, R1–R7: 40%), tiêu chí đánh giá CLO2\n[LG322DV02] Điểm Đề án ngành (toàn học phần), tiêu chí đánh giá phần thiết kế giải pháp",
+    "data": "[LG319DI01] Bảng điểm thành phần; Rubric 3; hồ sơ dự thầu, bảng giá Excel và bảng tính chi phí của các nhóm\n[LG322DV02] Bảng điểm học phần; Rubric chấm đề án; bản đề án của sinh viên",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 6
+   },
+   {
+    "id": "PI 3.1",
+    "plo": "PLO3",
+    "text": "Giải thích các nghiệp vụ kho bãi, giao nhận, vận tải quốc tế và bảo hiểm hàng hóa theo các quy tắc và chứng từ quốc tế (Incoterms 2020, chứng từ FIATA). (Mức 2 – Hiểu)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG321DI01 – Aviation Logistics (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG313DI01",
+     "LG321DI01"
+    ],
+    "when": "HK2 (NH 2028-2029)\nHK1 (NH 2028-2029)",
+    "tool": "[LG313DI01] Điểm Kiểm tra trên lớp – cá nhân (20%), các câu hỏi đánh giá CLO1\n[LG321DI01] Điểm Bài kiểm tra và bài tập trên lớp (20%), các câu hỏi đánh giá CLO1",
+    "data": "[LG313DI01] Bảng điểm thành phần; đề kiểm tra, đáp án (Rubric 2); bài làm mẫu\n[LG321DI01] Bảng điểm thành phần; đề kiểm tra, đáp án (Rubric 2); bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   },
+   {
+    "id": "PI 3.2",
+    "plo": "PLO3",
+    "text": "Vận dụng kiến thức nghiệp vụ logistics và công nghệ thông tin vào việc lập phương án giao nhận, vận tải và bảo hiểm cho một lô hàng xuất nhập khẩu. (Mức 3 – Vận dụng)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)",
+     "LG316DI01 – Logistics Information Systems (FIATA) (TCBB)"
+    ],
+    "evidenceCourses": [
+     "LG312DI01",
+     "LG315DI01"
+    ],
+    "when": "HK1 (NH 2028-2029)\nHK2 (NH 2028-2029)",
+    "tool": "[LG312DI01] Điểm Báo cáo cuối kỳ của nhóm (50%), tiêu chí đánh giá CLO2 (bộ chứng từ và tờ khai hải quan điện tử)\n[LG315DI01] Điểm Thi cuối kỳ – câu hỏi ngắn và bài tập (50%), các câu hỏi đánh giá CLO2",
+    "data": "[LG312DI01] Bảng điểm thành phần; Rubric 3; báo cáo, bộ chứng từ và tờ khai của các nhóm\n[LG315DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 4.1",
+    "plo": "PLO4",
+    "text": "Giải thích các quy định pháp luật và chính sách phát triển ngành logistics của Việt Nam cùng tác động của chúng đến hoạt động logistics. (Mức 2 – Hiểu)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG311DI01",
+     "LG314DI01"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK1 (NH 2028-2029)",
+    "tool": "[LG311DI01] Điểm Bài kiểm tra 1 – thuyết trình nhóm (30%), tiêu chí đánh giá CLO1\n[LG314DI01] Điểm Bài kiểm tra 1 – thuyết trình nhóm (30%), tiêu chí đánh giá CLO1",
+    "data": "[LG311DI01] Bảng điểm thành phần; Rubric thuyết trình; bài trình chiếu của nhóm\n[LG314DI01] Bảng điểm thành phần; Rubric thuyết trình; bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   },
+   {
+    "id": "PI 4.2",
+    "plo": "PLO4",
+    "text": "Vận dụng các quy định pháp luật và chính sách logistics hiện hành vào tình huống thực tế về thủ tục hải quan, vận tải và kho bãi. (Mức 3 – Vận dụng)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)",
+     "LG319DI01 – Logistics Services (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG312DI01",
+     "LG319DI01"
+    ],
+    "when": "HK1 (NH 2028-2029)\nHK1 (NH 2029-2030)",
+    "tool": "[LG312DI01] Điểm Thuyết trình nhóm về tình huống thủ tục hải quan (30%), tiêu chí đánh giá CLO4\n[LG319DI01] Điểm A1 – Thuyết trình giải pháp ngành (30%), tiêu chí đánh giá CLO4",
+    "data": "[LG312DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm\n[LG319DI01] Bảng điểm thành phần; Rubric 1 (kèm hệ số đánh giá chéo); bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 5.1",
+    "plo": "PLO5",
+    "text": "Thực hiện chính xác các phép tính chi phí, cước phí, phí bảo hiểm và chỉ số vận hành trong tình huống chuỗi cung ứng cụ thể. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)",
+     "LG319DI01 – Logistics Services (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG315DI01",
+     "LG314DI01"
+    ],
+    "when": "HK2 (NH 2028-2029)\nHK1 (NH 2028-2029)",
+    "tool": "[LG315DI01] Điểm Thi cuối kỳ (50%), các bài tập đánh giá CLO3 (giá trị bảo hiểm, phí bảo hiểm, tổn thất chung)\n[LG314DI01] Điểm Kiểm tra giữa kỳ (20%), các bài tập đánh giá CLO4 (báo giá cước FCL/LCL)",
+    "data": "[LG315DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu\n[LG314DI01] Bảng điểm thành phần; đề kiểm tra và đáp án; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 5.2",
+    "plo": "PLO5",
+    "text": "Phối hợp dữ liệu, lập luận phản biện và công cụ chuyên ngành trong việc giải quyết một vấn đề phát sinh của chuỗi cung ứng. (Mức 4 – Phối hợp)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)",
+     "LG316DI01 – Logistics Information Systems (FIATA) (TCBB)",
+     "LG322DV02 – Đề án ngành Logistics và Quản lý chuỗi cung ứng"
+    ],
+    "evidenceCourses": [
+     "LG313DI01",
+     "LG205DI01"
+    ],
+    "when": "HK2 (NH 2028-2029)\nHK2 (NH 2027-2028)",
+    "tool": "[LG313DI01] Điểm Thuyết trình nhóm về giải pháp vận tải theo tuyến (30%), tiêu chí đánh giá CLO3\n[LG205DI01] Điểm Thuyết trình nhóm (15%), tiêu chí đánh giá CLO2 (thiết kế mặt bằng và quy trình kho)",
+    "data": "[LG313DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu và bảng tính chi phí của nhóm\n[LG205DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 6.1",
+    "plo": "PLO6",
+    "text": "Lập chính xác kế hoạch đàm phán gồm mục tiêu, mức giới hạn và phương án thay thế tốt nhất (BATNA) cho một thỏa thuận kinh doanh quốc tế. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG203DV01 – Quản trị thu mua (TCBB)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG311DI01"
+    ],
+    "when": "HK1 (NH 2029-2030)",
+    "tool": "Điểm Bài kiểm tra 1 – thuyết trình nhóm (30%), tiêu chí đánh giá CLO3 (kế hoạch và tình huống đàm phán)",
+    "data": "Bảng điểm thành phần; Rubric thuyết trình; kế hoạch đàm phán của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 6.2",
+    "plo": "PLO6",
+    "text": "Phối hợp các kỹ thuật đàm phán và giao tiếp tiếng Anh trong tình huống đàm phán điều khoản hợp đồng với đối tác nước ngoài. (Mức 4 – Phối hợp)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG319DI01 – Logistics Services (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG312DI01",
+     "LG319DI01"
+    ],
+    "when": "HK1 (NH 2028-2029)\nHK1 (NH 2029-2030)",
+    "tool": "[LG312DI01] Điểm Thuyết trình nhóm bằng tiếng Anh (30%), tiêu chí đánh giá CLO5\n[LG319DI01] Điểm A3 – Trình bày và đàm phán hồ sơ dự thầu với hội đồng khách hàng (Rubric 3, R8: 10%), tiêu chí đánh giá CLO5",
+    "data": "[LG312DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm\n[LG319DI01] Bảng điểm thành phần; Rubric 3 (tiêu chí R8); biên bản/ghi hình phiên đàm phán",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 7.1",
+    "plo": "PLO7",
+    "text": "Thực hiện đúng tiến độ và yêu cầu chất lượng phần việc được phân công trong nhóm dự án. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)",
+     "LG203DV01 – Quản trị thu mua (TCBB)"
+    ],
+    "evidenceCourses": [
+     "LG205DI01",
+     "LG313DI01"
+    ],
+    "when": "HK2 (NH 2027-2028)\nHK2 (NH 2028-2029)",
+    "tool": "[LG205DI01] Điểm Thuyết trình nhóm (15%), tiêu chí đánh giá CLO5\n[LG313DI01] Điểm Thuyết trình nhóm (30%), tiêu chí đánh giá CLO5",
+    "data": "[LG205DI01] Bảng điểm thành phần; Rubric 1; bảng đánh giá chéo thành viên\n[LG313DI01] Bảng điểm thành phần; Rubric 1; bảng đánh giá chéo thành viên",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 7.2",
+    "plo": "PLO7",
+    "text": "Phối hợp với các thành viên trong việc phân công, điều phối và ra quyết định chung của nhóm. (Mức 4 – Phối hợp)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG206DV01 – Nguyên lý logistics và quản lý chuỗi cung ứng",
+     "LG322DV02 – Đề án ngành Logistics và Quản lý chuỗi cung ứng",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG206DV01",
+     "LG311DI01"
+    ],
+    "when": "HK2 (NH 2026-2027)\nHK1 (NH 2029-2030)",
+    "tool": "[LG206DV01] Điểm Bài kiểm tra nhỏ – thảo luận nhóm (20%), tiêu chí đánh giá CLO4\n[LG311DI01] Điểm Bài kiểm tra 1 – thuyết trình nhóm (30%), tiêu chí làm việc nhóm của CLO3",
+    "data": "[LG206DV01] Bảng điểm thành phần; Rubric thảo luận nhóm; biên bản làm việc nhóm\n[LG311DI01] Bảng điểm thành phần; Rubric thuyết trình; bảng phân công và đánh giá chéo thành viên",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 8.1",
+    "plo": "PLO8",
+    "text": "Thao tác theo hướng dẫn các phần mềm chuyên ngành logistics (ECUS/VNACCS, WMS, TMS, ERP) trong tác nghiệp thực tế. (Mức 2 – Làm theo chỉ dẫn)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG316DI01 – Logistics Information Systems (FIATA) (TCBB)"
+    ],
+    "evidenceCourses": [
+     "LG312DI01"
+    ],
+    "when": "HK1 (NH 2028-2029)",
+    "tool": "Điểm Báo cáo cuối kỳ của nhóm (50%), tiêu chí đánh giá tờ khai hải quan điện tử trên phần mềm ECUS (CLO2)",
+    "data": "Bảng điểm thành phần; Rubric 3; tệp tờ khai ECUS của các nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   },
+   {
+    "id": "PI 8.2",
+    "plo": "PLO8",
+    "text": "Sử dụng chính xác bảng tính Excel và công cụ phân tích dữ liệu trong tính toán và lập báo cáo logistics. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG319DI01 – Logistics Services (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG205DI01",
+     "LG319DI01"
+    ],
+    "when": "HK2 (NH 2027-2028)\nHK1 (NH 2029-2030)",
+    "tool": "[LG205DI01] Điểm Thi cuối kỳ (60%), các bài tập đánh giá CLO3 (mô hình tồn kho, tính toán trên Excel)\n[LG319DI01] Điểm A3 – Hồ sơ dự thầu (40%), tiêu chí đánh giá CLO3 (bảng giá Excel và bảng tính chi phí)",
+    "data": "[LG205DI01] Bảng điểm thi; đề thi, đáp án; tệp Excel/bài làm mẫu\n[LG319DI01] Bảng điểm thành phần; Rubric 3; tệp Excel bảng giá của các nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 9.1",
+    "plo": "PLO9",
+    "text": "Viết chính xác văn bản, báo cáo bằng tiếng Anh theo yêu cầu của tình huống học thuật và nghề nghiệp. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "GE106DV01 – Tiếng Anh hội nhập quốc tế 4",
+     "GE107DV01 – Tiếng Anh hội nhập quốc tế 5"
+    ],
+    "evidenceCourses": [
+     "GE107DV01"
+    ],
+    "when": "HK3 (NH 2026-2027)",
+    "tool": "Điểm Thi cuối kỳ – phần kỹ năng Viết",
+    "data": "Bảng điểm phần kỹ năng Viết; đề thi và tiêu chí chấm (phối hợp Khoa Ngôn ngữ)",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 9.2",
+    "plo": "PLO9",
+    "text": "Trình bày chính xác bằng tiếng Anh một phân tích hoặc giải pháp logistics trước người nghe. (Mức 3 – Làm chính xác)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG321DI01 – Aviation Logistics (FIATA)",
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG321DI01",
+     "LG314DI01"
+    ],
+    "when": "HK1 (NH 2028-2029)\nHK1 (NH 2028-2029)",
+    "tool": "[LG321DI01] Điểm Thuyết trình nhóm bằng tiếng Anh (30%), tiêu chí ngôn ngữ trình bày của CLO5\n[LG314DI01] Điểm Bài kiểm tra 1 – thuyết trình nhóm bằng tiếng Anh (30%), tiêu chí ngôn ngữ trình bày",
+    "data": "[LG321DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm\n[LG314DI01] Bảng điểm thành phần; Rubric thuyết trình; bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 10.1",
+    "plo": "PLO10",
+    "text": "Thể hiện ý thức về an toàn, môi trường và yêu cầu tuân thủ khi đề xuất giải pháp logistics. (Mức 3 – Hình thành giá trị)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG205DI01 – Warehouse and Inventory Management (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG205DI01",
+     "LG313DI01"
+    ],
+    "when": "HK2 (NH 2027-2028)\nHK2 (NH 2028-2029)",
+    "tool": "[LG205DI01] Điểm Thi cuối kỳ (60%), các câu hỏi tình huống đánh giá CLO4 (an toàn, phòng cháy, kho ngoại quan)\n[LG313DI01] Điểm Thi cuối kỳ (50%), các câu hỏi tình huống đánh giá CLO4 (trách nhiệm, rủi ro, phát thải)",
+    "data": "[LG205DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu\n[LG313DI01] Bảng điểm thi; đề thi, đáp án và ma trận đề thi đối chiếu CLO; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 3
+   },
+   {
+    "id": "PI 10.2",
+    "plo": "PLO10",
+    "text": "Điều chỉnh giải pháp logistics trước thay đổi về quy định, công nghệ hoặc gián đoạn chuỗi cung ứng. (Mức 4 – Tổ chức)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG321DI01 – Aviation Logistics (FIATA)",
+     "LG316DI01 – Logistics Information Systems (FIATA) (TCBB)",
+     "LG319DI01 – Logistics Services (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG319DI01",
+     "LG321DI01"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK1 (NH 2028-2029)",
+    "tool": "[LG319DI01] Điểm A3 – Hồ sơ dự thầu (40%), tiêu chí đánh giá CLO4 (phản hồi thẻ tình huống rủi ro tại các mốc kiểm tra)\n[LG321DI01] Điểm Thuyết trình nhóm (30%), tiêu chí đánh giá CLO4 (xử lý hàng đặc biệt, hàng nguy hiểm)",
+    "data": "[LG319DI01] Bảng điểm thành phần; Rubric 3; hồ sơ dự thầu các phiên bản theo mốc kiểm tra\n[LG321DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 11.1",
+    "plo": "PLO11",
+    "text": "Chủ động tìm kiếm tài liệu và dữ liệu thực tế ngoài giáo trình cho bài tập và dự án học phần. (Mức 2 – Đáp ứng)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG206DV01 – Nguyên lý logistics và quản lý chuỗi cung ứng",
+     "LG321DI01 – Aviation Logistics (FIATA)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG206DV01",
+     "LG321DI01"
+    ],
+    "when": "HK2 (NH 2026-2027)\nHK1 (NH 2028-2029)",
+    "tool": "[LG206DV01] Điểm Thi cuối kỳ – báo cáo dự án nhóm (50%), tiêu chí nguồn tài liệu và dữ liệu thực tế (CLO5)\n[LG321DI01] Điểm Thuyết trình nhóm (30%), tiêu chí đánh giá CLO5 (nguồn dữ liệu thực tế, trả lời câu hỏi về phần việc của nhóm)",
+    "data": "[LG206DV01] Bảng điểm thi; Rubric báo cáo (tiêu chí tổng quan tài liệu, tài liệu tham khảo); báo cáo của các nhóm\n[LG321DI01] Bảng điểm thành phần; Rubric 1; bài trình chiếu của nhóm",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   },
+   {
+    "id": "PI 11.2",
+    "plo": "PLO11",
+    "text": "Tổ chức kế hoạch tự học, tự nghiên cứu cá nhân gắn với định hướng nghề nghiệp logistics. (Mức 4 – Tổ chức)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG322DV02 – Đề án ngành Logistics và Quản lý chuỗi cung ứng",
+     "LG450DE01/ LG451DE01 – Thực tập tốt nghiệp/ Khóa luận tốt nghiệp"
+    ],
+    "evidenceCourses": [
+     "LG322DV02",
+     "LG450DE01",
+     "LG451DE01"
+    ],
+    "when": "HK1 (NH 2029-2030)\nHK2 (NH 2029-2030)",
+    "tool": "[LG322DV02] Điểm Đề án ngành, tiêu chí kế hoạch và tiến độ tự nghiên cứu\n[LG450DE01] Điểm Thực tập tốt nghiệp/ Khóa luận tốt nghiệp, tiêu chí tính chủ động và kế hoạch tự nghiên cứu",
+    "data": "[LG322DV02] Bảng điểm học phần; Rubric chấm đề án; nhật ký/tiến độ làm đề án\n[LG450DE01] Bảng điểm học phần; phiếu chấm của GV hướng dẫn và hội đồng; nhật ký thực tập",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 4
+   },
+   {
+    "id": "PI 12.1",
+    "plo": "PLO12",
+    "text": "Nhận thức các quy định pháp luật Việt Nam và cam kết quốc tế (Incoterms, công ước vận tải, hiệp định thương mại tự do) áp dụng trong hoạt động logistics. (Mức 1 – Tiếp nhận)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG321DI01 – Aviation Logistics (FIATA)",
+     "LG312DI01 – Forwarding and Customs Declaration (FIATA)",
+     "LG313DI01 – Multimodal Transport (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG313DI01",
+     "LG321DI01"
+    ],
+    "when": "HK2 (NH 2028-2029)\nHK1 (NH 2028-2029)",
+    "tool": "[LG313DI01] Điểm Kiểm tra trên lớp – cá nhân (20%), các câu hỏi đánh giá CLO1 (quy tắc UNCTAD/ICC, Nghị định 87/2009/NĐ-CP)\n[LG321DI01] Điểm Bài kiểm tra trên lớp (20%), các câu hỏi đánh giá CLO1 (quy định ICAO, IATA, Cục Hàng không)",
+    "data": "[LG313DI01] Bảng điểm thành phần; đề kiểm tra, đáp án; bài làm mẫu\n[LG321DI01] Bảng điểm thành phần; đề kiểm tra, đáp án; bài làm mẫu",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 1
+   },
+   {
+    "id": "PI 12.2",
+    "plo": "PLO12",
+    "text": "Tuân thủ quy định pháp luật, chuẩn mực đạo đức nghề nghiệp và liêm chính học thuật trong học tập và tình huống nghề nghiệp. (Mức 2 – Đáp ứng)",
+    "target": "70% SV đạt từ 6.5 điểm trở lên",
+    "core": [
+     "LG314DI01 – Sea Transport (FIATA)",
+     "LG315DI01 – Cargo and Insurance in International Transport (FIATA)",
+     "LG311DI01 – Techniques of International Trade (FIATA)"
+    ],
+    "evidenceCourses": [
+     "LG315DI01",
+     "LG314DI01"
+    ],
+    "when": "HK2 (NH 2028-2029)\nHK1 (NH 2028-2029)",
+    "tool": "[LG315DI01] Điểm Bài kiểm tra 2 – thuyết trình nhóm (30%), tiêu chí đánh giá CLO5\n[LG314DI01] Điểm Bài kiểm tra 1 – thuyết trình nhóm (30%), tiêu chí đánh giá CLO5",
+    "data": "[LG315DI01] Bảng điểm thành phần; Rubric thuyết trình; biên bản xử lý vi phạm liêm chính (nếu có)\n[LG314DI01] Bảng điểm thành phần; Rubric thuyết trình; biên bản xử lý vi phạm liêm chính (nếu có)",
+    "criterion": "Từ 6.5 trở lên",
+    "level": 2
+   }
+  ]
+ },
+ "review": {
+  "source": "Ra soat DCHP LG26 - Guideline DBCL va PI_2026-12-11.xlsx",
+  "date": "2026-12-11",
+  "pi": [
+   {
+    "pi": "PI 1.1",
+    "piLevel": 2,
+    "course": "LG206DE01",
+    "evidence": "Giữa kỳ – thuyết trình nhóm 30%, CLO1",
+    "result": "Cần sửa",
+    "issue": "BM1 ghi mã LG206DV01, thư mục chỉ có LG206DE01. Rubric 1 không có cột CLO và dùng thang cũ 4 mức nên không tách được điểm CLO1, không đọc được ngưỡng 6,5.",
+    "fix": "Chuyển Rubric 1 sang thang HD–F, thêm cột CLO, tách tiêu chí nội dung gắn CLO1; thống nhất mã trong BM1.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 1.1",
+    "piLevel": 2,
+    "course": "LG315DI01",
+    "evidence": "Bài kiểm tra 1 – bài tập, câu hỏi, tình huống 20%, CLO1",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Lập ma trận câu hỏi–CLO (Mẫu 01.2).",
+    "owner": "Bùi Hải Đăng",
+    "status": "—"
+   },
+   {
+    "pi": "PI 1.2",
+    "piLevel": 3,
+    "course": "LG311DI01",
+    "evidence": "Thi cuối kỳ 50%, CLO1",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề thi đánh dấu câu CLO1.",
+    "owner": "Bùi Hải Đăng",
+    "status": "—"
+   },
+   {
+    "pi": "PI 1.2",
+    "piLevel": 3,
+    "course": "LG312DI01",
+    "evidence": "KT cá nhân tại doanh nghiệp 20%, CLO3",
+    "result": "Khớp",
+    "issue": "Rubric 2 có bảng câu hỏi–CLO–mức.",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 2.1",
+    "piLevel": 4,
+    "course": "LG206DE01",
+    "evidence": "Thi cuối kỳ – báo cáo dự án 50%, CLO2",
+    "result": "Cần sửa",
+    "issue": "Rubric 2 chấm theo cấu trúc báo cáo, không có cột CLO, không có tiêu chí phân tích chuỗi cung ứng.",
+    "fix": "Thêm cột CLO và tiêu chí phân tích chuỗi cung ứng; cân nhắc đổi sang CLO1 (Analyze).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 2.1",
+    "piLevel": 4,
+    "course": "LG205DI01",
+    "evidence": "Thi cuối kỳ 60%, CLO3",
+    "result": "Cần sửa",
+    "issue": "CLO3 là Apply (mức 3) thấp hơn PI 2.1 (mức 4).",
+    "fix": "Đổi minh chứng sang CLO2 hoặc ra câu phân tích mức 4.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 2.2",
+    "piLevel": 5,
+    "course": "LG311DI01",
+    "evidence": "Thi cuối kỳ 50%, CLO2",
+    "result": "Cần sửa",
+    "issue": "Ma trận ghi CLO2→PLO2 mức 3 < mức 5 của PI.",
+    "fix": "Nâng mức lên 5; đề thi có câu đánh giá phương án theo chi phí và mức phục vụ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 2.2",
+    "piLevel": 5,
+    "course": "LG314DI01",
+    "evidence": "KT giữa kỳ – trắc nghiệm 20%, CLO2",
+    "result": "Cần sửa",
+    "issue": "Ma trận ghi CLO2→PLO2 mức 3; trắc nghiệm khó đo mức Đánh giá.",
+    "fix": "Nâng mức; thêm câu tình huống so sánh phương án hoặc dùng case study thi cuối kỳ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 2.3",
+    "piLevel": 6,
+    "course": "LG319DI01",
+    "evidence": "A3 – hồ sơ dự thầu (R1–R7) 40%, CLO2",
+    "result": "Khớp",
+    "issue": "R1, R3 gắn CLO2.",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 2.3",
+    "piLevel": 6,
+    "course": "LG322DV02",
+    "evidence": "Đề án ngành (toàn HP), tiêu chí thiết kế giải pháp",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "\"Toàn học phần\" gồm cả TP1 trắc nghiệm chỉ đo CLO1.",
+    "fix": "Ghi rõ TP2 + TP3, Rubric 2 tiêu chí 8 (CLO2).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 3.1",
+    "piLevel": 2,
+    "course": "LG313DI01",
+    "evidence": "KT trên lớp – cá nhân 20%, CLO1",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 3.1",
+    "piLevel": 2,
+    "course": "LG321DI01",
+    "evidence": "KT và bài tập trên lớp 20%, CLO1",
+    "result": "Khớp",
+    "issue": "Quiz tuần 10 gộp CLO1–CLO2.",
+    "fix": "Tách điểm câu CLO1 khi thu dữ liệu.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 3.2",
+    "piLevel": 3,
+    "course": "LG312DI01",
+    "evidence": "Báo cáo cuối kỳ 50%, CLO2",
+    "result": "Khớp",
+    "issue": "Rubric 3 tiêu chí 1, 4 gắn CLO2.",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 3.2",
+    "piLevel": 3,
+    "course": "LG315DI01",
+    "evidence": "Thi cuối kỳ 50%, CLO2",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề thi.",
+    "owner": "Bùi Hải Đăng",
+    "status": "—"
+   },
+   {
+    "pi": "PI 4.1",
+    "piLevel": 2,
+    "course": "LG311DI01",
+    "evidence": "KT1 – thuyết trình nhóm 30%, CLO1",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Rubric tiêu chí 1–2 gộp CLO1–3.",
+    "fix": "Tách tiêu chí nội dung theo CLO.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 4.1",
+    "piLevel": 2,
+    "course": "LG314DI01",
+    "evidence": "KT1 – thuyết trình nhóm 30%, CLO1",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Rubric tiêu chí 1–2 gộp CLO1–3.",
+    "fix": "Tách tiêu chí nội dung theo CLO.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 4.2",
+    "piLevel": 3,
+    "course": "LG312DI01",
+    "evidence": "Thuyết trình tình huống hải quan 30%, CLO4",
+    "result": "Khớp",
+    "issue": "Rubric 1 tiêu chí 1 gắn CLO4.",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 4.2",
+    "piLevel": 3,
+    "course": "LG319DI01",
+    "evidence": "A1 – thuyết trình giải pháp ngành 30%, CLO4",
+    "result": "Khớp",
+    "issue": "Rubric 1 tiêu chí 2 gắn CLO4.",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 5.1",
+    "piLevel": 3,
+    "course": "LG315DI01",
+    "evidence": "Thi cuối kỳ 50%, CLO3",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề thi.",
+    "owner": "Bùi Hải Đăng",
+    "status": "—"
+   },
+   {
+    "pi": "PI 5.1",
+    "piLevel": 3,
+    "course": "LG314DI01",
+    "evidence": "KT giữa kỳ 20%, CLO4",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề KT.",
+    "owner": "Bùi Hải Đăng",
+    "status": "—"
+   },
+   {
+    "pi": "PI 5.2",
+    "piLevel": 4,
+    "course": "LG313DI01",
+    "evidence": "Thuyết trình nhóm 30%, CLO3",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Rubric tiêu chí 1 gộp CLO3 và CLO4.",
+    "fix": "Tách tiêu chí CLO3 khỏi CLO4.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 5.2",
+    "piLevel": 4,
+    "course": "LG205DI01",
+    "evidence": "Thuyết trình nhóm 15%, CLO2 (thiết kế mặt bằng kho)",
+    "result": "Cần sửa",
+    "issue": "ĐCHP mô tả thuyết trình một bài báo khoa học, không phải thiết kế mặt bằng; rubric gộp CLO2 và CLO4.",
+    "fix": "Đổi đề thuyết trình hoặc sửa mô tả trong BM1.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 6.1",
+    "piLevel": 3,
+    "course": "LG311DI01",
+    "evidence": "KT1 – thuyết trình 30%, CLO3 (kế hoạch đàm phán)",
+    "result": "Cần sửa",
+    "issue": "Rubric không có tiêu chí kế hoạch đàm phán (mục tiêu, giới hạn, BATNA).",
+    "fix": "Thêm tiêu chí kế hoạch đàm phán gắn CLO3; có thể dùng thêm LG203 A3 tiêu chí 3.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 6.2",
+    "piLevel": 4,
+    "course": "LG312DI01",
+    "evidence": "Thuyết trình nhóm bằng tiếng Anh 30%, CLO5",
+    "result": "Không khớp",
+    "issue": "Thuyết trình tình huống hải quan, không có đàm phán.",
+    "fix": "Bỏ LG312 khỏi PI 6.2 hoặc thêm phần đàm phán và tiêu chí.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 6.2",
+    "piLevel": 4,
+    "course": "LG319DI01",
+    "evidence": "A3 – R8 trình bày và đàm phán 10%, CLO5",
+    "result": "Khớp",
+    "issue": "R8 chấm đàm phán.",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 7.1",
+    "piLevel": 3,
+    "course": "LG205DI01",
+    "evidence": "Thuyết trình nhóm 15%, CLO5",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Tiêu chí nhóm chấm theo tỷ lệ đồng thuận; ĐCHP chưa có đánh giá chéo.",
+    "fix": "Thêm đánh giá chéo 0,8–1,1.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 7.1",
+    "piLevel": 3,
+    "course": "LG313DI01",
+    "evidence": "Thuyết trình nhóm 30%, CLO5",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "ĐCHP chưa có đánh giá chéo.",
+    "fix": "Thêm đánh giá chéo.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 7.2",
+    "piLevel": 4,
+    "course": "LG206DE01",
+    "evidence": "Bài KT nhỏ – thảo luận nhóm 20%, CLO4",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Rubric 1 không có cột CLO.",
+    "fix": "Thêm cột CLO (tiêu chí nhóm → CLO4).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 7.2",
+    "piLevel": 4,
+    "course": "LG311DI01",
+    "evidence": "KT1 – thuyết trình 30%, làm việc nhóm CLO3",
+    "result": "Không khớp",
+    "issue": "Tiêu chí làm việc nhóm gắn CLO5, mà CLO5 không ánh xạ PLO7.",
+    "fix": "Gắn tiêu chí 5 cho CLO3.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 8.1",
+    "piLevel": 2,
+    "course": "LG312DI01",
+    "evidence": "Báo cáo cuối kỳ 50%, tờ khai ECUS (CLO2)",
+    "result": "Khớp",
+    "issue": "Rubric 3 tiêu chí 4.",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 8.2",
+    "piLevel": 3,
+    "course": "LG205DI01",
+    "evidence": "Thi cuối kỳ 60%, CLO3 (Excel)",
+    "result": "Cần sửa",
+    "issue": "Thi cuối kỳ là đề giấy, không có phòng máy.",
+    "fix": "Dùng bài tập Excel trên lớp hoặc thi phần Excel trên máy.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 8.2",
+    "piLevel": 3,
+    "course": "LG319DI01",
+    "evidence": "A3 – bảng giá và chi phí 40%, CLO3",
+    "result": "Khớp",
+    "issue": "R2 gắn CLO3.",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 9.1",
+    "piLevel": 3,
+    "course": "GE107DV01",
+    "evidence": "Thi cuối kỳ – kỹ năng Viết",
+    "result": "Chưa rà",
+    "issue": "Đề cương không có trong thư mục.",
+    "fix": "",
+    "owner": "Khoa Ngôn ngữ",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 9.2",
+    "piLevel": 3,
+    "course": "LG321DI01",
+    "evidence": "Thuyết trình tiếng Anh 30%, ngôn ngữ trình bày CLO5",
+    "result": "Không khớp",
+    "issue": "CLO5 không ánh xạ PLO9; rubric không có tiêu chí ngôn ngữ.",
+    "fix": "Thêm PLO9 vào CLO5 và tiêu chí trình bày tiếng Anh.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 9.2",
+    "piLevel": 3,
+    "course": "LG314DI01",
+    "evidence": "KT1 – thuyết trình tiếng Anh 30%",
+    "result": "Không khớp",
+    "issue": "Không CLO nào ánh xạ PLO9; rubric không có tiêu chí ngôn ngữ.",
+    "fix": "Thêm PLO9 và tiêu chí ngôn ngữ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 10.1",
+    "piLevel": 3,
+    "course": "LG205DI01",
+    "evidence": "Thi cuối kỳ 60%, CLO4",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề thi.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 10.1",
+    "piLevel": 3,
+    "course": "LG313DI01",
+    "evidence": "Thi cuối kỳ 50%, CLO4",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "Ma trận đề thi.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 10.2",
+    "piLevel": 4,
+    "course": "LG319DI01",
+    "evidence": "A3 40%, CLO4 (thẻ tình huống rủi ro)",
+    "result": "Cần sửa",
+    "issue": "ĐCHP không có thẻ tình huống; mốc tuần 7, 10 không chấm điểm; không có tiêu chí điều chỉnh trước thay đổi.",
+    "fix": "Thêm vào R6 một điều chỉnh trước thay đổi và mô tả thẻ tình huống.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 10.2",
+    "piLevel": 4,
+    "course": "LG321DI01",
+    "evidence": "Thuyết trình 30%, CLO4",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Chủ đề hàng đặc biệt, chưa trực tiếp là điều chỉnh trước thay đổi.",
+    "fix": "Thêm tình huống thay đổi vào đề thuyết trình.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 11.1",
+    "piLevel": 2,
+    "course": "LG206DE01",
+    "evidence": "Thi cuối kỳ – báo cáo 50%, nguồn tài liệu (CLO5)",
+    "result": "Khớp – cần ghi rõ",
+    "issue": "Rubric 2 không có cột CLO.",
+    "fix": "Gắn CLO5 cho Literature review và References.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 11.1",
+    "piLevel": 2,
+    "course": "LG321DI01",
+    "evidence": "Thuyết trình 30%, CLO5 (nguồn dữ liệu thực tế)",
+    "result": "Cần sửa",
+    "issue": "Rubric không có tiêu chí nguồn dữ liệu.",
+    "fix": "Thêm tiêu chí nguồn dữ liệu và trích dẫn gắn CLO5.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 11.2",
+    "piLevel": 4,
+    "course": "LG322DV02",
+    "evidence": "Rubric 3 tiêu chí 1 – kế hoạch và tiến độ, CLO5",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "—"
+   },
+   {
+    "pi": "PI 11.2",
+    "piLevel": 4,
+    "course": "LG450DE01",
+    "evidence": "TTTN/KLTN, tiêu chí chủ động và kế hoạch tự nghiên cứu",
+    "result": "Cần sửa",
+    "issue": "LG450: kế hoạch thực tập không tính điểm. LG451: CLO con, không có tỷ lệ, không có rubric.",
+    "fix": "LG450 thêm tiêu chí có điểm gắn CLO1; LG451 viết lại theo BM17.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 12.1",
+    "piLevel": 1,
+    "course": "LG313DI01",
+    "evidence": "KT trên lớp 20%, CLO1",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 12.1",
+    "piLevel": 1,
+    "course": "LG321DI01",
+    "evidence": "KT trên lớp 20%, CLO1",
+    "result": "Khớp",
+    "issue": "",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "—"
+   },
+   {
+    "pi": "PI 12.2",
+    "piLevel": 2,
+    "course": "LG315DI01",
+    "evidence": "KT2 – thuyết trình 30%, CLO5",
+    "result": "Cần sửa",
+    "issue": "Không có tiêu chí tuân thủ, liêm chính; tiêu chí 1 gắn CLO3 không thuộc KT2.",
+    "fix": "Thêm tiêu chí tuân thủ và khai báo AI gắn CLO5; bỏ CLO3.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "PI 12.2",
+    "piLevel": 2,
+    "course": "LG314DI01",
+    "evidence": "KT1 – thuyết trình 30%, CLO5",
+    "result": "Cần sửa",
+    "issue": "Không có tiêu chí tuân thủ, liêm chính.",
+    "fix": "Thêm tiêu chí tuân thủ gắn CLO5.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "pi": "Dòng PI 11.2 – LG450DE01 gồm cả LG451DE01 (BM1 ghi chung \"LG450DE01/ LG451DE01\").",
+    "piLevel": null,
+    "course": null,
+    "evidence": null,
+    "result": null,
+    "issue": "",
+    "fix": "",
+    "owner": "",
+    "status": ""
+   }
+  ],
+  "summary": {
+   "LG203DV01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có tên, không dùng",
+    "gOk": 13,
+    "gWarn": 6,
+    "gFail": 3,
+    "priority": "Thấp"
+   },
+   "LG205DI01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có",
+    "gOk": 12,
+    "gWarn": 6,
+    "gFail": 4,
+    "priority": "Cao"
+   },
+   "LG206DE01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Có",
+    "gOk": 10,
+    "gWarn": 4,
+    "gFail": 8,
+    "priority": "Cao"
+   },
+   "LG250DE01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Không",
+    "gOk": 13,
+    "gWarn": 5,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG250DV01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Không",
+    "gOk": 13,
+    "gWarn": 5,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG303DE01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Không",
+    "gOk": 10,
+    "gWarn": 5,
+    "gFail": 7,
+    "priority": "Trung bình"
+   },
+   "LG303DV01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Không",
+    "gOk": 9,
+    "gWarn": 4,
+    "gFail": 9,
+    "priority": "Cao"
+   },
+   "LG311DI01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Có",
+    "gOk": 8,
+    "gWarn": 7,
+    "gFail": 7,
+    "priority": "Cao"
+   },
+   "LG312DI01": {
+    "owner": "Trần Thị Trúc Lan",
+    "bm1": "Có",
+    "gOk": 9,
+    "gWarn": 8,
+    "gFail": 5,
+    "priority": "Trung bình"
+   },
+   "LG313DI01": {
+    "owner": "Trần Thị Trúc Lan",
+    "bm1": "Có",
+    "gOk": 11,
+    "gWarn": 7,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG314DI01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Có",
+    "gOk": 8,
+    "gWarn": 6,
+    "gFail": 8,
+    "priority": "Cao"
+   },
+   "LG315DI01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Có",
+    "gOk": 10,
+    "gWarn": 5,
+    "gFail": 7,
+    "priority": "Trung bình"
+   },
+   "LG316DI01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có tên, không dùng",
+    "gOk": 13,
+    "gWarn": 5,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG319DI01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có",
+    "gOk": 13,
+    "gWarn": 8,
+    "gFail": 1,
+    "priority": "Trung bình"
+   },
+   "LG321DI01": {
+    "owner": "Trần Thị Trúc Lan",
+    "bm1": "Có",
+    "gOk": 11,
+    "gWarn": 6,
+    "gFail": 5,
+    "priority": "Trung bình"
+   },
+   "LG322DV02": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có",
+    "gOk": 12,
+    "gWarn": 6,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG450DE01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Có",
+    "gOk": 13,
+    "gWarn": 5,
+    "gFail": 4,
+    "priority": "Trung bình"
+   },
+   "LG450DV01": {
+    "owner": "Đặng Huỳnh Anh Duy",
+    "bm1": "Không (BM1 dùng bản DE)",
+    "gOk": 13,
+    "gWarn": 5,
+    "gFail": 4,
+    "priority": "Thấp"
+   },
+   "LG451DE01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Có (PI 11.2, xem dòng LG450DE01)",
+    "gOk": 3,
+    "gWarn": 3,
+    "gFail": 16,
+    "priority": "Cao"
+   },
+   "LG451DV01": {
+    "owner": "Bùi Hải Đăng",
+    "bm1": "Không (BM1 dùng bản DE)",
+    "gOk": 3,
+    "gWarn": 3,
+    "gFail": 16,
+    "priority": "Cao"
+   }
+  },
+  "guideline": [
+   {
+    "course": "LG203DV01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 50% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "13/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO3 ánh xạ 6 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Lưu ý",
+    "detail": "Có GĐCT và phòng làm việc; thiếu điện thoại.",
+    "fix": "Bổ sung điện thoại.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG203DV01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 33% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "16/16 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO4 ánh xạ 6 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Có chương cho một phần tài liệu, chưa có số trang.",
+    "fix": "Bổ sung số trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG205DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 64% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "1/14 bảng chưa canh giữa; 6/14 bảng chưa lặp dòng tiêu đề; 13/14 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi Lecture 30 + Group work 15.",
+    "fix": "Sửa (2)=30, (3)=15.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "E1",
+    "criterion": "3–5 CLO, không có CLO con, một động từ Bloom",
+    "result": "Lưu ý",
+    "detail": "CLO3 dùng \"Handle\" (không thuộc Bloom).",
+    "fix": "Đổi sang Apply/Solve.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Trích dẫn chưa đúng mẫu Tác giả (năm). Tên in nghiêng. Nơi: NXB.",
+    "fix": "Sửa theo mẫu.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Hugos (2018) quá 5 năm.",
+    "fix": "Thay bằng ấn bản mới hơn hoặc giáo trình ≥2021.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Chưa đạt",
+    "detail": "Rubric thang cũ 4 mức (8–10/6–<8/4–<6/<4), không có cột CLO.",
+    "fix": "Chuyển sang mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG206DE01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Lưu ý",
+    "detail": "Đầu đề cương ghi 26.2, Kế hoạch rà soát ghi HK3 2026–2027 (26.3).",
+    "fix": "Thống nhất học kỳ.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 18% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 35% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "16/16 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Tài liệu bắt buộc là quy định và hướng dẫn của khoa, không có giáo trình (chấp nhận được với HP thực tập).",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Lưu ý",
+    "detail": "Tài liệu hướng dẫn của khoa không ghi năm.",
+    "fix": "Ghi năm ban hành.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DE01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Lưu ý",
+    "detail": "Đầu đề cương ghi 26.2, Kế hoạch rà soát ghi HK3 2026–2027 (26.3).",
+    "fix": "Thống nhất học kỳ.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 19% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 37% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "16/16 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Tài liệu bắt buộc là quy định và hướng dẫn của khoa, không có giáo trình (chấp nhận được với HP thực tập).",
+    "fix": "",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Lưu ý",
+    "detail": "Tài liệu hướng dẫn của khoa không ghi năm.",
+    "fix": "Ghi năm ban hành.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG250DV01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 64% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "1/13 bảng chưa canh giữa; 4/13 bảng chưa lặp dòng tiêu đề; 11/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 39 + làm việc nhóm 6.",
+    "fix": "Sửa (2)=39, (3)=6.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Trích dẫn kiểu IEEE, chưa đúng mẫu Tác giả (năm). Tên. Nơi: NXB.",
+    "fix": "Sửa theo mẫu.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Alderton & Saieva (2020) quá 5 năm.",
+    "fix": "Thay hoặc chuyển sang tham khảo.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Lưu ý",
+    "detail": "Kiểm tra lần 2 (thực hành phần mềm 20%) không có rubric.",
+    "fix": "Thêm rubric thực hành.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DE01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 31% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "2/13 bảng chưa canh giữa; 4/13 bảng chưa lặp dòng tiêu đề; 9/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 39 + làm việc nhóm 6.",
+    "fix": "Sửa (2)=39, (3)=6.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "C",
+    "criterion": "50–200 từ, 1–2 đoạn, không gạch đầu dòng",
+    "result": "Chưa đạt",
+    "detail": "Tóm tắt 296 từ (>200).",
+    "fix": "Rút còn 100–200 từ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Trích dẫn kiểu IEEE, chưa đúng mẫu Tác giả (năm). Tên. Nơi: NXB.",
+    "fix": "Sửa theo mẫu.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Alderton & Saieva (2020) quá 5 năm.",
+    "fix": "Thay hoặc chuyển sang tham khảo.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Lưu ý",
+    "detail": "Kiểm tra lần 2 (thực hành phần mềm 20%) không có rubric.",
+    "fix": "Thêm rubric thực hành.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG303DV01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Đã đổi tên ngày 11/12/2026 theo mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 67% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "1/13 bảng chưa canh giữa; 4/13 bảng chưa lặp dòng tiêu đề; 11/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 39 + làm việc nhóm 6.",
+    "fix": "Sửa (2)=39, (3)=6.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Có ma trận; CLO2→PLO2 chỉ mức 3, thấp hơn PI 2.2 (mức 5).",
+    "fix": "Nâng mức nếu CLO2 đo mức Đánh giá.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Trích dẫn kiểu IEEE, chưa đúng mẫu Tác giả (năm). Tên. Nơi: NXB.",
+    "fix": "Sửa theo mẫu.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Murphy & Knemeyer (2017) quá 5 năm.",
+    "fix": "Thay hoặc chuyển sang tham khảo.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Lưu ý",
+    "detail": "Test 2 (bài tập cá nhân 20%) không có rubric hay đáp án mô tả.",
+    "fix": "Thêm rubric hoặc ma trận đáp án.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG311DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 33% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "15/15 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Lưu ý",
+    "detail": "(2)=42, (3)=3 nhưng mục F ghi giảng 36 + thuyết trình 6 + thực tế 3.",
+    "fix": "Sửa (2)=36, (3)=9 nếu thuyết trình tính là hoạt động.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO4 ánh xạ 6 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Tài liệu bắt buộc là tài liệu FIATA nội bộ, Incoterms và văn bản luật; không có giáo trình.",
+    "fix": "Bổ sung một giáo trình giao nhận/hải quan.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Lưu ý",
+    "detail": "Incoterms 2020 (ICC 2019) và Luật Hải quan 2014 là bản hiện hành, nên chấp nhận được.",
+    "fix": "",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Ghi Acting Dean/Vice Dean, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT và đủ thông tin liên hệ.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG312DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 38% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "15/15 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Lưu ý",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 36 + thuyết trình 6 + kiểm tra 3.",
+    "fix": "Sửa (2)=36, (3)=9.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO4 ánh xạ 5 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Có chương cho một phần tài liệu, chưa có số trang.",
+    "fix": "Bổ sung số trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Ghi Acting Dean/Vice Dean, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT và đủ thông tin liên hệ.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG313DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Đã đổi tên ngày 11/12/2026 theo mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 62% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "1/13 bảng chưa canh giữa; 4/13 bảng chưa lặp dòng tiêu đề; 11/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 39 + làm việc nhóm 6.",
+    "fix": "Sửa (2)=39, (3)=6.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Có ma trận; CLO2→PLO2 chỉ mức 3, thấp hơn PI 2.2 (mức 5).",
+    "fix": "Nâng mức nếu CLO2 đo mức Đánh giá.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "F",
+    "criterion": "Mô tả hình thức tổ chức, ngôn ngữ giảng dạy, yêu cầu SV",
+    "result": "Lưu ý",
+    "detail": "Bảng hình thức tổ chức thiếu dòng tổng.",
+    "fix": "Thêm dòng Total.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "[3] \"FIATA internal material(s)\" chưa đúng mẫu trích dẫn.",
+    "fix": "Ghi tác giả (năm). Tên. Nơi: NXB.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Stopford (2009) quá 5 năm.",
+    "fix": "Thay hoặc chuyển sang tham khảo.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "K1",
+    "criterion": "Mỗi buổi có CLO",
+    "result": "Chưa đạt",
+    "detail": "Cột CLOs để trống ở cả 15 buổi.",
+    "fix": "Điền CLO từng buổi.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG314DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Đã đổi tên ngày 11/12/2026 theo mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 64% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "1/13 bảng chưa canh giữa; 4/13 bảng chưa lặp dòng tiêu đề; 11/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 39 + làm việc nhóm 6.",
+    "fix": "Sửa (2)=39, (3)=6.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Lưu ý",
+    "detail": "Tài liệu tham khảo chủ yếu là đường link website, nhiều link cũ.",
+    "fix": "Thay bằng tài liệu có tác giả, năm.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Rowbotham (2014) và Brown (1998) quá 5 năm.",
+    "fix": "Thay giáo trình bắt buộc.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Lưu ý",
+    "detail": "Test 1 (bài tập, tình huống 20%) không có đáp án/rubric.",
+    "fix": "Thêm ma trận đáp án.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG315DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 50% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "13/13 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG316DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 50% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "15/15 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO4 ánh xạ 6 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Đã ghi chương/trang; cần cộng lại tổng ≤400 trang (bản rà soát trước ước tính >400).",
+    "fix": "Cộng và cắt nếu vượt.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Lưu ý",
+    "detail": "Có GĐCT và phòng làm việc; thiếu điện thoại.",
+    "fix": "Bổ sung điện thoại.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG319DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Lưu ý",
+    "detail": "10/15 buổi có trang.",
+    "fix": "Bổ sung trang cho 5 buổi còn lại.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "TT1",
+    "criterion": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)",
+    "result": "Lưu ý",
+    "detail": "Tên cũ đã đúng mẫu. Mã …DI01 (FIATA) khác CTĐT/BM12 và Kế hoạch rà soát ghi …DE01.",
+    "fix": "Thống nhất mã với P.ĐBCL trước khi nộp.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 38% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "15/15 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Lưu ý",
+    "detail": "(2)=45, (3)=0 nhưng mục F ghi giảng 36 + thuyết trình 6 + kiểm tra 3.",
+    "fix": "Sửa (2)=36, (3)=9.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "E2",
+    "criterion": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất",
+    "result": "Lưu ý",
+    "detail": "CLO4 ánh xạ 5 PLO.",
+    "fix": "Giữ 2–4 PLO mạnh nhất.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Lưu ý",
+    "detail": "Rubric thuyết trình dùng mức theo số lỗi, số phút trễ, tỷ lệ đồng thuận; tiêu chí gộp nhiều CLO.",
+    "fix": "Viết lại mức theo mẫu rubric khoa.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Ghi Acting Dean/Vice Dean, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT và đủ thông tin liên hệ.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG321DI01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Trần Thị Trúc Lan",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Lưu ý",
+    "detail": "Chỉ 52% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "15/15 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "Toàn bộ (1)–(7) ghi 00 (chỉ (4)=90); mục F cũng ghi 00 tiết.",
+    "fix": "Ghi số tuần hoặc số tiết workshop, gặp GVHD.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "F",
+    "criterion": "Mô tả hình thức tổ chức, ngôn ngữ giảng dạy, yêu cầu SV",
+    "result": "Lưu ý",
+    "detail": "Bảng loại phòng ghi 00 tiết; bảng hình thức không có số tiết.",
+    "fix": "Ghi số tiết/tuần.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Có chương cho một phần tài liệu, chưa có số trang.",
+    "fix": "Bổ sung số trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "H1",
+    "criterion": "≥3 thành phần, cuối kỳ ≥50%, tổng 100%, mỗi TP gắn CLO",
+    "result": "Lưu ý",
+    "detail": "Chưa rõ thành phần nào là cuối kỳ ≥50% (TP2 50% GVHD, TP3 30% phản biện).",
+    "fix": "Ghi rõ thành phần cuối kỳ.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG322DV02",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Lưu ý",
+    "detail": "Đầu đề cương ghi 26.2, Kế hoạch rà soát ghi HK1 2027–2028 (27.1).",
+    "fix": "Thống nhất học kỳ.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 17% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 39% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "16/16 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Lưu ý",
+    "detail": "Tài liệu hướng dẫn của khoa không ghi năm.",
+    "fix": "Ghi năm ban hành.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Saunders ghi chương, chưa có trang.",
+    "fix": "Bổ sung số trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DE01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Lưu ý",
+    "detail": "Đầu đề cương ghi 26.2, Kế hoạch rà soát ghi HK1 2027–2028 (27.1).",
+    "fix": "Thống nhất học kỳ.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 17% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 40% đoạn văn thụt 1 cm.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "16/16 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Lưu ý",
+    "detail": "Tài liệu hướng dẫn của khoa không ghi năm.",
+    "fix": "Ghi năm ban hành.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Lưu ý",
+    "detail": "Saunders ghi chương, chưa có trang.",
+    "fix": "Bổ sung số trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Chưa có số điện thoại; giờ tiếp SV ghi \"theo lịch hẹn\".",
+    "fix": "Bổ sung điện thoại, phòng, giờ tiếp SV cụ thể.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG450DV01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Đặng Huỳnh Anh Duy",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 12% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 45% đoạn văn thụt 1 cm; 80% đoạn giãn dòng 1,15; 75% đoạn canh đều.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "2/9 bảng chưa canh giữa; 6/9 bảng chưa lặp dòng tiêu đề; 9/9 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(1) ghi \"15 tuần\" nhưng (2)=45 tiết; HP 9 tín chỉ; không có bảng loại phòng ở mục F.",
+    "fix": "Ghi đơn vị thống nhất (tuần) như LG450.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "C",
+    "criterion": "50–200 từ, 1–2 đoạn, không gạch đầu dòng",
+    "result": "Chưa đạt",
+    "detail": "Tóm tắt 3 đoạn.",
+    "fix": "Gộp còn 1–2 đoạn.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "E1",
+    "criterion": "3–5 CLO, không có CLO con, một động từ Bloom",
+    "result": "Chưa đạt",
+    "detail": "7 CLO, dùng CLO con (CLO1.1…CLO4.1).",
+    "fix": "Viết lại 3–5 CLO theo mẫu BM17.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "F",
+    "criterion": "Mô tả hình thức tổ chức, ngôn ngữ giảng dạy, yêu cầu SV",
+    "result": "Chưa đạt",
+    "detail": "Không ghi ngôn ngữ giảng dạy, không có bảng hình thức tổ chức.",
+    "fix": "Bổ sung theo BM17.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Chưa đạt",
+    "detail": "Chỉ ghi \"Quy định…\" và \"Sổ tay KLTN\", không có năm, nơi ban hành; không có giáo trình phương pháp nghiên cứu.",
+    "fix": "Ghi đầy đủ như LG450 (Quy định 2025, Saunders 2023).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Không ghi năm.",
+    "fix": "",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "H1",
+    "criterion": "≥3 thành phần, cuối kỳ ≥50%, tổng 100%, mỗi TP gắn CLO",
+    "result": "Chưa đạt",
+    "detail": "Không ghi tỷ lệ; điểm = trung bình 3 thành phần (cuối kỳ <50%); không gắn CLO.",
+    "fix": "Lập bảng thành phần có tỷ lệ và CLO như LG450.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Chưa đạt",
+    "detail": "Không có rubric, chỉ dẫn Sổ tay KLTN.",
+    "fix": "Đưa phiếu chấm GVHD, phản biện, hội đồng vào phụ lục.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Chưa đạt",
+    "detail": "Không có rubric.",
+    "fix": "",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "K1",
+    "criterion": "Mỗi buổi có CLO",
+    "result": "Chưa đạt",
+    "detail": "Bảng kế hoạch không có cột CLO.",
+    "fix": "Thêm cột CLO.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DE01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "TT2",
+    "criterion": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát",
+    "result": "Chưa đạt",
+    "detail": "Dòng \"Áp dụng từ học kỳ\" còn để trống.",
+    "fix": "Điền học kỳ theo Kế hoạch rà soát.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "TT3",
+    "criterion": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm",
+    "result": "Lưu ý",
+    "detail": "Khoảng 15% chữ nội dung không phải 13 pt. Tiêu đề 16 pt, lề 2,54 cm, A4 đúng.",
+    "fix": "Chuyển toàn bộ chữ nội dung về 13 pt.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "TT4",
+    "criterion": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều",
+    "result": "Chưa đạt",
+    "detail": "Chỉ 38% đoạn văn thụt 1 cm; 74% đoạn giãn dòng 1,15; 69% đoạn canh đều.",
+    "fix": "Áp First line 1 cm, Line spacing 1.15, Justify cho đoạn văn (trừ gạch đầu dòng).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "TT5",
+    "criterion": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window",
+    "result": "Chưa đạt",
+    "detail": "3/9 bảng chưa canh giữa; 7/9 bảng chưa lặp dòng tiêu đề; 7/9 bảng chưa autofit window.",
+    "fix": "Chọn bảng → AutoFit → AutoFit Window; Repeat Header Rows; canh giữa.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "A",
+    "criterion": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F",
+    "result": "Chưa đạt",
+    "detail": "(1) ghi \"15 tuần\" nhưng (2)=45 tiết; HP 9 tín chỉ; không có bảng loại phòng ở mục F.",
+    "fix": "Ghi đơn vị thống nhất (tuần) như LG450.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "C",
+    "criterion": "50–200 từ, 1–2 đoạn, không gạch đầu dòng",
+    "result": "Chưa đạt",
+    "detail": "Tóm tắt 3 đoạn.",
+    "fix": "Gộp còn 1–2 đoạn.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "E1",
+    "criterion": "3–5 CLO, không có CLO con, một động từ Bloom",
+    "result": "Chưa đạt",
+    "detail": "7 CLO, dùng CLO con (CLO1.1…CLO4.1).",
+    "fix": "Viết lại 3–5 CLO theo mẫu BM17.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "E3",
+    "criterion": "Có ma trận mức CLO–PLO để đối chiếu mức BM12",
+    "result": "Lưu ý",
+    "detail": "Không có ma trận mức CLO–PLO (Phụ lục 2), chưa đối chiếu được mức BM12.",
+    "fix": "Thêm Phụ lục ma trận mức.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "F",
+    "criterion": "Mô tả hình thức tổ chức, ngôn ngữ giảng dạy, yêu cầu SV",
+    "result": "Chưa đạt",
+    "detail": "Không ghi ngôn ngữ giảng dạy, không có bảng hình thức tổ chức.",
+    "fix": "Bổ sung theo BM17.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "G1",
+    "criterion": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu",
+    "result": "Chưa đạt",
+    "detail": "Chỉ ghi \"Quy định…\" và \"Sổ tay KLTN\", không có năm, nơi ban hành; không có giáo trình phương pháp nghiên cứu.",
+    "fix": "Ghi đầy đủ như LG450 (Quy định 2025, Saunders 2023).",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "G2",
+    "criterion": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm",
+    "result": "Chưa đạt",
+    "detail": "Không ghi năm.",
+    "fix": "",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "G3",
+    "criterion": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu",
+    "result": "Chưa đạt",
+    "detail": "Không ghi chương và trang cho tài liệu bắt buộc.",
+    "fix": "Ghi chương, trang; cộng ≤400 trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "G4",
+    "criterion": "Phần mềm ghi tên và phiên bản",
+    "result": "Lưu ý",
+    "detail": "Dùng phần mềm (Excel/ECUS/V-TOS/Stata…) nhưng chưa ghi phiên bản.",
+    "fix": "Ghi dòng \"Phần mềm: Microsoft Excel (Microsoft 365)…\".",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "H1",
+    "criterion": "≥3 thành phần, cuối kỳ ≥50%, tổng 100%, mỗi TP gắn CLO",
+    "result": "Chưa đạt",
+    "detail": "Không ghi tỷ lệ; điểm = trung bình 3 thành phần (cuối kỳ <50%); không gắn CLO.",
+    "fix": "Lập bảng thành phần có tỷ lệ và CLO như LG450.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "H2",
+    "criterion": "Có rubric cho mọi thành phần không có đáp án",
+    "result": "Chưa đạt",
+    "detail": "Không có rubric, chỉ dẫn Sổ tay KLTN.",
+    "fix": "Đưa phiếu chấm GVHD, phản biện, hội đồng vào phụ lục.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "H3",
+    "criterion": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng",
+    "result": "Chưa đạt",
+    "detail": "Không có rubric.",
+    "fix": "",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "J",
+    "criterion": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV",
+    "result": "Chưa đạt",
+    "detail": "Liệt kê Trưởng khoa/Phó khoa và GV, không có GĐCT; thiếu điện thoại, phòng.",
+    "fix": "Ghi GĐCT (hoặc lãnh đạo khoa) và đủ thông tin liên hệ.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "K1",
+    "criterion": "Mỗi buổi có CLO",
+    "result": "Chưa đạt",
+    "detail": "Bảng kế hoạch không có cột CLO.",
+    "fix": "Thêm cột CLO.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   },
+   {
+    "course": "LG451DV01",
+    "code": "K2",
+    "criterion": "Tài liệu mỗi buổi ghi chương và trang",
+    "result": "Chưa đạt",
+    "detail": "Tài liệu từng buổi chỉ ghi chương/số tài liệu, không ghi trang.",
+    "fix": "Ghi chương và trang.",
+    "owner": "Bùi Hải Đăng",
+    "status": "Chưa sửa"
+   }
+  ],
+  "criteria": {
+   "TT1": {
+    "section": "Thể thức",
+    "text": "Tên file theo mẫu MSHP_Ten hoc phan_HK (DV không dấu, DE/DI tiếng Anh)"
+   },
+   "TT2": {
+    "section": "Thể thức",
+    "text": "Ghi học kỳ áp dụng ở đầu đề cương, khớp Kế hoạch rà soát"
+   },
+   "TT3": {
+    "section": "Thể thức",
+    "text": "Chữ nội dung 13 pt, tiêu đề 16 pt, A4, lề 2,54 cm"
+   },
+   "TT4": {
+    "section": "Thể thức",
+    "text": "Đoạn văn thụt đầu dòng 1 cm, giãn dòng 1,15, canh đều"
+   },
+   "TT5": {
+    "section": "Thể thức",
+    "text": "Bảng canh giữa, lặp dòng tiêu đề, AutoFit Window"
+   },
+   "A": {
+    "section": "A. Thông tin HP",
+    "text": "(1) = (2) + (3) = (5) + (6) + (7) và khớp mục F"
+   },
+   "C": {
+    "section": "C. Tóm tắt",
+    "text": "50–200 từ, 1–2 đoạn, không gạch đầu dòng"
+   },
+   "D": {
+    "section": "D. Mục tiêu",
+    "text": "2–5 CO, mỗi CO bắt đầu bằng động từ"
+   },
+   "E1": {
+    "section": "E. CLO",
+    "text": "3–5 CLO, không có CLO con, một động từ Bloom"
+   },
+   "E2": {
+    "section": "E. CLO",
+    "text": "Mỗi CLO ánh xạ 2–4 PLO mạnh nhất"
+   },
+   "E3": {
+    "section": "E. CLO",
+    "text": "Có ma trận mức CLO–PLO để đối chiếu mức BM12"
+   },
+   "F": {
+    "section": "F. Phương thức",
+    "text": "Mô tả hình thức tổ chức, ngôn ngữ giảng dạy, yêu cầu SV"
+   },
+   "G1": {
+    "section": "G. Tài liệu",
+    "text": "≥1 giáo trình, tối đa 3 tài liệu bắt buộc, trích dẫn đúng mẫu"
+   },
+   "G2": {
+    "section": "G. Tài liệu",
+    "text": "Tài liệu bắt buộc là bản mới nhất, xuất bản trong 5 năm"
+   },
+   "G3": {
+    "section": "G. Tài liệu",
+    "text": "Ghi chương và trang; tổng ≤400 trang nếu >1 tài liệu"
+   },
+   "G4": {
+    "section": "G. Tài liệu",
+    "text": "Phần mềm ghi tên và phiên bản"
+   },
+   "H1": {
+    "section": "H. Đánh giá",
+    "text": "≥3 thành phần, cuối kỳ ≥50%, tổng 100%, mỗi TP gắn CLO"
+   },
+   "H2": {
+    "section": "H. Đánh giá",
+    "text": "Có rubric cho mọi thành phần không có đáp án"
+   },
+   "H3": {
+    "section": "H. Đánh giá",
+    "text": "Rubric theo mẫu khoa: thang HD–F, cột CLO, mức mô tả chất lượng"
+   },
+   "J": {
+    "section": "J. Giảng viên",
+    "text": "GĐCT/lãnh đạo khoa; đủ email, điện thoại, phòng, giờ tiếp SV"
+   },
+   "K1": {
+    "section": "K. Kế hoạch",
+    "text": "Mỗi buổi có CLO"
+   },
+   "K2": {
+    "section": "K. Kế hoạch",
+    "text": "Tài liệu mỗi buổi ghi chương và trang"
+   }
+  }
+ }
+}
