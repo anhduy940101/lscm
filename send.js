@@ -7,7 +7,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const KEY = 'cmsSend';
   const datasets = () => window.CMS_DATASETS || [];
-  let cfg = { url: '', key: '', semester: '', note: '', flags: true };
+  let cfg = { url: '', key: '', semester: '', note: '', flags: true, tpl: false };
   try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
   const st = { d: null, sel: new Set(), busy: false, staff: [] };
   try { st.staff = JSON.parse(localStorage.getItem('cmsStaff') || '[]'); } catch (e) { /* ignore */ }
@@ -25,7 +25,7 @@
 
   function saveCfg() {
     cfg.url = $('sndUrl').value.trim(); cfg.key = $('sndKey').value.trim(); cfg.semester = $('sndSem').value.trim();
-    cfg.note = $('sndNote').value; cfg.flags = $('sndFlags').checked;
+    cfg.note = $('sndNote').value; cfg.flags = $('sndFlags').checked; cfg.tpl = $('sndTpl').checked;
     try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
   }
   async function call(action, extra) {
@@ -57,6 +57,7 @@
       </div>
       <div style="margin-top:10px"><label>Message to lecturers (optional, added to every email)</label><textarea id="sndNote" placeholder="Ví dụ: Thầy/Cô vui lòng gửi lại đề cương đã chỉnh sửa trước ngày …">${esc(cfg.note)}</textarea></div>
       <label style="color:var(--ink);font-size:14px;margin-top:8px"><input type="checkbox" id="sndFlags" ${cfg.flags ? 'checked' : ''}> Include the revision flags (high and medium) for each course</label>
+      <label style="color:var(--ink);font-size:14px;margin-top:4px"><input type="checkbox" id="sndTpl" ${cfg.tpl ? 'checked' : ''}> Attach each course's templates pack (chosen in <b>Course documents</b>), e.g. the BM forms and guides for internship supervisors</label>
       <div class="btns"><button class="sec" id="sndTest">Test connection</button><button class="sec" id="sndSeed">Fill the Sheet from this dataset</button></div>
       <p class="hint" id="sndMsg"></p>
     </section>
@@ -80,7 +81,7 @@
     $('sndAll').addEventListener('click', () => { d.courses.forEach((c) => st.sel.add(c.code)); render(); });
     $('sndNone').addEventListener('click', () => { st.sel.clear(); render(); });
     v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); }));
-    ['sndUrl', 'sndKey', 'sndNote', 'sndFlags'].forEach((id) => $(id).addEventListener('change', saveCfg));
+    ['sndUrl', 'sndKey', 'sndNote', 'sndFlags', 'sndTpl'].forEach((id) => $(id).addEventListener('change', saveCfg));
     $('sndSem').addEventListener('change', () => { saveCfg(); render(); });
     v.querySelectorAll('.sndL').forEach((sel) => sel.addEventListener('change', () => { setAssign(sel.dataset.code, sel.value); render(); }));
     $('sndOwners').addEventListener('click', () => { try { localStorage.removeItem(aKey()); } catch (e) { /* ignore */ } render(); });
@@ -106,7 +107,7 @@
       if (!window.confirm(`Send ${list.length} course(s) for ${cfg.semester} to their lecturers now?`)) return;
       msg('Sending… this can take a minute.');
       const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
-      const j = await call('send', { semester: cfg.semester, note: cfg.note, packs });
+      const j = await call('send', { semester: cfg.semester, note: cfg.note, templates: cfg.tpl, packs });
       msg(`Sent ${j.sent.length} email(s).`);
       out(`<h3 style="font-size:14px">Sent</h3><table><tr><th>Lecturer</th><th>Email</th><th>Courses</th><th>Files</th></tr>${j.sent.map((s) => `<tr><td>${esc(s.lecturer)}</td><td>${esc(s.email)}</td><td>${esc(s.courses.join(', '))}</td><td>${s.attachments}</td></tr>`).join('')}</table>${probs(j.problems)}`);
     }));
@@ -125,5 +126,5 @@
     if (st.busy) return; st.busy = true;
     try { await fn(); } catch (e) { msg(String(e.message || e)); } finally { st.busy = false; }
   }
-  window.Sender = { init: render, render };
+  window.Sender = { init: render, render, call: (a, x) => { if (!$('sndUrl')) render(); return call(a, x); } };
 })();

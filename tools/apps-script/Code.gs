@@ -7,7 +7,9 @@ const SHEET_LECT = 'Lecturers';
 const SHEET_LOG = 'Log';
 const SHEET_STAFF = 'Staff';
 const STAFF_HEAD = ['Name', 'Email', 'Active (Y/N)'];
-const LECT_HEAD = ['Course code', 'Course title', 'Lecturer', 'Email', 'Syllabus file ID (optional)', 'CC (optional)'];
+const LECT_HEAD = ['Course code', 'Course title', 'Lecturer', 'Email', 'Syllabus file ID (optional)', 'CC (optional)', 'Documents folder ID'];
+const SHEET_DOCS = 'Documents';
+const DOCS_HEAD = ['Course', 'Category', 'Form', 'Title', 'Semester', 'Modified', 'In pack (Y/N)', 'File ID', 'Link', 'Size (KB)'];
 const LOG_HEAD = ['Sent at', 'Semester', 'Lecturer', 'Email', 'Courses', 'Attachments', 'Receipt ID', 'Confirmed at'];
 
 /** Run once from the editor: creates the two sheets and the access key. */
@@ -16,6 +18,8 @@ function setup() {
   sheet_(ss, SHEET_LECT, LECT_HEAD);
   sheet_(ss, SHEET_LOG, LOG_HEAD);
   sheet_(ss, SHEET_STAFF, STAFF_HEAD);
+  sheet_(ss, SHEET_DOCS, DOCS_HEAD);
+  const lh = ss.getSheetByName(SHEET_LECT); if (!lh.getRange(1, 7).getValue()) lh.getRange(1, 7).setValue(LECT_HEAD[6]).setFontWeight('bold');
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('ACCESS_KEY')) p.setProperty('ACCESS_KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 20));
   Logger.log('Access key (paste it on the site): ' + p.getProperty('ACCESS_KEY'));
@@ -32,6 +36,10 @@ function doPost(e) {
       case 'seed': return out_(seed_(req.courses || []));
       case 'staff': return out_({ ok: true, staff: staff_() });
       case 'addStaff': return out_(addStaff_(req.name, req.email));
+      case 'docs': return out_(docs_(req.code));
+      case 'scanDocs': return out_(scanDocs_(req.code));
+      case 'setFolder': return out_(setFolder_(req.code, req.folder));
+      case 'setPack': return out_(setPack_(req.fileId, req.on));
       case 'preview': { const p = plan_(req.packs || []); return out_({ ok: true, groups: p.groups, problems: p.problems }); }
       case 'send': return out_(send_(req));
       case 'log': return out_(log_(req.semester));
@@ -140,11 +148,19 @@ function send_(req) {
         files.push(pdf); names.push(pdf.getName());
       }
     });
+    let packNote = '';
+    if (req.templates) {
+      const seen = {}, tpl = [];
+      g.courses.forEach(function (c) { packFiles_(c.code).forEach(function (d) { if (!seen[d.id]) { seen[d.id] = 1; tpl.push(d); } }); });
+      const size = files.reduce(function (t, b) { return t + b.getBytes().length; }, 0) + tpl.reduce(function (t, d) { return t + d.kb * 1024; }, 0);
+      if (size < 20 * 1024 * 1024) tpl.forEach(function (d) { const b = fileBlob_(DriveApp.getFileById(d.id)); files.push(b); names.push(b.getName()); });
+      if (tpl.length) packNote = '<p><b>Biểu mẫu và hướng dẫn của học phần</b>' + (size < 20 * 1024 * 1024 ? ' (đính kèm)' : ' (dung lượng lớn, xem liên kết)') + ':</p><ul>' + tpl.map(function (d) { return '<li><a href="' + d.link + '">' + h_(d.title) + '</a></li>'; }).join('') + '</ul>';
+    }
     const id = Utilities.getUuid();
     const link = base + '?ack=' + id;
     const codes = g.courses.map(function (c) { return c.code; }).join(', ');
     const subject = '[' + sem + '] Đề cương học phần và rubric – ' + codes;
-    const html = body_(g, sem, req.note, link, sender);
+    const html = body_(g, sem, req.note, link, sender).replace('<p>Sau khi nhận', packNote + '<p>Sau khi nhận');
     const opts = { htmlBody: html, attachments: files, name: sender };
     const cc = [ccAll, g.cc].filter(function (x) { return x; }).join(',');
     if (cc) opts.cc = cc;
@@ -186,7 +202,7 @@ function lecturers_() {
   const v = sh.getDataRange().getValues(), m = {};
   for (let r = 1; r < v.length; r++) {
     const code = String(v[r][0]).trim().toUpperCase(); if (!code) continue;
-    m[code] = { title: v[r][1], lecturer: v[r][2], email: String(v[r][3]).trim(), fileId: String(v[r][4]).trim(), cc: String(v[r][5]).trim() };
+    m[code] = { row: r + 1, title: v[r][1], lecturer: v[r][2], email: String(v[r][3]).trim(), fileId: String(v[r][4]).trim(), cc: String(v[r][5]).trim(), folder: String(v[r][6] || '').trim() };
   }
   return m;
 }
@@ -219,3 +235,93 @@ function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function h_(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function iso_(d) { return d instanceof Date ? d.toISOString() : (d ? String(d) : ''); }
+
+
+// ---------- course documents ----------
+const stem_ = function (code) { return String(code || '').toUpperCase().slice(0, 5); };
+
+/** Saves the Drive folder that holds a course's documents (shared by the DE / DI / DV versions). */
+function setFolder_(code, folder) {
+  const m = String(folder || '').match(/folders\/([\w-]{10,})/) || String(folder || '').match(/^([\w-]{10,})$/);
+  if (!m) return { ok: false, error: 'Paste the Drive folder link (…/folders/…)' };
+  DriveApp.getFolderById(m[1]).getName();
+  seed_([{ code: code }]);
+  const L = lecturers_(), sh = sheet_(SpreadsheetApp.getActive(), SHEET_LECT, LECT_HEAD);
+  Object.keys(L).forEach(function (k) { if (stem_(k) === stem_(code)) sh.getRange(L[k].row, 7).setValue(m[1]); });
+  return { ok: true };
+}
+function folderOf_(code) {
+  const L = lecturers_();
+  const own = L[String(code).toUpperCase()]; if (own && own.folder) return own.folder;
+  const k = Object.keys(L).find(function (x) { return stem_(x) === stem_(code) && L[x].folder; });
+  return k ? L[k].folder : '';
+}
+
+function classify_(name, code) {
+  const n = String(name), form = (n.match(/(?:^|[^A-Za-z])BM\s*0?(\d{1,2}[a-z]?)(?![A-Za-z0-9])/i) || [])[1];
+  const sem = (n.match(/HK\s*(\d{3,4})/i) || n.match(/[_\s-](2[3-9]\d{2})\b/) || [])[1] || '';
+  let cat = 'other';
+  const admin = /QĐ|QD[_\s.-]|quyết định|bảng điểm|bang diem|danh sách|\bDS[_\s]|LỊCH|lịch|lich hoi dong|phân công|phan cong|thống kê|thong ke|biên bản|bien ban|GV\s+hướng dẫn|GV\s+Hướng dẫn|GVHD/i;
+  if (admin.test(n) && !form) cat = 'admin';
+  else if (new RegExp(stem_(code) + '(DE|DI|DV)\\d{2}', 'i').test(n)) cat = 'syllabus';
+  else if (/BC\.?\s?TTTN|BÁO CÁO TT|bao cao tt|ĐÃ XONG|_ ?[A-ZĐ][a-zà-ỹ]+ [A-ZĐ]/.test(n) && !form) cat = 'student';
+  else if (form || /hướng dẫn|huong dan|\bHD_|guide|mẫu|\bmau\b|template|sinh hoat|sinh hoạt|mLearning/i.test(n)) cat = 'template';
+  return { cat: cat, form: form ? 'BM' + form.replace(/^(\d)([a-z]?)$/i, '0$1$2') : '', sem: sem };
+}
+
+/** Indexes every file under the course folder (4 levels) into the Documents tab. Keeps earlier pack choices. */
+function scanDocs_(code) {
+  const fid = folderOf_(code);
+  if (!fid) return { ok: false, error: 'No documents folder for ' + stem_(code) + ' yet. Paste the folder link first.' };
+  const sh = sheet_(SpreadsheetApp.getActive(), SHEET_DOCS, DOCS_HEAD), v = sh.getDataRange().getValues();
+  const keep = {}, other = [];
+  for (let r = 1; r < v.length; r++) { if (v[r][0] === stem_(code)) keep[v[r][7]] = v[r][6]; else other.push(v[r]); }
+  const found = [];
+  (function walk(folder, depth) {
+    const it = folder.getFiles();
+    while (it.hasNext()) {
+      const f = it.next(), c = classify_(f.getName(), code);
+      found.push({ f: f, c: c });
+    }
+    if (depth < 4) { const sub = folder.getFolders(); while (sub.hasNext()) walk(sub.next(), depth + 1); }
+  })(DriveApp.getFolderById(fid), 0);
+  // Default pack = newest file of each form code (or each guide title) among templates.
+  const newest = {};
+  found.filter(function (x) { return x.c.cat === 'template'; }).forEach(function (x) {
+    const k = x.c.form || x.f.getName().replace(/[_\s-]*(HK\s*)?\d{3,4}.*$/i, '').toLowerCase();
+    if (!newest[k] || x.f.getLastUpdated() > newest[k].getLastUpdated()) newest[k] = x.f;
+  });
+  const isNew = {}; Object.keys(newest).forEach(function (k) { isNew[newest[k].getId()] = 1; });
+  const rows = found.map(function (x) {
+    const id = x.f.getId(), pack = keep[id] || (x.c.cat === 'template' && isNew[id] ? 'Y' : 'N');
+    return [stem_(code), x.c.cat, x.c.form, x.f.getName(), x.c.sem, x.f.getLastUpdated(), pack, id, x.f.getUrl(), Math.round(x.f.getSize() / 1024)];
+  });
+  sh.getRange(2, 1, Math.max(sh.getLastRow() - 1, 1), DOCS_HEAD.length).clearContent();
+  const all = other.concat(rows);
+  if (all.length) sh.getRange(2, 1, all.length, DOCS_HEAD.length).setValues(all);
+  return docs_(code);
+}
+
+function docRows_(code) {
+  const v = sheet_(SpreadsheetApp.getActive(), SHEET_DOCS, DOCS_HEAD).getDataRange().getValues().slice(1);
+  return v.filter(function (r) { return r[0] === stem_(code); }).map(function (r) {
+    return { cat: r[1], form: r[2], title: r[3], sem: String(r[4]), modified: iso_(r[5]), pack: r[6] === 'Y', id: r[7], link: r[8], kb: +r[9] || 0 };
+  });
+}
+function docs_(code) {
+  const rows = docRows_(code), count = {};
+  rows.forEach(function (d) { count[d.cat] = (count[d.cat] || 0) + 1; });
+  const pub = function (d) { return { form: d.form, title: d.title, sem: d.sem, modified: d.modified, pack: d.pack, id: d.id, link: d.link, kb: d.kb }; };
+  return {
+    ok: true, folder: folderOf_(code), count: count,
+    templates: rows.filter(function (d) { return d.cat === 'template'; }).map(pub),
+    syllabus: rows.filter(function (d) { return d.cat === 'syllabus'; }).map(pub),
+    other: rows.filter(function (d) { return d.cat === 'other'; }).map(pub),
+  };
+}
+function setPack_(fileId, on) {
+  const sh = sheet_(SpreadsheetApp.getActive(), SHEET_DOCS, DOCS_HEAD), v = sh.getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) if (v[r][7] === fileId) { sh.getRange(r + 1, 7).setValue(on ? 'Y' : 'N'); return { ok: true }; }
+  return { ok: false, error: 'File not in the Documents tab; scan the folder again.' };
+}
+function packFiles_(code) { return docRows_(code).filter(function (d) { return d.pack && (d.cat === 'template' || d.cat === 'other'); }); }

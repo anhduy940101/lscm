@@ -34,6 +34,12 @@ On the site, open **Send to lecturers**, then:
 2. Click **Fill the Sheet from this dataset**. Then type each lecturer's email in the **Staff** tab and click **Load lecturer list from Sheet**.
    New lecturers can be added from the site (**＋ Add lecturer**) or straight in the Staff tab. Set *Active* to `N` for someone who has left.
 
+## Course documents (templates pack)
+1. Open the **Course documents** tab, choose a course (e.g. LG450DV01) and paste the link of its Drive folder (e.g. `LG450_Graduation Internship`). Click **Save folder**, then **Scan Drive folder**. DE, DI and DV versions share the folder.
+2. The script indexes every file under the folder (4 levels) into the **Documents** tab, sorted by file name: templates (BM forms, guides), syllabus versions, semester admin files (QĐ, lists, score sheets) and student work. Student work and admin files are counted, never listed on the site.
+3. The newest file of each BM form is ticked for the pack; change the ticks on the site. Re-scan whenever you add files.
+4. In **Send to lecturers**, tick **Attach each course's templates pack** to send the pack with the syllabus. Above 20 MB the email lists Drive links instead of attaching.
+
 ## Each semester
 1. Type the semester (e.g. `HK2 2026–2027`) and, if you like, a message.
 1. In the course table, pick **the lecturer for this semester** from each dropdown. The choices are remembered per semester (on that browser); **Reset to syllabus owners** starts again from the owners in the syllabi.

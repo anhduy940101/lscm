@@ -100,12 +100,19 @@
   .rsheet table.info { margin-top:6px; } .rsheet table.info th { width:auto; font-weight:600; } .rsheet table.info td { height:22px; }
   .rsheet th.mkh { background:#0f2a4a; color:#fff; text-align:center; } .rsheet td.mk { text-align:center; font-weight:700; font-size:13px; background:#fbfcfd; }
   .rsheet tr.tot th { text-align:right; background:#e8edf4; } .rsheet td.tv { text-align:center; font-weight:800; font-size:14px; background:#e8edf4; }
-  #rubCheck .sp { margin-right:4px; }
+  .rsheet table.srub td:not(.mk):not(.tv) { font-size:11px; } .rsheet table.srub tr.tot td, .rsheet table.srub tr.tot th { background:#e8edf4; }
+  #rubCheck .sp { margin-right:4px; } #rubCheck div { margin:2px 0; font-size:13px; }
   @page rland { size:A4 landscape; margin:10mm; }
   @media print { #printArea .rsheet { page:rland; break-after:page; border:0; border-radius:0; padding:0; margin:0; } #printArea .rsheet [contenteditable] { background:none; outline:none; } }`;
 
   // ---------- building ----------
+  // Skill verbs (perform, use, negotiate, present fluently / to a panel / as a team member) are graded on the skill scale.
+  const SKILL_VERB = /^\s*(thực hiện|sử dụng|giao tiếp|thương lượng|đàm phán|vận hành|perform|use|communicate|negotiate|operate)\b/i;
+  const PRESENT_SKILL = /^\s*(trình bày|present)\b/i, SKILL_CUE = /thuần thục|fluent|proficien|nhóm|team|HĐBV|committee|panel|tiếng Anh|in English|phần mềm|software/i;
+  function skillOverride(cl) { const t = String(cl.text || ''); return cl.vDomain === 'K' && (SKILL_VERB.test(t) || (PRESENT_SKILL.test(t) && SKILL_CUE.test(t))); }
+  function levelOf(cl) { if (skillOverride(cl)) return /thuần thục|fluent|proficien/i.test(cl.text) ? 4 : 3; return cl.vLevel || 2; }
   function domainOf(cl) {
+    if (skillOverride(cl)) return 'S';
     if (cl.vDomain) return cl.vDomain;
     const n = Math.min.apply(null, (cl.plos || ['PLO1']).map((p) => +String(p).replace(/\D/g, '') || 1));
     return n <= 5 ? 'K' : n <= 9 ? 'S' : 'A';
@@ -118,12 +125,17 @@
     const v = cl.verb ? cl.verb.charAt(0).toUpperCase() + cl.verb.slice(1) + ' ' : '';
     return v + w.slice(0, 9).join(' ') + (w.length > 9 ? '…' : '');
   }
+  // The task in the method column decides the format: a "Test 1" that is a group presentation gets a rubric, not an exam matrix.
+  const TASK = /present|thuyết trình|report|báo cáo|project|dự án|đề án|essay|tiểu luận|portfolio|assignment|practi|thực hành|software|phần mềm|tender|role.?play|đóng vai|viva|bảo vệ|evaluation form|marking form|phiếu|group exercise|discussion|thảo luận/;
+  const EXAM_METHOD = /quiz|multiple.choice|trắc nghiệm|closed.book|open book|examination|câu hỏi|short questions|individual test|đề thi/;
   function kind(a) {
-    const n = String(a.name || '').toLowerCase(), s = n + ' ' + String(a.method || '').toLowerCase();
-    const notExam = /present|thuyết trình|report|báo cáo|project|dự án|đề án|essay|tiểu luận|portfolio/.test(n);
+    const n = String(a.name || '').toLowerCase(), m = String(a.method || '').toLowerCase(), s = n + ' ' + m;
+    const hurdle = /hurdle|điều kiện/.test(n), bonus = /bonus|điểm cộng/.test(n);
+    const exam = !hurdle && (EXAM_METHOD.test(m) ? !/present|thuyết trình|report|báo cáo|project|thực hành|practi/.test(m)
+      : !TASK.test(s) && /exam|quiz|test|trắc nghiệm|kiểm tra|cuối kỳ|giữa kỳ|thi /.test(n));
     return {
-      exam: !notExam && /exam|quiz|test|trắc nghiệm|kiểm tra|cuối kỳ|giữa kỳ|thi viết|thi tự luận/.test(s),
-      group: /group|nhóm/.test(s),
+      exam, hurdle, bonus,
+      group: /group|nhóm|team|đội/.test(s),
       pres: /present|thuyết trình|pitch|role.?play|đóng vai|bảo vệ/.test(s),
       write: /report|essay|project|assignment|portfolio|báo cáo|tiểu luận|đề án|dự án|bài tập|khóa luận|kế hoạch/.test(s),
     };
@@ -151,12 +163,13 @@
     const k = kind(a);
     const pick = (plo) => ((clos.find((x) => (x.plos || []).indexOf(plo) >= 0) || clos[clos.length - 1] || {}).id || '—');
     let rows = clos.slice(0, k.group ? 5 : 6).map((cl) => {
-      const dom = domainOf(cl), lvl = cl.vLevel || 2;
+      const dom = domainOf(cl), lvl = levelOf(cl);
       return { clo: cl.id, dom, lvl, name: shortName(cl), text: cl.text, act: ACT[lg][Math.min(6, Math.max(1, lvl))] };
     });
     const extras = [];
     if (k.group) extras.push(['indiv', pick('PLO7')]);
-    if (k.pres) extras.push(['comm', pick('PLO9')]);
+    const presCLO = clos.some((cl) => /present|trình bày|communicat|giao tiếp/i.test(cl.text));
+    if (k.pres && !presCLO) extras.push(['comm', pick('PLO9')]);
     if (k.write) extras.push(['write', pick('PLO11')]);
     extras.push(['evid', pick('PLO3')]);
     const add = (key, clo) => { const e = EXTRA[key]; rows.push({ clo, dom: e.dom, lvl: 3, name: e[lg][0], text: e[lg][1], act: ACT[lg][3], extra: true }); };
@@ -167,11 +180,28 @@
     return rows;
   }
 
+  // "Rubric 2", "Rubrics 3, 4", "Rubric 2, 80%" (80% is a weight, not a rubric number).
+  const refsOf = (a) => {
+    const out = [], re = /rubrics?\s*(\d+)((?:\s*(?:,|&|\+|và|and)\s*\d+(?![\d.]*\s*%))*)/gi; let m;
+    const txt = String(a.method || '');
+    while ((m = re.exec(txt))) { out.push(+m[1]); (m[2].match(/\d+/g) || []).forEach((n) => out.push(+n)); }
+    return Array.from(new Set(out));
+  };
+  function labelOf(c, idx) {
+    const a = c.assess[idx], r = refsOf(a), k = kind(a);
+    if (r.length) return 'RUBRIC ' + r.join(' + ');
+    if (k.exam) return L(c) === 'en' ? 'MARKING GUIDE' : 'ĐÁP ÁN – THANG ĐIỂM';
+    if (k.hurdle) return L(c) === 'en' ? 'HURDLE CHECKLIST' : 'ĐIỀU KIỆN';
+    const used = new Set(); c.assess.forEach((x) => refsOf(x).forEach((n) => used.add(n)));
+    let n = 0; for (let j = 0; j <= idx; j++) { const x = c.assess[j]; if (refsOf(x).length || kind(x).exam || kind(x).hurdle) continue; n++; while (used.has(n)) n++; used.add(n); }
+    return 'RUBRIC ' + n;
+  }
   function head(c, a, idx) {
-    const t = T[L(c)];
-    return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">RUBRIC ${idx + 1}</div></div>
+    const t = T[L(c)], k = kind(a);
+    const wt = a.weightText || (a.weight != null ? a.weight + '%' : k.hurdle ? (L(c) === 'en' ? 'pass / fail' : 'đạt / không đạt') : k.bonus ? (L(c) === 'en' ? 'bonus' : 'điểm cộng') : '—');
+    return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">${labelOf(c, idx)}</div></div>
       <h3 contenteditable="true">${esc(a.name)} – ${esc(c.code)} ${esc(titleOf(c))}</h3>
-      <p class="rm" contenteditable="true">${t.w}: ${esc(a.weightText || a.weight + '%')} · ${t.when}: ${esc(a.time || '')} · CLO: ${esc((a.clos || []).join(', '))} · ${t.lect}: ${esc(c.owner || '')}</p>
+      <p class="rm" contenteditable="true">${t.w}: ${esc(wt)} · ${t.when}: ${esc(a.time || '')} · CLO: ${esc((a.clos || []).join(', '))} · ${t.lect}: ${esc(c.owner || '')}</p>
       <p class="rm" contenteditable="true">${esc(a.method || '')}</p>
       <table class="info"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>
       <tr><th>${t.grp}</th><td class="iv" contenteditable="true"></td><th>${t.mkr}</th><td class="iv" contenteditable="true"></td></tr>
@@ -180,6 +210,7 @@
   function rubricInner(c, a, idx) {
     const lg = L(c), t = T[lg], k = kind(a);
     if (k.exam) return head(c, a, idx) + examMatrix(c, a);
+    if (k.hurdle) return head(c, a, idx) + hurdleList(c, a);
     const rows = criteria(c, a);
     return head(c, a, idx) + `<table class="rub"><colgroup><col style="width:19%"><col style="width:6%">${BANDS.map(() => '<col style="width:13.4%">').join('')}<col style="width:8%"></colgroup>
       <tr><th>${t.crit}</th><th>${t.wt}</th>${BANDS.map((b) => `<th class="b${b.k}">${b.k} – ${b[lg]}<br><span>${b.r}</span></th>`).join('')}<th class="mkh">${t.mark}</th></tr>
@@ -187,24 +218,79 @@
       <tr class="tot"><th colspan="7">${t.tot}</th><td class="tv"></td></tr>
       </table><p class="rn" contenteditable="true">${t.note}${k.group ? ' ' + t.gnote : ''}</p>`;
   }
+  function hurdleList(c, a) {
+    const en = L(c) === 'en';
+    const items = String(a.name || '').replace(/^[^:]*:\s*/, '').split(/;|,| and | và /).map((x) => x.trim()).filter(Boolean);
+    return `<table class="hl"><colgroup><col style="width:46%"><col style="width:12%"><col style="width:10%"><col style="width:10%"><col style="width:22%"></colgroup>
+      <tr><th>${en ? 'Requirement' : 'Yêu cầu'}</th><th>CLO</th><th>${en ? 'Met' : 'Đạt'}</th><th>${en ? 'Not met' : 'Chưa đạt'}</th><th>${en ? 'Comment' : 'Nhận xét'}</th></tr>
+      ${items.map((x) => `<tr><td contenteditable="true">${esc(x)}</td><td contenteditable="true">${esc((a.clos || []).join(', '))}</td><td class="mk" contenteditable="true"></td><td class="mk" contenteditable="true"></td><td class="iv" contenteditable="true"></td></tr>`).join('')}
+      </table><p class="rn" contenteditable="true">${en ? 'All requirements must be met before the student may sit the final components. Not graded.' : 'Sinh viên phải đạt tất cả yêu cầu mới được tham gia các thành phần đánh giá cuối. Không tính điểm.'}</p>`;
+  }
   function examMatrix(c, a) {
     const lg = L(c), t = T[lg];
     const clos = (a.clos || []).map((id) => c.clo.find((x) => x.id === id)).filter(Boolean);
-    const lv = clos.map((cl) => cl.vLevel || 2);
+    const lv = clos.map((cl) => levelOf(cl));
     const sum = lv.reduce((s, x) => s + x, 0) || 1;
     let pts = lv.map((x) => Math.round((x / sum) * 10 * 2) / 2);
     const diff = Math.round((10 - pts.reduce((s, x) => s + x, 0)) * 2) / 2; if (pts.length) pts[pts.length - 1] += diff;
     const qt = (l, d) => (d !== 'K' || l >= 4 ? t.cs : l >= 3 ? t.sa : t.mcq);
     return `<h4 style="margin:10px 0 0;font-size:13px">${t.matrix}</h4><table class="xm"><colgroup><col style="width:11%"><col style="width:39%"><col style="width:14%"><col style="width:18%"><col style="width:9%"><col style="width:9%"></colgroup>
       <tr><th>${t.q}</th><th>CLO</th><th>Level</th><th>${t.type}</th><th>${t.pts}</th><th class="mkh">${t.mk}</th></tr>
-      ${clos.map((cl, i) => `<tr><td contenteditable="true">${lg === 'en' ? 'Part' : 'Phần'} ${i + 1}</td><td contenteditable="true"><b>${esc(cl.id)}</b> – ${esc(cut(cl.text, 170))}</td><td contenteditable="true">${esc(scale(domainOf(cl), cl.vLevel))}</td><td contenteditable="true">${esc(qt(cl.vLevel || 2, domainOf(cl)))}</td><td class="w" contenteditable="true">${pts[i]}</td><td class="mk" contenteditable="true"></td></tr>`).join('')}
+      ${clos.map((cl, i) => `<tr><td contenteditable="true">${lg === 'en' ? 'Part' : 'Phần'} ${i + 1}</td><td contenteditable="true"><b>${esc(cl.id)}</b> – ${esc(cut(cl.text, 170))}</td><td contenteditable="true">${esc(scale(domainOf(cl), levelOf(cl)))}</td><td contenteditable="true">${esc(qt(levelOf(cl), domainOf(cl)))}</td><td class="w" contenteditable="true">${pts[i]}</td><td class="mk" contenteditable="true"></td></tr>`).join('')}
       <tr class="tot"><th colspan="4">${t.totx}</th><th>10</th><td class="tv"></td></tr></table><p class="rn" contenteditable="true">${t.xnote}</p>`;
   }
 
-  const key = (c, i) => `rubric2:${c.code}:${i}`;
+  // ---------- official rubrics copied from the syllabus appendix ----------
+  const SR = () => window.CMS_SYL_RUBRICS || {};
+  const hasOfficial = (c) => !!(SR()[c.code] && SR()[c.code].length);
+  const useOfficial = (c) => hasOfficial(c) && st.src !== 'gen';
+  function officialInner(c, r) {
+    const en = L(c) === 'en', t = T[L(c)];
+    const comps = (c.assess || []).filter((a) => refsOf(a).indexOf(r.n) >= 0);
+    const a = comps[0] || { name: r.title, method: '', clos: [] };
+    const label = r.n ? 'RUBRIC ' + r.n : (en ? 'APPENDIX' : 'PHỤ LỤC');
+    const tables = r.tables.map((tb) => {
+      const H = tb[0] || [], cols = H.length;
+      const wI = H.findIndex((h) => /trọng số|weight/i.test(h)), pI = H.findIndex((h) => /điểm tối đa|max|^points?$|^điểm$/i.test(h));
+      const scored = wI >= 0 || pI >= 0;
+      const rowHTML = (row, ri) => {
+        if (ri === 0) return `<tr>${row.map((x) => `<th>${esc(x)}</th>`).join('')}${scored ? `<th class="mkh">${t.mk}</th>` : ''}</tr>`;
+        const full = row.length >= cols - 0, isTot = /^(tổng|total)/i.test(row[0]);
+        const w = wI >= 0 ? parseFloat(String(row[wI] || '').replace(',', '.')) : NaN;
+        const pts = pI >= 0 ? parseFloat(String(row[pI] || '').replace(',', '.')) : NaN;
+        const markable = scored && full && !isTot && (!isNaN(w) || (!isNaN(pts) && row.slice(pI + 1).some((x) => x)));
+        const cells = full ? row.map((x) => `<td contenteditable="true">${esc(x)}</td>`).join('') : `<td colspan="${cols}" contenteditable="true"><b>${esc(row.join(' '))}</b></td>`;
+        return `<tr${isTot ? ' class="tot"' : ''}>${cells}${scored ? (markable ? `<td class="mk" contenteditable="true"${!isNaN(w) ? ` data-w="${w}"` : ''}></td>` : '<td></td>') : ''}</tr>`;
+      };
+      const body = tb.map(rowHTML).join('');
+      const tot = scored ? `<tr class="tot"><th colspan="${cols}">${wI >= 0 ? t.tot : t.totx.replace('(/10)', '')}</th><td class="tv"></td></tr>` : '';
+      return `<table class="srub">${body}${tot}</table>`;
+    }).join('');
+    const hd = `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">${label}</div></div>
+      <h3 contenteditable="true">${esc(r.title)} – ${esc(c.code)} ${esc(titleOf(c))}</h3>
+      <p class="rm">${en ? 'From the syllabus appendix' : 'Theo phụ lục của đề cương'}${comps.length ? ' · ' + esc(comps.map((x) => x.name + ' (' + (x.weightText || (x.weight != null ? x.weight + '%' : '—')) + ')').join(' / ')) : ''} · CLO: ${esc(Array.from(new Set(comps.flatMap((x) => x.clos || []))).join(', ') || '—')} · ${t.lect}: ${esc(c.owner || '')}</p>
+      <table class="info"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>
+      <tr><th>${t.grp}</th><td class="iv" contenteditable="true"></td><th>${t.mkr}</th><td class="iv" contenteditable="true"></td></tr>
+      <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr></table>`;
+    return hd + tables + (r.notes || []).map((n) => `<p class="rn" contenteditable="true">${esc(n)}</p>`).join('');
+  }
+  const key = (c, i) => (useOfficial(c) ? `rubricS1:${c.code}:${i}` : `rubric3:${c.code}:${i}`);
   // Save the rubric layout only: marks and group details are cleared so the next group starts blank.
   function blankHTML(sheet) { const x = sheet.cloneNode(true); x.querySelectorAll('td.mk, td.iv, td.tv').forEach((td) => { td.innerHTML = ''; }); return x.innerHTML; }
   function total(sheet) {
+    if (sheet.querySelector('table.srub')) {
+      sheet.querySelectorAll('table.srub').forEach((tb) => {
+        const tv = tb.querySelector('td.tv'); if (!tv) return;
+        let sum = 0, any = false, bad = false;
+        tb.querySelectorAll('td.mk').forEach((m) => {
+          const raw = m.textContent.trim().replace(',', '.'); if (!raw) return;
+          const v = parseFloat(raw); if (isNaN(v)) { bad = true; return; } any = true;
+          if (m.dataset.w) { if (v < 0 || v > 10) bad = true; sum += v * parseFloat(m.dataset.w) / 100; } else sum += v;
+        });
+        tv.textContent = any ? (Math.round(sum * 100) / 100).toString() + (bad ? ' ?' : '') : '';
+      });
+      return;
+    }
     const tb = sheet.querySelector('table.rub, table.xm'); if (!tb) return;
     const tv = tb.querySelector('td.tv'); if (!tv) return;
     let sum = 0, any = false, bad = false;
@@ -218,8 +304,11 @@
     tv.textContent = any ? (Math.round(sum * 100) / 100).toString() + (bad ? ' ?' : '') : '';
     tv.title = bad ? 'Check the marks: each criterion is marked 0–10.' : '';
   }
-  function sheetInner(c, i) { return LS(key(c, i)) || rubricInner(c, c.assess[i], i); }
-  function courseSheets(c) { return (c.assess || []).map((a, i) => `<div class="rsheet" data-code="${esc(c.code)}" data-i="${i}">${sheetInner(c, i)}</div>`).join(''); }
+  function sheetInner(c, i) { return LS(key(c, i)) || (useOfficial(c) ? officialInner(c, SR()[c.code][i]) : rubricInner(c, c.assess[i], i)); }
+  function courseSheets(c) {
+    const list = useOfficial(c) ? SR()[c.code] : (c.assess || []);
+    return list.map((a, i) => `<div class="rsheet${useOfficial(c) ? ' off' : ''}" data-code="${esc(c.code)}" data-i="${i}">${sheetInner(c, i)}</div>`).join('');
+  }
   function courseHTML(c) {
     const body = courseSheets(c).replace(/ contenteditable="true"/g, '');
     return `<!DOCTYPE html><html lang="${L(c)}"><head><meta charset="utf-8"><title>Rubrics – ${esc(c.code)} ${esc(titleOf(c))}</title><style>${CSS}
@@ -227,7 +316,7 @@
   }
 
   // ---------- view ----------
-  const st = { d: null, i: 0 };
+  const st = { d: null, i: 0, src: LS('rubricSrc') || 'syl' };
   function render() {
     const v = $('viewRubrics'); if (!v) return;
     const ds = datasets(); if (!ds.length) { v.innerHTML = '<section class="card hint">No dataset loaded.</section>'; return; }
@@ -236,7 +325,8 @@
     v.innerHTML = `<section class="card">
       <div class="toolbar">
         <div><label>Dataset</label><select id="rubSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.programme.code)} · ${esc(x.programme.cohort)} · syllabi ${esc(x.programme.year)}</option>`).join('')}</select></div>
-        <div><label>Course</label><select id="rubCourse">${d.courses.map((x, i) => `<option value="${i}" ${x === c ? 'selected' : ''}>${esc(x.code)} – ${esc(titleOf(x))} · ${L(x) === 'en' ? 'EN' : 'VI'}${x.owner ? ' · ' + esc(x.owner) : ''}</option>`).join('')}</select></div>
+        <div><label>Rubric source</label><select id="rubSrc"><option value="syl" ${st.src !== 'gen' ? 'selected' : ''}>Syllabus appendix (official)</option><option value="gen" ${st.src === 'gen' ? 'selected' : ''}>Generated draft</option></select></div>
+        <div><label>Course</label><select id="rubCourse">${d.courses.map((x, i) => `<option value="${i}" ${x === c ? 'selected' : ''}>${esc(x.code)} – ${esc(titleOf(x))} · ${L(x) === 'en' ? 'EN' : 'VI'}${hasOfficial(x) ? ' · ✓ syllabus rubrics' : ''}${x.owner ? ' · ' + esc(x.owner) : ''}</option>`).join('')}</select></div>
       </div>
       <div class="btns">
         <button id="rubPrint">🖨 Print / Save as PDF</button>
@@ -245,29 +335,40 @@
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
       <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window.</p>
+      ${hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
       <div id="rubCheck"></div></section>
-      <div id="rubSheets">${c.assess && c.assess.length ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
+      <div id="rubSheets">${(useOfficial(c) || (c.assess && c.assess.length)) ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
     $('rubSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.i = 0; render(); });
     $('rubCourse').addEventListener('change', (e) => { st.i = +e.target.value; render(); });
+    $('rubSrc').addEventListener('change', (e) => { st.src = e.target.value; LS('rubricSrc', st.src); render(); });
     $('rubPrint').addEventListener('click', () => printNow());
     $('rubAll').addEventListener('click', () => print(d.courses.filter((x) => x.assess && x.assess.length)));
     $('rubHTML').addEventListener('click', () => save(`Rubrics_${c.code}.html`, new Blob([courseHTML(c)], { type: 'text/html' })));
-    $('rubReset').addEventListener('click', () => { (c.assess || []).forEach((a, i) => LS(key(c, i), null)); render(); });
+    $('rubReset').addEventListener('click', () => { (useOfficial(c) ? SR()[c.code] : (c.assess || [])).forEach((a, i) => LS(key(c, i), null)); render(); });
     v.querySelectorAll('.rsheet').forEach((s) => s.addEventListener('input', (e) => { total(s); if (!e.target.closest('td.mk, td.iv')) LS(key(c, +s.dataset.i), blankHTML(s)); check(c); }));
     check(c);
   }
   function check(c) {
     const out = [];
+    if (useOfficial(c)) { const el = $('rubCheck'); if (el) el.innerHTML = ''; return; }
+    if (!(c.assess || []).length) out.push(['sevH', `${c.code}: no assessment components were read from the syllabus, so no rubric can be built and no CLO is graded. Check section on assessment in the .docx.`]);
     document.querySelectorAll('#rubSheets .rsheet').forEach((s, i) => {
       const tb = s.querySelector('table.rub'); if (!tb) return;
       const rows = Array.from(tb.querySelectorAll('tr')).slice(1).filter((r) => !r.classList.contains('tot'));
       const sum = rows.reduce((t, r) => t + (parseFloat((r.cells[1] || {}).textContent) || 0), 0);
-      const a = c.assess[i], tag = `Rubric ${i + 1} (${a.name})`;
+      const a = c.assess[i], tag = `${labelOf(c, i)} (${a.name})`;
       if (rows.length < 3 || rows.length > 6) out.push(['sevM', `${tag}: ${rows.length} criteria; the faculty rule is 3–6.`]);
       if (Math.abs(sum - 100) > 0.5) out.push(['sevH', `${tag}: weights total ${sum}%, not 100%.`]);
       rows.forEach((r) => { const m = (r.cells[0].textContent.match(/CLO\d+/) || [])[0]; if (m && (a.clos || []).indexOf(m) < 0) out.push(['sevM', `${tag}: ${m} is not in this component's CLO list.`]); });
     });
-    const el = $('rubCheck'); if (el) el.innerHTML = out.length ? out.map(([s, m]) => `<div><span class="sp ${s}">check</span>${esc(m)}</div>`).join('') : '<span class="hint">✓ Criteria 3–6, weights total 100%, one CLO per criterion from the component list.</span>';
+    (c.assess || []).forEach((a, i) => {
+      const tag = `${labelOf(c, i)} (${a.name})`, m = String(a.method || ''), r = refsOf(a);
+      const form = m.match(/BM0?\d+[a-z]?/gi);
+      if (form) out.push(['sevL', `${tag}: the syllabus grades this with faculty form ${Array.from(new Set(form)).join(', ')}. Make sure the criteria match that form.`]);
+      if (r.length > 1) out.push(['sevM', `${tag}: the syllabus uses ${r.map((n) => 'Rubric ' + n).join(' and ')} in this component. Split the criteria between them (e.g. report vs process) as the syllabus sets out.`]);
+      if (r.length === 1 && c.assess.some((x, j) => j !== i && refsOf(x).length === 1 && refsOf(x)[0] === r[0])) out.push(['sevL', `${tag}: Rubric ${r[0]} is also used by another component; the two sheets should be identical.`]);
+    });
+    const el = $('rubCheck'); if (el) el.innerHTML = out.length ? out.map(([s, m]) => `<div><span class="sp ${s}">check</span>${esc(m)}</div>`).join('') : '<span class="hint">✓ Criteria 3–6, weights total 100%, one CLO per criterion from the component list, numbering follows the syllabus.</span>';
   }
   function printNow() {
     const area = $('printArea');
@@ -291,5 +392,5 @@
     const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
     render();
   }
-  window.Rubrics = { init, render, courseHTML, criteria };
+  window.Rubrics = { init, render, courseHTML, criteria, kind, labelOf, domainOf, levelOf };
 })();
