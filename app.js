@@ -32,6 +32,14 @@
   }
   const codeFromName = (name) => ((name || '').toUpperCase().match(/[A-Z]{2}\d{3}[A-Z]{2}\d{2}/) || [''])[0];
   const baseCode = (c) => ((c || '').match(/^[A-Z]+\d+/) || [''])[0];
+  // Semester like "22.1A" or "26.2"; when the text in the file is unreadable (OCR), use the one in the file name.
+  const semFromName = (name) => (((name || '').replace(/\.docx$/i, '').match(/(?:^|[^\d.])(\d{2}\.\d[A-Z]?)(?![\d])/i) || [])[1] || '');
+  function fixMeta(s, file) {
+    s.code = s.code || codeFromName(file.name);
+    const fs = semFromName(file.name);
+    if (fs && !/^\d{2}\.\d/.test(s.semester || '')) s.semester = fs;
+    return s;
+  }
   const decisionLabel = (d) => (d === 'BM10' ? 'BM10 · Update' : d === 'BM11' ? 'BM11 · Adjustment' : 'No form needed');
   const formFileName = (code, form, hk) => `${code ? code.replace(/[^\w.-]/g, '') + '_' : ''}${form}_${form === 'BM10' ? 'De nghi cap nhat' : 'De nghi dieu chinh'}${hk ? '_' + hk : ''}.docx`;
   const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -90,7 +98,7 @@
     const out = [];
     for (let i = 0; i < files.length; i++) {
       $('batchStatus').textContent = `Reading ${label} ${i + 1}/${files.length}: ${files[i].name}…`;
-      try { const s = await E.parseDocx(await files[i].arrayBuffer(), env); s.code = s.code || codeFromName(files[i].name); out.push({ file: files[i], s }); }
+      try { const s = fixMeta(await E.parseDocx(await files[i].arrayBuffer(), env), files[i]); out.push({ file: files[i], s }); }
       catch (e) { out.push({ file: files[i], err: e.message, s: { code: codeFromName(files[i].name) } }); }
     }
     return out;
@@ -205,7 +213,7 @@
     try {
       const [ob, nb] = await Promise.all([state.oldFile.arrayBuffer(), state.newFile.arrayBuffer()]);
       state.oldS = await E.parseDocx(ob, env); state.newS = await E.parseDocx(nb, env);
-      state.oldS.code = state.oldS.code || codeFromName(state.oldFile.name); state.newS.code = state.newS.code || codeFromName(state.newFile.name);
+      fixMeta(state.oldS, state.oldFile); fixMeta(state.newS, state.newFile);
       state.cmp = E.compare(state.oldS, state.newS); state.current = -1;
       renderDetail();
     } catch (e) { console.error(e); showErr('Could not read the file: ' + e.message); }
