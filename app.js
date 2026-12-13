@@ -72,7 +72,18 @@
     return ok;
   }
 
-  const listNames = (fs) => fs.length + ' file(s): ' + fs.slice(0, 4).map((f) => f.name).join(', ') + (fs.length > 4 ? `, … (+${fs.length - 4})` : '');
+  // File list inside a drop zone, each file with a ✕ to remove it (clicks do not open the file picker).
+  function renderFiles(elId, dropId, files, onRemove) {
+    const el = $(elId);
+    $(dropId).classList.toggle('done', files.length > 0);
+    if (!files.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<div>${files.length} file(s)</div><ul class="flist">${files.map((f, i) => `<li><span>${esc(f.name)}</span><button type="button" class="xbtn" data-i="${i}" title="Remove this file" aria-label="Remove ${esc(f.name)}">✕</button></li>`).join('')}</ul>${files.length > 1 ? '<button type="button" class="clearall">Remove all</button>' : ''}`;
+    el.querySelectorAll('.xbtn').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); onRemove(+b.dataset.i); }));
+    const ca = el.querySelector('.clearall');
+    if (ca) ca.addEventListener('click', (e) => { e.stopPropagation(); onRemove(-1); });
+  }
+  // Adding files keeps the ones already there; a file with the same name replaces the old one.
+  const mergeFiles = (cur, add) => cur.filter((f) => !add.some((a) => a.name === f.name)).concat(add);
   // ---------- batch ----------
   const B = { oldFiles: [], newFiles: [] };
   async function parseAll(files, label) {
@@ -102,8 +113,17 @@
     olds.forEach((o, i) => { if (!usedO.has(i)) rows.push({ o, n: null }); });
     return rows;
   }
+  function clearResult() {
+    state.current = -1; state.cmp = null;
+    $('result').classList.add('hidden'); $('previewBox').innerHTML = '';
+  }
   async function runBatch() {
-    if (!B.oldFiles.length || !B.newFiles.length) return;
+    if (!B.oldFiles.length || !B.newFiles.length) {
+      state.batch = []; clearResult(); renderBatch();
+      $('batchStatus').textContent = B.oldFiles.length || B.newFiles.length ? 'Add files on both sides to compare.' : '';
+      return;
+    }
+    clearResult();
     const olds = await parseAll(B.oldFiles, 'old version'), news = await parseAll(B.newFiles, 'new version');
     state.batch = pair(olds, news).map((r) => {
       if (!r.o || !r.n) return Object.assign(r, { status: !r.n ? 'No revised version' : 'No signed version' });
@@ -113,8 +133,12 @@
       return Object.assign(r, { cmp, form: cmp.decision === 'NONE' ? null : cmp.decision });
     });
     state.batch.sort((a, b) => (!!b.cmp - !!a.cmp) || String((a.n || a.o).s.code).localeCompare(String((b.n || b.o).s.code)));
-    $('batchStatus').textContent = `Compared ${state.batch.filter((r) => r.cmp).length} pair(s).`;
+    const nCmp = state.batch.filter((r) => r.cmp).length;
+    $('batchStatus').textContent = `Compared ${nCmp} pair(s).` + (nCmp ? ' The form for the first course is shown below; click "Preview / edit" on any row to see its form before downloading.' : '');
     renderBatch();
+    // Show the first comparable course's form on the page straight away.
+    const first = state.batch.findIndex((r) => r.cmp);
+    if (first >= 0) openRow(first, true);
   }
   function renderBatch() {
     const rows = state.batch;
@@ -126,7 +150,7 @@
           if (!c) return `<tr><td>${esc(s.code)}</td><td>${esc(s.title || (r.n || r.o).file.name)}</td><td colspan="5"><span class="badge ERR">!</span> ${esc(r.status)}</td></tr>`;
           const pct = (d) => `${d.changedCount}/${d.total}`;
           const warn = (c.warnings || []).map((w) => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
-          return `<tr data-i="${i}" class="${i === state.current ? 'sel' : ''}"><td class="small">${esc(r.o.s.code)}${r.o.s.code !== r.n.s.code ? ' → ' + esc(r.n.s.code) : ''}</td><td>${esc(r.n.s.title)}<div class="hint">${esc(r.o.s.semester || '?')} → ${esc(r.n.s.semester || '?')}</div></td><td><span class="badge ${c.decision}">${esc(decisionLabel(c.decision))}</span>${warn}</td><td class="small">${pct(c.areas.co.detail)}</td><td class="small">${pct(c.areas.clo.detail)}</td><td>${esc(c.changedAreas.map((k) => AREAS[k]).join('; ') || (c.areas.typo.changed ? 'Minor wording edits (' + c.areas.typo.count + ')' : '—'))}</td><td class="small"><button class="sec open" data-i="${i}">View / edit</button> ${c.decision !== 'NONE' ? `<button class="sec one" data-i="${i}">⬇</button>` : ''}</td></tr>`;
+          return `<tr data-i="${i}" class="${i === state.current ? 'sel' : ''}"><td class="small">${esc(r.o.s.code)}${r.o.s.code !== r.n.s.code ? ' → ' + esc(r.n.s.code) : ''}</td><td>${esc(r.n.s.title)}<div class="hint">${esc(r.o.s.semester || '?')} → ${esc(r.n.s.semester || '?')}</div></td><td><span class="badge ${c.decision}">${esc(decisionLabel(c.decision))}</span>${warn}</td><td class="small">${pct(c.areas.co.detail)}</td><td class="small">${pct(c.areas.clo.detail)}</td><td>${esc(c.changedAreas.map((k) => AREAS[k]).join('; ') || (c.areas.typo.changed ? 'Minor wording edits (' + c.areas.typo.count + ')' : '—'))}</td><td class="small"><button class="sec open" data-i="${i}">👁 Preview / edit</button> ${c.decision !== 'NONE' ? `<button class="sec one" data-i="${i}">⬇</button>` : ''}</td></tr>`;
         })
         .join('')}</table></div>` : '';
     $('batchBtns').classList.toggle('hidden', !rows.some((r) => r.cmp));
@@ -186,12 +210,12 @@
       renderDetail();
     } catch (e) { console.error(e); showErr('Could not read the file: ' + e.message); }
   }
-  function openRow(i) {
+  function openRow(i, noScroll) {
     const r = state.batch[i];
     state.current = i; state.oldS = r.o.s; state.newS = r.n.s; state.cmp = r.cmp;
     renderBatch();
     renderDetail(r.form || (r.cmp.decision === 'NONE' ? 'BM11' : r.cmp.decision));
-    $('result').scrollIntoView({ behavior: 'smooth' });
+    if (!noScroll) $('formCard').scrollIntoView({ behavior: 'smooth' });
   }
   function renderDetail(formOverride) {
     const c = state.cmp, n = state.newS, o = state.oldS;
@@ -279,10 +303,17 @@
     const batch = t.dataset.mode === 'batch';
     $('batchCard').classList.toggle('hidden', !batch); $('singleCard').classList.toggle('hidden', batch);
   }));
-  setupDrop('dropOldB', 'fileOldB', (fs) => { const ok = filterDocx(fs); if (!ok.length) return; B.oldFiles = ok; $('nameOldB').textContent = listNames(ok); $('dropOldB').classList.add('done'); runBatch(); });
-  setupDrop('dropNewB', 'fileNewB', (fs) => { const ok = filterDocx(fs); if (!ok.length) return; B.newFiles = ok; $('nameNewB').textContent = listNames(ok); $('dropNewB').classList.add('done'); runBatch(); });
-  setupDrop('dropOld', 'fileOld', (fs) => { const ok = filterDocx(fs.slice(0, 1)); if (!ok.length) return; state.oldFile = ok[0]; $('nameOld').textContent = ok[0].name; $('dropOld').classList.add('done'); runSingle(); });
-  setupDrop('dropNew', 'fileNew', (fs) => { const ok = filterDocx(fs.slice(0, 1)); if (!ok.length) return; state.newFile = ok[0]; $('nameNew').textContent = ok[0].name; $('dropNew').classList.add('done'); runSingle(); });
+  const showBatchFiles = (key, nameId, dropId) => renderFiles(nameId, dropId, B[key], (i) => {
+    B[key] = i < 0 ? [] : B[key].filter((_, k) => k !== i);
+    showBatchFiles(key, nameId, dropId); runBatch();
+  });
+  const showSingleFile = (key, nameId, dropId) => renderFiles(nameId, dropId, state[key] ? [state[key]] : [], () => {
+    state[key] = null; showSingleFile(key, nameId, dropId); clearResult();
+  });
+  setupDrop('dropOldB', 'fileOldB', (fs) => { const ok = filterDocx(fs); if (!ok.length) return; B.oldFiles = mergeFiles(B.oldFiles, ok); showBatchFiles('oldFiles', 'nameOldB', 'dropOldB'); runBatch(); });
+  setupDrop('dropNewB', 'fileNewB', (fs) => { const ok = filterDocx(fs); if (!ok.length) return; B.newFiles = mergeFiles(B.newFiles, ok); showBatchFiles('newFiles', 'nameNewB', 'dropNewB'); runBatch(); });
+  setupDrop('dropOld', 'fileOld', (fs) => { const ok = filterDocx(fs.slice(0, 1)); if (!ok.length) return; state.oldFile = ok[0]; showSingleFile('oldFile', 'nameOld', 'dropOld'); runSingle(); });
+  setupDrop('dropNew', 'fileNew', (fs) => { const ok = filterDocx(fs.slice(0, 1)); if (!ok.length) return; state.newFile = ok[0]; showSingleFile('newFile', 'nameNew', 'dropNew'); runSingle(); });
   const infoKeep = () => { const v = P.collect($('previewBox')); return { tenHP: v.tenHP, mshp: v.mshp, ctql: v.ctql, hk: v.hk, namhoc: v.namhoc, nguoiDeNghi: v.nguoiDeNghi }; };
   $('form').addEventListener('change', () => { renderPreview(null, infoKeep()); if (state.current >= 0) renderBatch(); });
   $('isGDCT').addEventListener('change', () => { const el = $('previewBox').querySelector('[data-f=kinhGui]'); if (el) el.textContent = kinhGui($('isGDCT').checked); saveEdits(); });
