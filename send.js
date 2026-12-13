@@ -9,7 +9,19 @@
   const datasets = () => window.CMS_DATASETS || [];
   let cfg = { url: '', key: '', semester: '', note: '', flags: true };
   try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
-  const st = { d: null, sel: new Set(), busy: false };
+  const st = { d: null, sel: new Set(), busy: false, staff: [] };
+  try { st.staff = JSON.parse(localStorage.getItem('cmsStaff') || '[]'); } catch (e) { /* ignore */ }
+  const aKey = () => 'cmsAssign:' + (cfg.semester || 'default');
+  function assignments() { try { return JSON.parse(localStorage.getItem(aKey()) || '{}'); } catch (e) { return {}; } }
+  function setAssign(code, name) { const a = assignments(); a[code] = name; try { localStorage.setItem(aKey(), JSON.stringify(a)); } catch (e) { /* ignore */ } }
+  const lecturerOf = (c) => { const a = assignments(); return a[c.code] != null ? a[c.code] : (c.owner || ''); };
+  function setStaff(list) { st.staff = list || []; try { localStorage.setItem('cmsStaff', JSON.stringify(st.staff)); } catch (e) { /* ignore */ } }
+  function names() {
+    const set = new Set(st.staff.map((x) => x.name));
+    st.d.courses.forEach((c) => { if (c.owner) set.add(c.owner); const l = lecturerOf(c); if (l) set.add(l); });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'vi'));
+  }
+  const emailOf = (n) => (st.staff.find((x) => x.name === n) || {}).email || '';
 
   function saveCfg() {
     cfg.url = $('sndUrl').value.trim(); cfg.key = $('sndKey').value.trim(); cfg.semester = $('sndSem').value.trim();
@@ -45,14 +57,22 @@
       </div>
       <div style="margin-top:10px"><label>Message to lecturers (optional, added to every email)</label><textarea id="sndNote" placeholder="Ví dụ: Thầy/Cô vui lòng gửi lại đề cương đã chỉnh sửa trước ngày …">${esc(cfg.note)}</textarea></div>
       <label style="color:var(--ink);font-size:14px;margin-top:8px"><input type="checkbox" id="sndFlags" ${cfg.flags ? 'checked' : ''}> Include the revision flags (high and medium) for each course</label>
-      <div class="btns"><button class="sec" id="sndTest">Test connection</button><button class="sec" id="sndSeed">Fill the Lecturers sheet from this dataset</button></div>
+      <div class="btns"><button class="sec" id="sndTest">Test connection</button><button class="sec" id="sndSeed">Fill the Sheet from this dataset</button></div>
       <p class="hint" id="sndMsg"></p>
     </section>
     <section class="card">
       <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.programme.code)} · ${esc(x.programme.cohort)} · syllabi ${esc(x.programme.year)}</option>`).join('')}</select></div>
       <div class="btns" style="margin-top:0"><button class="sec" id="sndAll">Select all</button><button class="sec" id="sndNone">Select none</button></div></div>
-      <div class="scroll" style="margin-top:10px"><table><tr><th></th><th>Course</th><th>Lecturer</th><th>Rubrics</th><th>Flags</th></tr>
-      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td class="small">${esc(c.owner || '—')}</td><td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td></tr>`).join('')}</table></div>
+      <p class="hint" style="margin-top:10px">Choose the lecturer who teaches each course in <b>${esc(cfg.semester || 'this semester')}</b>. Choices are remembered per semester in this browser; the email comes from the <b>Staff</b> tab of your Sheet.</p>
+      <div class="btns" style="margin-top:4px;align-items:flex-end">
+        <button class="sec" id="sndStaff">↻ Load lecturer list from Sheet</button>
+        <button class="sec" id="sndOwners">Reset to syllabus owners</button>
+        <div><label>New lecturer: name</label><input type="text" id="sndNewName" placeholder="Nguyễn Văn A" style="width:200px"></div>
+        <div><label>Email</label><input type="text" id="sndNewMail" placeholder="a.nguyenvan@hoasen.edu.vn" style="width:240px"></div>
+        <button class="sec" id="sndAdd">＋ Add lecturer</button>
+      </div>
+      <div class="scroll" style="margin-top:10px"><table><tr><th></th><th>Course</th><th>Lecturer this semester</th><th>Rubrics</th><th>Flags</th></tr>
+      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td><td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td></tr>`).join('')}</table></div>
       <div class="btns"><button class="sec" id="sndPreview">Preview (no email sent)</button><button id="sndSend">✉ Send to lecturers</button><button class="sec" id="sndLog">↻ Receipts for this semester</button></div>
       <div id="sndOut" style="margin-top:12px"></div>
     </section>`;
@@ -60,22 +80,32 @@
     $('sndAll').addEventListener('click', () => { d.courses.forEach((c) => st.sel.add(c.code)); render(); });
     $('sndNone').addEventListener('click', () => { st.sel.clear(); render(); });
     v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); }));
-    ['sndUrl', 'sndKey', 'sndSem', 'sndNote', 'sndFlags'].forEach((id) => $(id).addEventListener('change', saveCfg));
+    ['sndUrl', 'sndKey', 'sndNote', 'sndFlags'].forEach((id) => $(id).addEventListener('change', saveCfg));
+    $('sndSem').addEventListener('change', () => { saveCfg(); render(); });
+    v.querySelectorAll('.sndL').forEach((sel) => sel.addEventListener('change', () => { setAssign(sel.dataset.code, sel.value); render(); }));
+    $('sndOwners').addEventListener('click', () => { try { localStorage.removeItem(aKey()); } catch (e) { /* ignore */ } render(); });
+    $('sndStaff').addEventListener('click', () => run(async () => { const j = await call('staff'); setStaff(j.staff); render(); msg(`${j.staff.length} lecturer(s) loaded from the Staff tab.`); }));
+    $('sndAdd').addEventListener('click', () => run(async () => {
+      const name = $('sndNewName').value.trim(), email = $('sndNewMail').value.trim();
+      if (!name || !email) throw new Error('Type the new lecturer\'s name and email.');
+      const j = await call('addStaff', { name, email }); setStaff(j.staff); render(); msg(`${name} saved to the Staff tab.`);
+    }));
     $('sndTest').addEventListener('click', () => run(async () => { const j = await call('ping'); msg(`Connected as ${j.account}. Emails left today: ${j.quota}.`); }));
     $('sndSeed').addEventListener('click', () => run(async () => {
       const j = await call('seed', { courses: d.courses.map((c) => ({ code: c.code, title: c.title, lecturer: c.owner || '' })) });
-      msg(`Lecturers sheet: ${j.added} course(s) added, ${j.total} in total. Type each lecturer's email in column D.`);
+      msg(`Sheet filled: ${j.added} course(s) added to Lecturers, ${j.staffAdded} lecturer(s) added to Staff. Type each lecturer's email in the Staff tab, then click "Load lecturer list from Sheet".`);
     }));
     $('sndPreview').addEventListener('click', () => run(async () => {
-      const j = await call('preview', { packs: chosen().map((c) => ({ code: c.code, title: c.title })) });
+      const j = await call('preview', { packs: chosen().map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c) })) });
       out(plan(j.groups, j.problems, 'Preview: these emails would be sent'));
     }));
     $('sndSend').addEventListener('click', () => run(async () => {
       const list = chosen(); if (!list.length) throw new Error('Tick at least one course.');
       if (!cfg.semester) throw new Error('Type the semester first (it goes in the subject line and the log).');
+      const none = list.filter((c) => !lecturerOf(c)).map((c) => c.code); if (none.length) throw new Error('Choose a lecturer for: ' + none.join(', '));
       if (!window.confirm(`Send ${list.length} course(s) for ${cfg.semester} to their lecturers now?`)) return;
       msg('Sending… this can take a minute.');
-      const packs = list.map((c) => ({ code: c.code, title: c.title, lang: c.lang, rubricHtml: (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
+      const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
       const j = await call('send', { semester: cfg.semester, note: cfg.note, packs });
       msg(`Sent ${j.sent.length} email(s).`);
       out(`<h3 style="font-size:14px">Sent</h3><table><tr><th>Lecturer</th><th>Email</th><th>Courses</th><th>Files</th></tr>${j.sent.map((s) => `<tr><td>${esc(s.lecturer)}</td><td>${esc(s.email)}</td><td>${esc(s.courses.join(', '))}</td><td>${s.attachments}</td></tr>`).join('')}</table>${probs(j.problems)}`);

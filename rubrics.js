@@ -78,8 +78,8 @@
     evid: { dom: 'K', en: ['Use of evidence and sources', 'Relevant data, cases and literature support each point.'], vi: ['Sử dụng minh chứng và nguồn', 'Dữ liệu, tình huống và tài liệu phù hợp minh họa cho từng luận điểm.'] },
   };
   const T = {
-    en: { uni: 'HOA SEN UNIVERSITY', fac: 'Faculty of Logistics – International Trade · Logistics and Supply Chain Management programme', w: 'Weight', when: 'When', lect: 'Lecturer', crit: 'Criterion (CLO · level)', wt: 'Weight', matrix: 'Question – CLO – level – points matrix (Mẫu 01.2)', q: 'Question / part', type: 'Question type', pts: 'Points', total: 'Total', mcq: 'Multiple choice', sa: 'Short answer / exercise', cs: 'Case study / problem', note: 'Score each criterion on the 10-point scale using the band descriptors, then weight it: component score = Σ (criterion score × weight). Grade bands: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F < 5.0.', gnote: 'Group work: individual mark = group mark × peer factor (0.8 – 1.1), capped at 10.', xnote: 'Mark against the answer key; case-study questions are marked with the band descriptors (HD – F) for the CLO level. Total score: 10 points.' },
-    vi: { uni: 'TRƯỜNG ĐẠI HỌC HOA SEN', fac: 'Khoa Logistics – Thương mại quốc tế · CTĐT Logistics và Quản lý chuỗi cung ứng', w: 'Trọng số', when: 'Thời gian', lect: 'Giảng viên', crit: 'Tiêu chí (CLO · mức độ)', wt: 'Trọng số', matrix: 'Ma trận câu hỏi – CLO – mức độ – điểm (Mẫu 01.2)', q: 'Câu / phần', type: 'Dạng câu hỏi', pts: 'Điểm', total: 'Tổng', mcq: 'Trắc nghiệm', sa: 'Tự luận ngắn / bài tập', cs: 'Tình huống / bài toán', note: 'Chấm từng tiêu chí theo thang 10 dựa vào mô tả các mức, sau đó nhân trọng số: điểm thành phần = Σ (điểm tiêu chí × trọng số). Các mức: HD 8,5–10 · D 7,5–8,4 · C 6,5–7,4 · P 5,0–6,4 · F < 5,0.', gnote: 'Bài nhóm: điểm cá nhân = điểm nhóm × hệ số đồng đẳng (0,8 – 1,1), tối đa 10.', xnote: 'Chấm theo đáp án; câu tình huống chấm theo mô tả các mức (HD – F) tương ứng mức độ CLO. Tổng điểm: 10.' },
+    en: { uni: 'HOA SEN UNIVERSITY', fac: 'Faculty of Logistics – International Trade · Logistics and Supply Chain Management programme', w: 'Weight', when: 'When', lect: 'Lecturer', crit: 'Criterion (CLO · level)', wt: 'Weight', matrix: 'Question – CLO – level – points matrix (Mẫu 01.2)', q: 'Question / part', type: 'Question type', pts: 'Points', total: 'Total', mcq: 'Multiple choice', sa: 'Short answer / exercise', cs: 'Case study / problem', grp: 'Group name', mem: 'Members / Student IDs', mkr: 'Marker', date: 'Date', mark: 'Mark (/10)', mk: 'Mark', tot: 'Total mark (weighted, /10)', totx: 'Total mark (/10)', note: 'Score each criterion on the 10-point scale using the band descriptors, then weight it: component score = Σ (criterion score × weight). Grade bands: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F < 5.0.', gnote: 'Group work: individual mark = group mark × peer factor (0.8 – 1.1), capped at 10.', xnote: 'Mark against the answer key; case-study questions are marked with the band descriptors (HD – F) for the CLO level. Total score: 10 points.' },
+    vi: { uni: 'TRƯỜNG ĐẠI HỌC HOA SEN', fac: 'Khoa Logistics – Thương mại quốc tế · CTĐT Logistics và Quản lý chuỗi cung ứng', w: 'Trọng số', when: 'Thời gian', lect: 'Giảng viên', crit: 'Tiêu chí (CLO · mức độ)', wt: 'Trọng số', matrix: 'Ma trận câu hỏi – CLO – mức độ – điểm (Mẫu 01.2)', q: 'Câu / phần', type: 'Dạng câu hỏi', pts: 'Điểm', total: 'Tổng', mcq: 'Trắc nghiệm', sa: 'Tự luận ngắn / bài tập', cs: 'Tình huống / bài toán', grp: 'Tên nhóm', mem: 'Thành viên / MSSV', mkr: 'Người chấm', date: 'Ngày chấm', mark: 'Điểm (/10)', mk: 'Điểm', tot: 'Tổng điểm (có trọng số, /10)', totx: 'Tổng điểm (/10)', note: 'Chấm từng tiêu chí theo thang 10 dựa vào mô tả các mức, sau đó nhân trọng số: điểm thành phần = Σ (điểm tiêu chí × trọng số). Các mức: HD 8,5–10 · D 7,5–8,4 · C 6,5–7,4 · P 5,0–6,4 · F < 5,0.', gnote: 'Bài nhóm: điểm cá nhân = điểm nhóm × hệ số đồng đẳng (0,8 – 1,1), tối đa 10.', xnote: 'Chấm theo đáp án; câu tình huống chấm theo mô tả các mức (HD – F) tương ứng mức độ CLO. Tổng điểm: 10.' },
   };
 
   const CSS = `
@@ -97,6 +97,9 @@
   .rsheet td.w { text-align:center; font-weight:700; }
   .rsheet .rn { font-size:11px; color:#5b6475; margin-top:8px; }
   .rsheet [contenteditable]:hover { background:#fffbe6; outline:1px dashed #c9a400; } .rsheet [contenteditable]:focus { background:#fff7cc; outline:none; }
+  .rsheet table.info { margin-top:6px; } .rsheet table.info th { width:auto; font-weight:600; } .rsheet table.info td { height:22px; }
+  .rsheet th.mkh { background:#0f2a4a; color:#fff; text-align:center; } .rsheet td.mk { text-align:center; font-weight:700; font-size:13px; background:#fbfcfd; }
+  .rsheet tr.tot th { text-align:right; background:#e8edf4; } .rsheet td.tv { text-align:center; font-weight:800; font-size:14px; background:#e8edf4; }
   #rubCheck .sp { margin-right:4px; }
   @page rland { size:A4 landscape; margin:10mm; }
   @media print { #printArea .rsheet { page:rland; break-after:page; border:0; border-radius:0; padding:0; margin:0; } #printArea .rsheet [contenteditable] { background:none; outline:none; } }`;
@@ -169,15 +172,19 @@
     return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">RUBRIC ${idx + 1}</div></div>
       <h3 contenteditable="true">${esc(a.name)} – ${esc(c.code)} ${esc(titleOf(c))}</h3>
       <p class="rm" contenteditable="true">${t.w}: ${esc(a.weightText || a.weight + '%')} · ${t.when}: ${esc(a.time || '')} · CLO: ${esc((a.clos || []).join(', '))} · ${t.lect}: ${esc(c.owner || '')}</p>
-      <p class="rm" contenteditable="true">${esc(a.method || '')}</p>`;
+      <p class="rm" contenteditable="true">${esc(a.method || '')}</p>
+      <table class="info"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>
+      <tr><th>${t.grp}</th><td class="iv" contenteditable="true"></td><th>${t.mkr}</th><td class="iv" contenteditable="true"></td></tr>
+      <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr></table>`;
   }
   function rubricInner(c, a, idx) {
     const lg = L(c), t = T[lg], k = kind(a);
     if (k.exam) return head(c, a, idx) + examMatrix(c, a);
     const rows = criteria(c, a);
-    return head(c, a, idx) + `<table class="rub"><colgroup><col style="width:21%"><col style="width:6%">${BANDS.map(() => '<col style="width:14.6%">').join('')}</colgroup>
-      <tr><th>${t.crit}</th><th>${t.wt}</th>${BANDS.map((b) => `<th class="b${b.k}">${b.k} – ${b[lg]}<br><span>${b.r}</span></th>`).join('')}</tr>
-      ${rows.map((r) => `<tr><td contenteditable="true"><b>${esc(r.name)}</b><div class="rc">${esc(r.clo)} · ${esc(scale(r.dom, r.lvl))}</div><div class="rx">${esc(cut(r.text, 200))}</div></td><td class="w" contenteditable="true">${r.w}%</td>${BANDS.map((b) => `<td contenteditable="true">${esc(DESC[r.dom][lg][b.k](r.act))}</td>`).join('')}</tr>`).join('')}
+    return head(c, a, idx) + `<table class="rub"><colgroup><col style="width:19%"><col style="width:6%">${BANDS.map(() => '<col style="width:13.4%">').join('')}<col style="width:8%"></colgroup>
+      <tr><th>${t.crit}</th><th>${t.wt}</th>${BANDS.map((b) => `<th class="b${b.k}">${b.k} – ${b[lg]}<br><span>${b.r}</span></th>`).join('')}<th class="mkh">${t.mark}</th></tr>
+      ${rows.map((r) => `<tr><td contenteditable="true"><b>${esc(r.name)}</b><div class="rc">${esc(r.clo)} · ${esc(scale(r.dom, r.lvl))}</div><div class="rx">${esc(cut(r.text, 200))}</div></td><td class="w" contenteditable="true">${r.w}%</td>${BANDS.map((b) => `<td contenteditable="true">${esc(DESC[r.dom][lg][b.k](r.act))}</td>`).join('')}<td class="mk" contenteditable="true"></td></tr>`).join('')}
+      <tr class="tot"><th colspan="7">${t.tot}</th><td class="tv"></td></tr>
       </table><p class="rn" contenteditable="true">${t.note}${k.group ? ' ' + t.gnote : ''}</p>`;
   }
   function examMatrix(c, a) {
@@ -188,13 +195,29 @@
     let pts = lv.map((x) => Math.round((x / sum) * 10 * 2) / 2);
     const diff = Math.round((10 - pts.reduce((s, x) => s + x, 0)) * 2) / 2; if (pts.length) pts[pts.length - 1] += diff;
     const qt = (l, d) => (d !== 'K' || l >= 4 ? t.cs : l >= 3 ? t.sa : t.mcq);
-    return `<h4 style="margin:10px 0 0;font-size:13px">${t.matrix}</h4><table><colgroup><col style="width:12%"><col style="width:40%"><col style="width:16%"><col style="width:20%"><col style="width:12%"></colgroup>
-      <tr><th>${t.q}</th><th>CLO</th><th>Level</th><th>${t.type}</th><th>${t.pts}</th></tr>
-      ${clos.map((cl, i) => `<tr><td contenteditable="true">${lg === 'en' ? 'Part' : 'Phần'} ${i + 1}</td><td contenteditable="true"><b>${esc(cl.id)}</b> – ${esc(cut(cl.text, 170))}</td><td contenteditable="true">${esc(scale(domainOf(cl), cl.vLevel))}</td><td contenteditable="true">${esc(qt(cl.vLevel || 2, domainOf(cl)))}</td><td class="w" contenteditable="true">${pts[i]}</td></tr>`).join('')}
-      <tr><th colspan="4">${t.total}</th><th>10</th></tr></table><p class="rn" contenteditable="true">${t.xnote}</p>`;
+    return `<h4 style="margin:10px 0 0;font-size:13px">${t.matrix}</h4><table class="xm"><colgroup><col style="width:11%"><col style="width:39%"><col style="width:14%"><col style="width:18%"><col style="width:9%"><col style="width:9%"></colgroup>
+      <tr><th>${t.q}</th><th>CLO</th><th>Level</th><th>${t.type}</th><th>${t.pts}</th><th class="mkh">${t.mk}</th></tr>
+      ${clos.map((cl, i) => `<tr><td contenteditable="true">${lg === 'en' ? 'Part' : 'Phần'} ${i + 1}</td><td contenteditable="true"><b>${esc(cl.id)}</b> – ${esc(cut(cl.text, 170))}</td><td contenteditable="true">${esc(scale(domainOf(cl), cl.vLevel))}</td><td contenteditable="true">${esc(qt(cl.vLevel || 2, domainOf(cl)))}</td><td class="w" contenteditable="true">${pts[i]}</td><td class="mk" contenteditable="true"></td></tr>`).join('')}
+      <tr class="tot"><th colspan="4">${t.totx}</th><th>10</th><td class="tv"></td></tr></table><p class="rn" contenteditable="true">${t.xnote}</p>`;
   }
 
-  const key = (c, i) => `rubric:${c.code}:${i}`;
+  const key = (c, i) => `rubric2:${c.code}:${i}`;
+  // Save the rubric layout only: marks and group details are cleared so the next group starts blank.
+  function blankHTML(sheet) { const x = sheet.cloneNode(true); x.querySelectorAll('td.mk, td.iv, td.tv').forEach((td) => { td.innerHTML = ''; }); return x.innerHTML; }
+  function total(sheet) {
+    const tb = sheet.querySelector('table.rub, table.xm'); if (!tb) return;
+    const tv = tb.querySelector('td.tv'); if (!tv) return;
+    let sum = 0, any = false, bad = false;
+    tb.querySelectorAll('tr').forEach((tr) => {
+      const m = tr.querySelector('td.mk'); if (!m) return;
+      const raw = m.textContent.trim().replace(',', '.'); if (!raw) return;
+      const v = parseFloat(raw); if (isNaN(v)) { bad = true; return; }
+      any = true;
+      if (tb.classList.contains('rub')) { if (v < 0 || v > 10) bad = true; sum += v * (parseFloat(tr.cells[1].textContent) || 0) / 100; } else sum += v;
+    });
+    tv.textContent = any ? (Math.round(sum * 100) / 100).toString() + (bad ? ' ?' : '') : '';
+    tv.title = bad ? 'Check the marks: each criterion is marked 0–10.' : '';
+  }
   function sheetInner(c, i) { return LS(key(c, i)) || rubricInner(c, c.assess[i], i); }
   function courseSheets(c) { return (c.assess || []).map((a, i) => `<div class="rsheet" data-code="${esc(c.code)}" data-i="${i}">${sheetInner(c, i)}</div>`).join(''); }
   function courseHTML(c) {
@@ -221,23 +244,23 @@
         <button class="sec" id="rubAll">🖨 Print all courses</button>
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
-      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. To save a PDF, choose "Save as PDF" in the print window.</p>
+      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window.</p>
       <div id="rubCheck"></div></section>
       <div id="rubSheets">${c.assess && c.assess.length ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
     $('rubSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.i = 0; render(); });
     $('rubCourse').addEventListener('change', (e) => { st.i = +e.target.value; render(); });
-    $('rubPrint').addEventListener('click', () => print([c]));
+    $('rubPrint').addEventListener('click', () => printNow());
     $('rubAll').addEventListener('click', () => print(d.courses.filter((x) => x.assess && x.assess.length)));
     $('rubHTML').addEventListener('click', () => save(`Rubrics_${c.code}.html`, new Blob([courseHTML(c)], { type: 'text/html' })));
     $('rubReset').addEventListener('click', () => { (c.assess || []).forEach((a, i) => LS(key(c, i), null)); render(); });
-    v.querySelectorAll('.rsheet').forEach((s) => s.addEventListener('input', () => { LS(key(c, +s.dataset.i), s.innerHTML); check(c); }));
+    v.querySelectorAll('.rsheet').forEach((s) => s.addEventListener('input', (e) => { total(s); if (!e.target.closest('td.mk, td.iv')) LS(key(c, +s.dataset.i), blankHTML(s)); check(c); }));
     check(c);
   }
   function check(c) {
     const out = [];
     document.querySelectorAll('#rubSheets .rsheet').forEach((s, i) => {
       const tb = s.querySelector('table.rub'); if (!tb) return;
-      const rows = Array.from(tb.querySelectorAll('tr')).slice(1);
+      const rows = Array.from(tb.querySelectorAll('tr')).slice(1).filter((r) => !r.classList.contains('tot'));
       const sum = rows.reduce((t, r) => t + (parseFloat((r.cells[1] || {}).textContent) || 0), 0);
       const a = c.assess[i], tag = `Rubric ${i + 1} (${a.name})`;
       if (rows.length < 3 || rows.length > 6) out.push(['sevM', `${tag}: ${rows.length} criteria; the faculty rule is 3–6.`]);
@@ -245,6 +268,13 @@
       rows.forEach((r) => { const m = (r.cells[0].textContent.match(/CLO\d+/) || [])[0]; if (m && (a.clos || []).indexOf(m) < 0) out.push(['sevM', `${tag}: ${m} is not in this component's CLO list.`]); });
     });
     const el = $('rubCheck'); if (el) el.innerHTML = out.length ? out.map(([s, m]) => `<div><span class="sp ${s}">check</span>${esc(m)}</div>`).join('') : '<span class="hint">✓ Criteria 3–6, weights total 100%, one CLO per criterion from the component list.</span>';
+  }
+  function printNow() {
+    const area = $('printArea');
+    area.innerHTML = Array.from(document.querySelectorAll('#rubSheets .rsheet')).map((s) => s.outerHTML).join('').replace(/ contenteditable="true"/g, '');
+    const done = () => { area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    setTimeout(() => window.print(), 50);
   }
   function print(courses) {
     const area = $('printArea');

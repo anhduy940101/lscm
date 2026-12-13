@@ -5,6 +5,8 @@
  */
 const SHEET_LECT = 'Lecturers';
 const SHEET_LOG = 'Log';
+const SHEET_STAFF = 'Staff';
+const STAFF_HEAD = ['Name', 'Email', 'Active (Y/N)'];
 const LECT_HEAD = ['Course code', 'Course title', 'Lecturer', 'Email', 'Syllabus file ID (optional)', 'CC (optional)'];
 const LOG_HEAD = ['Sent at', 'Semester', 'Lecturer', 'Email', 'Courses', 'Attachments', 'Receipt ID', 'Confirmed at'];
 
@@ -13,6 +15,7 @@ function setup() {
   const ss = SpreadsheetApp.getActive();
   sheet_(ss, SHEET_LECT, LECT_HEAD);
   sheet_(ss, SHEET_LOG, LOG_HEAD);
+  sheet_(ss, SHEET_STAFF, STAFF_HEAD);
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('ACCESS_KEY')) p.setProperty('ACCESS_KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 20));
   Logger.log('Access key (paste it on the site): ' + p.getProperty('ACCESS_KEY'));
@@ -27,6 +30,8 @@ function doPost(e) {
     switch (req.action) {
       case 'ping': return out_({ ok: true, account: Session.getEffectiveUser().getEmail(), quota: MailApp.getRemainingDailyQuota() });
       case 'seed': return out_(seed_(req.courses || []));
+      case 'staff': return out_({ ok: true, staff: staff_() });
+      case 'addStaff': return out_(addStaff_(req.name, req.email));
       case 'preview': { const p = plan_(req.packs || []); return out_({ ok: true, groups: p.groups, problems: p.problems }); }
       case 'send': return out_(send_(req));
       case 'log': return out_(log_(req.semester));
@@ -65,14 +70,47 @@ function seed_(courses) {
     if (row) { if (!sh.getRange(row, 3).getValue() && c.lecturer) sh.getRange(row, 3).setValue(c.lecturer); return; }
     sh.appendRow([code, c.title || '', c.lecturer || '', '', '', '']); have[code] = sh.getLastRow(); added++;
   });
-  return { ok: true, added: added, total: Object.keys(have).length };
+  let staffAdded = 0;
+  courses.forEach(function (c) { if (c.lecturer && addStaff_(c.lecturer, '').added) staffAdded++; });
+  return { ok: true, added: added, total: Object.keys(have).length, staffAdded: staffAdded };
+}
+
+function staff_() {
+  const v = sheet_(SpreadsheetApp.getActive(), SHEET_STAFF, STAFF_HEAD).getDataRange().getValues().slice(1);
+  return v.filter(function (r) { return String(r[0]).trim() && String(r[2]).trim().toUpperCase() !== 'N'; })
+    .map(function (r) { return { name: String(r[0]).trim(), email: String(r[1]).trim() }; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
+}
+
+/** Adds a lecturer to the Staff tab, or fills in the email of an existing one. */
+function addStaff_(name, email) {
+  name = String(name || '').trim(); email = String(email || '').trim();
+  if (!name) return { ok: false, error: 'Name is required' };
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: 'Email looks wrong: ' + email };
+  const sh = sheet_(SpreadsheetApp.getActive(), SHEET_STAFF, STAFF_HEAD);
+  const v = sh.getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) {
+    if (String(v[r][0]).trim().toLowerCase() === name.toLowerCase()) {
+      if (email) sh.getRange(r + 1, 2).setValue(email);
+      return { ok: true, added: false, staff: staff_() };
+    }
+  }
+  sh.appendRow([name, email, 'Y']);
+  return { ok: true, added: true, staff: staff_() };
 }
 
 function plan_(packs) {
   const L = lecturers_(), groups = {}, problems = [];
+  const S = {}; staff_().forEach(function (x) { S[x.name.toLowerCase()] = x; });
   packs.forEach(function (p) {
-    const code = String(p.code || '').toUpperCase(), row = L[code];
-    if (!row || !row.email) { problems.push(code + ': no email in the Lecturers sheet, not sent.'); return; }
+    const code = String(p.code || '').toUpperCase(), base = L[code] || { title: '', fileId: '', cc: '' };
+    let row = base;
+    if (p.lecturer) {
+      const s = S[String(p.lecturer).trim().toLowerCase()];
+      if (!s || !s.email) { problems.push(code + ': ' + p.lecturer + ' has no email in the Staff tab, not sent.'); return; }
+      row = { title: base.title, lecturer: s.name, email: s.email, fileId: base.fileId, cc: base.cc };
+    }
+    if (!row.email) { problems.push(code + ': no lecturer selected and no email in the Lecturers tab, not sent.'); return; }
     const f = findSyllabus_(code, row.fileId);
     if (!f) problems.push(code + ': syllabus file not found in Drive (the rubrics are still sent).');
     const g = groups[row.email] || (groups[row.email] = { lecturer: row.lecturer, email: row.email, cc: row.cc, courses: [] });

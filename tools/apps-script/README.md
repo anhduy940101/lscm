@@ -6,7 +6,7 @@ The site's **Send to lecturers** tab emails each lecturer their syllabus and rub
 1. In Google Drive (for example `12 HSU Syllabus System/03_Tools`), create a Google Sheet named **LSCM course mailer**.
 2. Open **Extensions → Apps Script**. Delete the sample code, then paste in all of [`Code.gs`](Code.gs) and save.
 3. In the function menu choose **setup**, then click **Run**. Allow access when Google asks (Gmail, Drive, Sheets).
-4. Open **Execution log** and copy the **Access key**. The Sheet now has two tabs: **Lecturers** and **Log**.
+4. Open **Execution log** and copy the **Access key**. The Sheet now has three tabs: **Staff** (lecturer names and emails), **Lecturers** (one row per course: optional syllabus file ID and CC) and **Log**.
 
 ## 2. Tell the script where the syllabi are
 In **Project Settings (⚙) → Script properties**, add:
@@ -31,10 +31,12 @@ Copy the **Web app URL** (it ends in `/exec`).
 ## 4. Connect the site
 On the site, open **Send to lecturers**, then:
 1. Paste the URL and the access key, then click **Test connection**.
-2. Click **Fill the Lecturers sheet from this dataset**, then type each lecturer's email in column D of the Sheet.
+2. Click **Fill the Sheet from this dataset**. Then type each lecturer's email in the **Staff** tab and click **Load lecturer list from Sheet**.
+   New lecturers can be added from the site (**＋ Add lecturer**) or straight in the Staff tab. Set *Active* to `N` for someone who has left.
 
 ## Each semester
 1. Type the semester (e.g. `HK2 2026–2027`) and, if you like, a message.
+1. In the course table, pick **the lecturer for this semester** from each dropdown. The choices are remembered per semester (on that browser); **Reset to syllabus owners** starts again from the owners in the syllabi.
 2. Tick the courses, then click **Preview (no email sent)** to check who gets what and which syllabus file was found.
 3. Click **Send to lecturers**. Each lecturer gets **one** email with all their courses: the syllabus file(s), the rubrics as PDF, the revision flags (if ticked) and a **confirm receipt** link.
 4. Click **Receipts for this semester** to see who has confirmed (the **Log** tab holds the same data).
