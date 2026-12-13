@@ -125,7 +125,17 @@
       write: /report|essay|project|assignment|portfolio|báo cáo|tiểu luận|đề án|dự án|bài tập|khóa luận|kế hoạch/.test(s),
     };
   }
-  const L = (c) => (c.lang === 'EN' ? 'en' : 'vi');
+  // Language follows the course code: DE and DI = English, DV = Vietnamese (otherwise the syllabus language).
+  const L = (c) => { const suf = String(c.code || '').slice(5, 7).toUpperCase(); return suf === 'DE' || suf === 'DI' ? 'en' : suf === 'DV' ? 'vi' : c.lang === 'EN' ? 'en' : 'vi'; };
+  const EN_TITLE = {
+    LG206DE01: 'Principles of Logistics and Supply Chain Management',
+    LG303DE01: 'Seaport Management and Operations',
+    LG311DI01: 'Foreign Trade Operations (FIATA)',
+    LG314DI01: 'Water Transport (FIATA)',
+    LG315DI01: 'Cargo and Insurance in International Transport (FIATA)',
+    LG451DE01: 'Graduation Thesis',
+  };
+  const titleOf = (c) => (L(c) === 'en' && EN_TITLE[c.code] ? EN_TITLE[c.code] : c.title);
   function splitEven(n, total, step) {
     const base = Math.floor(total / n / step) * step; const out = Array(n).fill(base);
     let rest = Math.round((total - base * n) / step);
@@ -157,7 +167,7 @@
   function head(c, a, idx) {
     const t = T[L(c)];
     return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">RUBRIC ${idx + 1}</div></div>
-      <h3 contenteditable="true">${esc(a.name)} – ${esc(c.code)} ${esc(c.title)}</h3>
+      <h3 contenteditable="true">${esc(a.name)} – ${esc(c.code)} ${esc(titleOf(c))}</h3>
       <p class="rm" contenteditable="true">${t.w}: ${esc(a.weightText || a.weight + '%')} · ${t.when}: ${esc(a.time || '')} · CLO: ${esc((a.clos || []).join(', '))} · ${t.lect}: ${esc(c.owner || '')}</p>
       <p class="rm" contenteditable="true">${esc(a.method || '')}</p>`;
   }
@@ -189,7 +199,7 @@
   function courseSheets(c) { return (c.assess || []).map((a, i) => `<div class="rsheet" data-code="${esc(c.code)}" data-i="${i}">${sheetInner(c, i)}</div>`).join(''); }
   function courseHTML(c) {
     const body = courseSheets(c).replace(/ contenteditable="true"/g, '');
-    return `<!DOCTYPE html><html lang="${L(c)}"><head><meta charset="utf-8"><title>Rubrics – ${esc(c.code)} ${esc(c.title)}</title><style>${CSS}
+    return `<!DOCTYPE html><html lang="${L(c)}"><head><meta charset="utf-8"><title>Rubrics – ${esc(c.code)} ${esc(titleOf(c))}</title><style>${CSS}
       body{margin:0;padding:16px;background:#f6f7f9} @page{size:A4 landscape;margin:10mm} @media print{body{padding:0;background:#fff}.rsheet{break-after:page;border:0;padding:0;margin:0}}</style></head><body>${body}</body></html>`;
   }
 
@@ -203,7 +213,7 @@
     v.innerHTML = `<section class="card">
       <div class="toolbar">
         <div><label>Dataset</label><select id="rubSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.programme.code)} · ${esc(x.programme.cohort)} · syllabi ${esc(x.programme.year)}</option>`).join('')}</select></div>
-        <div><label>Course</label><select id="rubCourse">${d.courses.map((x, i) => `<option value="${i}" ${x === c ? 'selected' : ''}>${esc(x.code)} – ${esc(x.title)}${x.owner ? ' · ' + esc(x.owner) : ''}</option>`).join('')}</select></div>
+        <div><label>Course</label><select id="rubCourse">${d.courses.map((x, i) => `<option value="${i}" ${x === c ? 'selected' : ''}>${esc(x.code)} – ${esc(titleOf(x))} · ${L(x) === 'en' ? 'EN' : 'VI'}${x.owner ? ' · ' + esc(x.owner) : ''}</option>`).join('')}</select></div>
       </div>
       <div class="btns">
         <button id="rubPrint">🖨 Print / Save as PDF</button>
@@ -211,7 +221,7 @@
         <button class="sec" id="rubAll">🖨 Print all courses</button>
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
-      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. To save a PDF, choose "Save as PDF" in the print window.</p>
+      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. To save a PDF, choose "Save as PDF" in the print window.</p>
       <div id="rubCheck"></div></section>
       <div id="rubSheets">${c.assess && c.assess.length ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
     $('rubSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.i = 0; render(); });
