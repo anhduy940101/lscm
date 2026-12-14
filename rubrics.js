@@ -142,13 +142,14 @@
   }
   // Language follows the course code: DE and DI = English, DV = Vietnamese (otherwise the syllabus language).
   const L = (c) => { const suf = String(c.code || '').slice(5, 7).toUpperCase(); return suf === 'DE' || suf === 'DI' ? 'en' : suf === 'DV' ? 'vi' : c.lang === 'EN' ? 'en' : 'vi'; };
+  // English titles as written in the DE / DI syllabus files (26.2 / 27.x).
   const EN_TITLE = {
     LG206DE01: 'Principles of Logistics and Supply Chain Management',
-    LG303DE01: 'Seaport Management and Operations',
-    LG311DI01: 'Foreign Trade Operations (FIATA)',
-    LG314DI01: 'Water Transport (FIATA)',
+    LG303DE01: 'Seaport Management and Operation',
+    LG311DI01: 'Techniques of International Trade (FIATA)',
+    LG314DI01: 'Sea Transport (FIATA)',
     LG315DI01: 'Cargo and Insurance in International Transport (FIATA)',
-    LG451DE01: 'Graduation Thesis',
+    LG451DE01: 'Graduation Paper',
   };
   const titleOf = (c) => (L(c) === 'en' && EN_TITLE[c.code] ? EN_TITLE[c.code] : c.title);
   function splitEven(n, total, step) {
