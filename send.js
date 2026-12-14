@@ -5,6 +5,21 @@
   const Al = window.Align, R = window.Rubrics;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  (function css() {
+    if (document.getElementById('sndCss')) return;
+    const el = document.createElement('style'); el.id = 'sndCss';
+    el.textContent = `.sndStatus{margin-top:12px;padding:10px 14px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--line);background:#f3f5f8}
+.sndStatus.ok{background:#e2f3e8;border-color:#9fd3b2;color:var(--ok)}
+.sndStatus.warn{background:#fdf0d5;border-color:#f0c97a;color:#8a5300}
+.sndStatus.err{background:#fde4e1;border-color:#f1a89f;color:#b42318}
+.sndStatus.busy{background:#e8f0fb;border-color:#a9c6ec;color:var(--accent)}
+.sndStatus.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sndSpin .8s linear infinite}
+@keyframes sndSpin{to{transform:rotate(360deg)}}
+#viewSend button.arm{background:#b42318;color:#fff}
+#viewSend button:disabled{opacity:.55;cursor:wait}
+#viewSend input.need{border-color:#b42318;box-shadow:0 0 0 3px #fde4e1}`;
+    document.head.appendChild(el);
+  })();
   const KEY = 'cmsSend';
   const datasets = () => window.CMS_DATASETS || [];
   let cfg = { url: '', key: '', semester: '', note: '', flags: true, tpl: false };
@@ -32,8 +47,17 @@
     saveCfg();
     if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.url)) throw new Error('Paste the Apps Script web app URL (https://script.google.com/macros/s/…/exec) first.');
     if (!cfg.key) throw new Error('Paste the access key shown by setup() first.');
-    const res = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, key: cfg.key }, extra || {})) });
-    const j = await res.json();
+    let res, txt;
+    try {
+      res = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, key: cfg.key }, extra || {})) });
+      txt = await res.text();
+    } catch (e) {
+      throw new Error('Could not reach the Apps Script (' + (e.message || e) + '). Check your connection and that the web app is deployed with access "Anyone". If this happened during a send, click "Receipts for this semester" to see whether emails went out before retrying.');
+    }
+    let j;
+    try { j = JSON.parse(txt); } catch (e) {
+      throw new Error('The Apps Script did not return a result (HTTP ' + res.status + '). Usually the deployment needs "Who has access: Anyone", or a new version after editing Code.gs.');
+    }
     if (!j.ok) throw new Error(j.error || 'The script returned an error.');
     return j;
   }
@@ -75,6 +99,7 @@
       <div class="scroll" style="margin-top:10px"><table><tr><th></th><th>Course</th><th>Lecturer this semester</th><th>Rubrics</th><th>Flags</th></tr>
       ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td><td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td></tr>`).join('')}</table></div>
       <div class="btns"><button class="sec" id="sndPreview">Preview (no email sent)</button><button id="sndSend">✉ Send to lecturers</button><button class="sec" id="sndLog">↻ Receipts for this semester</button></div>
+      <div id="sndStatus" class="sndStatus" role="status" aria-live="polite" hidden></div>
       <div id="sndOut" style="margin-top:12px"></div>
     </section>`;
     $('sndSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.sel = new Set(st.d.courses.map((c) => c.code)); render(); });
@@ -83,35 +108,55 @@
     v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); }));
     ['sndUrl', 'sndKey', 'sndNote', 'sndFlags', 'sndTpl'].forEach((id) => $(id).addEventListener('change', saveCfg));
     $('sndSem').addEventListener('change', () => { saveCfg(); render(); });
+    $('sndSem').addEventListener('input', (e) => e.target.classList.toggle('need', !e.target.value.trim()));
     v.querySelectorAll('.sndL').forEach((sel) => sel.addEventListener('change', () => { setAssign(sel.dataset.code, sel.value); render(); }));
     $('sndOwners').addEventListener('click', () => { try { localStorage.removeItem(aKey()); } catch (e) { /* ignore */ } render(); });
-    $('sndStaff').addEventListener('click', () => run(async () => { const j = await call('staff'); setStaff(j.staff); render(); msg(`${j.staff.length} lecturer(s) loaded from the Staff tab.`); }));
-    $('sndAdd').addEventListener('click', () => run(async () => {
+    $('sndStaff').addEventListener('click', () => run('bottom', async () => { const j = await call('staff'); setStaff(j.staff); render(); status('ok', `✓ ${j.staff.length} lecturer(s) loaded from the Staff tab.`); }));
+    $('sndAdd').addEventListener('click', () => run('bottom', async () => {
       const name = $('sndNewName').value.trim(), email = $('sndNewMail').value.trim();
       if (!name || !email) throw new Error('Type the new lecturer\'s name and email.');
-      const j = await call('addStaff', { name, email }); setStaff(j.staff); render(); msg(`${name} saved to the Staff tab.`);
+      const j = await call('addStaff', { name, email }); setStaff(j.staff); render(); status('ok', `✓ ${name} saved to the Staff tab.`);
     }));
-    $('sndTest').addEventListener('click', () => run(async () => { const j = await call('ping'); msg(`Connected as ${j.account}. Emails left today: ${j.quota}.`); }));
-    $('sndSeed').addEventListener('click', () => run(async () => {
+    $('sndTest').addEventListener('click', () => run('top', async () => { const j = await call('ping'); msg(`Connected as ${j.account}. Emails left today: ${j.quota}.`); }));
+    $('sndSeed').addEventListener('click', () => run('top', async () => {
       const j = await call('seed', { courses: d.courses.map((c) => ({ code: c.code, title: c.title, lecturer: c.owner || '' })) });
       msg(`Sheet filled: ${j.added} course(s) added to Lecturers, ${j.staffAdded} lecturer(s) added to Staff. Type each lecturer's email in the Staff tab, then click "Load lecturer list from Sheet".`);
     }));
-    $('sndPreview').addEventListener('click', () => run(async () => {
+    $('sndPreview').addEventListener('click', () => run('bottom', async () => {
       const j = await call('preview', { packs: chosen().map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c) })) });
       out(plan(j.groups, j.problems, 'Preview: these emails would be sent'));
+      const np = (j.problems || []).length;
+      status(np ? 'warn' : 'ok', `Preview ready, no email sent: ${j.groups.length} email(s) would go out${np ? `, ${np} thing(s) to check below` : ''}.`);
     }));
-    $('sndSend').addEventListener('click', () => run(async () => {
-      const list = chosen(); if (!list.length) throw new Error('Tick at least one course.');
-      if (!cfg.semester) throw new Error('Type the semester first (it goes in the subject line and the log).');
-      const none = list.filter((c) => !lecturerOf(c)).map((c) => c.code); if (none.length) throw new Error('Choose a lecturer for: ' + none.join(', '));
-      if (!window.confirm(`Send ${list.length} course(s) for ${cfg.semester} to their lecturers now?`)) return;
-      msg('Sending… this can take a minute.');
+    $('sndSend').addEventListener('click', () => run('bottom', async () => {
+      const list = chosen(); if (!list.length) throw new Error('Not sent: tick at least one course.');
+      if (!cfg.semester) {
+        const s = $('sndSem'); s.classList.add('need'); s.scrollIntoView({ block: 'center', behavior: 'smooth' }); s.focus();
+        throw new Error('Not sent: type the semester first (box at the top, e.g. HK2 2026–2027). It goes in the subject line and the log.');
+      }
+      const none = list.filter((c) => !lecturerOf(c)).map((c) => c.code); if (none.length) throw new Error('Not sent: choose a lecturer for ' + none.join(', '));
+      const b = $('sndSend');
+      if (!st.armed) {
+        st.armed = true; b.textContent = `✉ Click again to send ${list.length} course(s)`; b.classList.add('arm');
+        status('warn', `Ready to send ${list.length} course(s) for ${cfg.semester}. Click the red button again within 10 seconds to confirm.`);
+        clearTimeout(st.armT);
+        st.armT = setTimeout(() => { st.armed = false; const x = $('sndSend'); if (x) { x.textContent = '✉ Send to lecturers'; x.classList.remove('arm'); } status('', ''); }, 10000);
+        return;
+      }
+      st.armed = false; clearTimeout(st.armT); b.textContent = '✉ Send to lecturers'; b.classList.remove('arm');
+      status('busy', `Sending ${list.length} course(s) for ${cfg.semester}… this can take a minute. Keep this tab open.`);
       const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
       const j = await call('send', { semester: cfg.semester, note: cfg.note, templates: cfg.tpl, packs });
-      msg(`Sent ${j.sent.length} email(s).`);
-      out(`<h3 style="font-size:14px">Sent</h3><table><tr><th>Lecturer</th><th>Email</th><th>Courses</th><th>Files</th></tr>${j.sent.map((s) => `<tr><td>${esc(s.lecturer)}</td><td>${esc(s.email)}</td><td>${esc(s.courses.join(', '))}</td><td>${s.attachments}</td></tr>`).join('')}</table>${probs(j.problems)}`);
+      const sent = j.sent || [], failed = j.failed || [], problems = j.problems || [];
+      const when = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      if (!sent.length) status('err', `✗ Nothing was sent (${when}). See the reasons below.`);
+      else if (failed.length || problems.length) status('warn', `⚠ Sent ${sent.length} email(s) at ${when}${failed.length ? `, ${failed.length} failed` : ''}${problems.length ? `, ${problems.length} course issue(s)` : ''}. See below.`);
+      else status('ok', `✓ Sent ${sent.length} email(s) at ${when}. Click "Receipts for this semester" later to see who confirmed.`);
+      const rows = sent.map((x) => `<tr><td><span class="st OK">sent</span></td><td>${esc(x.lecturer)}</td><td>${esc(x.email)}</td><td>${esc(x.courses.join(', '))}</td><td>${x.attachments} file(s)</td></tr>`)
+        .concat(failed.map((x) => `<tr><td><span class="st Revise">failed</span></td><td>${esc(x.lecturer)}</td><td>${esc(x.email)}</td><td>${esc((x.courses || []).join(', '))}</td><td class="small">${esc(x.error)}</td></tr>`));
+      out(`<h3 style="font-size:14px">Send result · ${esc(cfg.semester)} · ${when}</h3><table><tr><th>Status</th><th>Lecturer</th><th>Email</th><th>Courses</th><th>Files / error</th></tr>${rows.join('') || '<tr><td colspan="5" class="hint">No email went out.</td></tr>'}</table>${probs(problems)}`);
     }));
-    $('sndLog').addEventListener('click', () => run(async () => {
+    $('sndLog').addEventListener('click', () => run('bottom', async () => {
       const j = await call('log', { semester: cfg.semester });
       const n = j.rows.filter((r) => r.confirmedAt).length;
       out(`<h3 style="font-size:14px">Receipts ${esc(cfg.semester)} · ${n}/${j.rows.length} confirmed</h3><table><tr><th>Sent</th><th>Lecturer</th><th>Courses</th><th>Confirmed</th></tr>${j.rows.map((r) => `<tr><td class="small">${esc(fmt(r.sentAt))}</td><td>${esc(r.lecturer)}<div class="hint">${esc(r.email)}</div></td><td>${esc(r.courses)}</td><td>${r.confirmedAt ? `<span class="st OK">${esc(fmt(r.confirmedAt))}</span>` : '<span class="st Check">waiting</span>'}</td></tr>`).join('') || '<tr><td colspan="4" class="hint">Nothing sent for this semester yet.</td></tr>'}</table>`);
@@ -121,10 +166,25 @@
   const probs = (p) => (p && p.length ? `<h3 style="font-size:14px">Check these</h3><ul class="flags">${p.map((x) => `<li><span class="sp sevM">check</span> ${esc(x)}</li>`).join('')}</ul>` : '');
   const plan = (groups, problems, title) => `<h3 style="font-size:14px">${title}</h3><table><tr><th>Lecturer</th><th>Email</th><th>Courses and syllabus file found in Drive</th></tr>${groups.map((g) => `<tr><td>${esc(g.lecturer)}</td><td>${esc(g.email)}</td><td>${g.courses.map((c) => `<b>${esc(c.code)}</b> ${c.syllabus ? esc(c.syllabus) : '<span class="sp sevM">no syllabus file</span>'}`).join('<br>')}</td></tr>`).join('')}</table>${probs(problems)}`;
   const msg = (t) => { const m = $('sndMsg'); if (m) m.textContent = t; };
+  function status(kind, t) {
+    const b = $('sndStatus'); if (!b) return;
+    b.hidden = !t; b.className = 'sndStatus ' + (kind || ''); b.textContent = t || '';
+    if (t) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
   const out = (h) => { const o = $('sndOut'); if (o) o.innerHTML = h; };
-  async function run(fn) {
+  async function run(where, fn) {
     if (st.busy) return; st.busy = true;
-    try { await fn(); } catch (e) { msg(String(e.message || e)); } finally { st.busy = false; }
+    const v = $('viewSend'), btns = v ? Array.from(v.querySelectorAll('button')) : [];
+    btns.forEach((x) => { x.disabled = true; });
+    if (where === 'top') msg('Working…'); else if (!st.armed) status('busy', 'Working…');
+    try { await fn(); if (where === 'top' && $('sndMsg') && $('sndMsg').textContent === 'Working…') msg(''); }
+    catch (e) {
+      const t = String(e.message || e);
+      if (where === 'top') msg('✗ ' + t); else status('err', '✗ ' + (t.startsWith('Not sent') ? t : 'Failed: ' + t));
+    } finally {
+      st.busy = false; btns.forEach((x) => { if (x.isConnected) x.disabled = false; });
+      const sb = $('sndStatus'); if (sb && sb.textContent === 'Working…') status('', '');
+    }
   }
   window.Sender = { init: render, render, call: (a, x) => { if (!$('sndUrl')) render(); return call(a, x); } };
 })();
