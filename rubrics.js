@@ -252,10 +252,12 @@
     const en = L(c) === 'en', t = T[L(c)], x = irOf(c), ai = IR.ai[en ? 'en' : 'vi'], sp = IR.splits[splitOf(c)];
     const share = h.part ? sp[h.part === 'P' ? 0 : 1] : 100, num = (v) => (en ? String(v) : String(v).replace('.', ','));
     const wt = h.wtext || (h.part ? (en ? `${share}% of the final assessment = ${num(h.weight * share / 100)}% of the course` : `${share}% điểm cuối kỳ = ${num(h.weight * share / 100)}% điểm học phần`) : h.weight + '%');
-    const notes = [t.note];
+    // Levels run from F to HD because each level adds to the one before it.
+    const B = IR.asc ? BANDS.slice().reverse() : BANDS;
+    const notes = [en ? 'How to mark: levels build up from left to right. Find the highest level the work reaches while also meeting the lower ones, then give a mark within its range. If the work skips a lower point but clearly does the higher one, use your judgement and write down why. Total = sum of mark × weight.' : 'Cách chấm: các mức cộng dồn từ trái sang phải. Tìm mức cao nhất mà bài đạt được, kể cả yêu cầu của các mức thấp hơn, rồi cho điểm trong khoảng của mức đó. Nếu bài thiếu một ý ở mức thấp nhưng làm được ý ở mức cao, giảng viên cân nhắc và ghi lại lý do. Tổng điểm = tổng của điểm × trọng số.'];
     if (h.part) notes.push(en ? `Final mark = presentation × ${sp[0]}% + report × ${sp[1]}%. Both parts are compulsory.` : `Điểm cuối kỳ = thuyết trình × ${sp[0]}% + báo cáo × ${sp[1]}%. Phải hoàn thành cả hai phần.`);
     if (x.groupMark) notes.push('All members receive the same mark, as the syllabus states; tell the lecturer if a member does not contribute.');
-    else if (h.rows.some((r) => /individual|cá nhân/.test(r[0]))) notes.push(en ? 'Criteria marked "individual" are marked for each student; use one sheet per student when the marks differ.' : 'Tiêu chí ghi "cá nhân" chấm riêng cho từng sinh viên; dùng mỗi sinh viên một phiếu khi điểm khác nhau.');
+    else if (h.rows.some((r) => /individual|cá nhân/.test(r[0]))) notes.push(en ? 'Criteria marked "individual" are marked for each student. Use one sheet per student if the marks differ.' : 'Tiêu chí ghi "cá nhân" chấm riêng cho từng sinh viên; nếu điểm khác nhau thì mỗi sinh viên một phiếu.');
     if (x.origin === 'new') notes.push('The signed syllabus has no rubric for this task; this rubric supplements it.');
     return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">${esc(h.label)}</div></div>
       <h3 contenteditable="true">${esc(h.name)} – ${esc(c.code)} ${esc(c.title)}</h3>
@@ -267,7 +269,7 @@
       <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr>
       <tr><th>${esc(ai[2])}</th><td class="iv" colspan="3" contenteditable="true"></td></tr></table>
       <table class="rub"><colgroup><col style="width:19%"><col style="width:6%">${BANDS.map(() => '<col style="width:13.4%">').join('')}<col style="width:8%"></colgroup>
-      <tr><th>${en ? 'Criterion' : 'Tiêu chí'}</th><th>${t.wt}</th>${BANDS.map((b) => `<th class="b${b.k}">${b.k} – ${b[en ? 'en' : 'vi']}<br><span>${en ? b.r : b.r.replace(/\./g, ',')}</span></th>`).join('')}<th class="mkh">${t.mark}</th></tr>
+      <tr><th>${en ? 'Criterion' : 'Tiêu chí'}</th><th>${t.wt}</th>${B.map((b) => `<th class="b${b.k}">${b.k} – ${b[en ? 'en' : 'vi']}<br><span>${en ? b.r : b.r.replace(/\./g, ',')}</span></th>`).join('')}<th class="mkh">${t.mark}</th></tr>
       ${h.rows.map((r) => `<tr><td contenteditable="true"><b>${esc(r[0])}</b><div class="rc">${esc(r[1])}</div><div class="rx">${esc(r[3])}</div></td><td class="w" contenteditable="true">${r[2]}%</td>${r.slice(4).map((d) => `<td contenteditable="true">${esc(d)}</td>`).join('')}<td class="mk" contenteditable="true"></td></tr>`).join('')}
       <tr class="tot"><th colspan="7">${t.tot}</th><td class="tv"></td></tr></table>${notes.map((n) => `<p class="rn" contenteditable="true">${esc(n)}</p>`).join('')}`;
   }
@@ -306,7 +308,7 @@
       <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr></table>`;
     return hd + tables + (r.notes || []).map((n) => `<p class="rn" contenteditable="true">${esc(n)}</p>`).join('');
   }
-  const key = (c, i) => (c.inforce ? `rubricF1:${c.code}:${i}:${splitOf(c)}` : useOfficial(c) ? `rubricS1:${c.code}:${i}` : `rubric3:${c.code}:${i}`);
+  const key = (c, i) => (c.inforce ? `rubricF2:${c.code}:${i}:${splitOf(c)}` : useOfficial(c) ? `rubricS1:${c.code}:${i}` : `rubric3:${c.code}:${i}`);
   // Save the rubric layout only: marks and group details are cleared so the next group starts blank.
   function blankHTML(sheet) { const x = sheet.cloneNode(true); x.querySelectorAll('td.mk, td.iv, td.tv').forEach((td) => { td.innerHTML = ''; }); return x.innerHTML; }
   function total(sheet) {
@@ -369,7 +371,7 @@
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
       <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window.</p>
-      ${ir ? `<p class="hint"><b>${ir.origin === 'new' ? 'New rubric.</b> The signed syllabus has a group presentation but no rubric for it.' : 'Rewritten rubrics.</b> They replace the four-band rubrics in the signed syllabus appendix.'} Layout follows Australian universities: a guiding question for each criterion, then HD to F. Generative AI is not allowed.${ir.sheets.some((h) => h.part) ? ' The final report comes with a compulsory presentation; choose the 30 – 70 or 40 – 60 split above. It also applies to the emailed rubrics.' : ''}</p>` : hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
+      ${ir ? `<p class="hint"><b>${ir.origin === 'new' ? 'New rubric.</b> The signed syllabus has a group presentation but no rubric for it.' : 'Rewritten rubrics.</b> They replace the four-band rubrics in the signed syllabus appendix.'} Each criterion measures one thing, Pass is the minimum for the CLO, and each level adds to the one before it. If several lecturers teach the course, mark two or three pieces together and compare before marking the rest.${ir.sheets.some((h) => h.part) ? ' The final report comes with a compulsory presentation; choose the 30 – 70 or 40 – 60 split above. It also applies to the emailed rubrics.' : ''}</p>` : hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
       <div id="rubCheck"></div></section>
       <div id="rubSheets">${(ir || useOfficial(c) || (c.assess && c.assess.length)) ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
     $('rubSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.i = 0; render(); });
