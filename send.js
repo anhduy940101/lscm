@@ -21,7 +21,19 @@
     document.head.appendChild(el);
   })();
   const KEY = 'cmsSend';
-  const datasets = () => window.CMS_DATASETS || [];
+  // Signed syllabi in force (Drive folder "01 Đề cương Học phần"): sent without the rubrics and flags, which belong to the 2026 revisions.
+  let inForce = null;
+  function forceSet() {
+    const D = window.ORIGINAL_SYLLABI; if (!D) return null;
+    if (!inForce) {
+      const all = (window.CMS_DATASETS || []).flatMap((d) => d.courses);
+      const owner = (code) => (all.find((c) => c.code === code) || all.find((c) => c.code.slice(0, 5) === code.slice(0, 5)) || {}).owner || '';
+      inForce = { inForce: true, semester: D.semester, folder: D.folder, courses: D.files.map((f) => ({ code: f.code, title: f.title, owner: owner(f.code), lang: f.lang === 'DE' ? 'en' : 'vi', assess: [], clo: [] })) };
+    }
+    return inForce;
+  }
+  const datasets = () => (window.CMS_DATASETS || []).concat(forceSet() || []);
+  const setLabel = (x) => (x.inForce ? `Signed syllabi in force · HK ${x.semester} (${x.courses.length} courses)` : `${x.programme.code} · ${x.programme.cohort} · syllabi ${x.programme.year} (under review)`);
   let cfg = { url: '', key: '', semester: '', note: '', flags: true, tpl: false };
   try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
   const st = { d: null, sel: new Set(), busy: false, staff: [] };
@@ -62,6 +74,7 @@
     return j;
   }
   function flagsOf(c) {
+    if (st.d.inForce) return [];
     try { return Al.analyse(c, st.d.programme, st.d.review).flags.filter((f) => f.sev !== 'Low').map((f) => `${f.sev}: ${f.msg}${f.fix ? ' → ' + f.fix : ''}`); } catch (e) { return []; }
   }
   const chosen = () => st.d.courses.filter((c) => st.sel.has(c.code));
@@ -73,7 +86,7 @@
     const d = st.d;
     v.innerHTML = `<section class="card">
       <h2>Send syllabi and rubrics to lecturers</h2>
-      <p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Check before sending for HK 2632.</b> This tab uses the 2026 course codes, so it may attach a revision still under review, or find no file. Rubrics and flags also come from the 2026 revisions. Click <b>Preview</b> to see which file is found; the signed versions are in <b>Syllabi in force</b>.</p>
+      ${d.inForce ? `<p class="hint" style="background:#e8f0fb;border:1px solid #a9c6ec;color:#1d4f86;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>HK ${esc(d.semester)}: signed syllabi only.</b> Rubrics and revision flags are left out because they belong to the 2026 revisions under review. In the Apps Script, set <b>SYLLABUS_FOLDER_ID</b> to <code>${esc(d.folder)}</code>, then click <b>Preview</b> to check the file found for each course.</p>` : `<p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Under review.</b> The 2026 syllabi, rubrics and flags are not applied in HK 2632. To send the versions in force, choose <b>Signed syllabi in force</b> under Dataset.</p>`}
       <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet. The Sheet keeps lecturer emails (they are not stored on this public site) and a send log with receipt confirmations. Each lecturer gets one email with the signed syllabus from your Drive folder, the rubrics as PDF, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>
       <div class="grid">
         <div><label>Apps Script web app URL</label><input type="text" id="sndUrl" value="${esc(cfg.url)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
@@ -87,7 +100,7 @@
       <p class="hint" id="sndMsg"></p>
     </section>
     <section class="card">
-      <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.programme.code)} · ${esc(x.programme.cohort)} · syllabi ${esc(x.programme.year)}</option>`).join('')}</select></div>
+      <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(setLabel(x))}</option>`).join('')}</select></div>
       <div class="btns" style="margin-top:0"><button class="sec" id="sndAll">Select all</button><button class="sec" id="sndNone">Select none</button></div></div>
       <p class="hint" style="margin-top:10px">Choose the lecturer who teaches each course in <b>${esc(cfg.semester || 'this semester')}</b>. Choices are remembered per semester in this browser; the email comes from the <b>Staff</b> tab of your Sheet.</p>
       <div class="btns" style="margin-top:4px;align-items:flex-end">
