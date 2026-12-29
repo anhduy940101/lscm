@@ -100,8 +100,7 @@
       <p class="hint" id="sndMsg"></p>
     </section>
     <section class="card">
-      <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(setLabel(x))}</option>`).join('')}</select></div>
-      <div class="btns" style="margin-top:0"><button class="sec" id="sndAll">Select all</button><button class="sec" id="sndNone">Select none</button></div></div>
+      <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(setLabel(x))}</option>`).join('')}</select></div></div>
       <p class="hint" style="margin-top:10px">Choose the lecturer who teaches each course in <b>${esc(cfg.semester || 'this semester')}</b>. Choices are remembered per semester in this browser; the email comes from the <b>Staff</b> tab of your Sheet.</p>
       <div class="btns" style="margin-top:4px;align-items:flex-end">
         <button class="sec" id="sndStaff">↻ Load lecturer list from Sheet</button>
@@ -110,16 +109,21 @@
         <div><label>Email</label><input type="text" id="sndNewMail" placeholder="a.nguyenvan@hoasen.edu.vn" style="width:240px"></div>
         <button class="sec" id="sndAdd">＋ Add lecturer</button>
       </div>
-      <div class="scroll" style="margin-top:10px"><table><tr><th></th><th>Course</th><th>Lecturer this semester</th><th>Rubrics</th><th>Flags</th></tr>
+      <div class="btns" style="align-items:center"><button class="sec" id="sndAll">☑ Tick all</button><button class="sec" id="sndNone">☐ Untick all</button><span class="hint" id="sndCount"></span></div>
+      <div class="scroll" style="margin-top:10px"><table><tr><th><input type="checkbox" id="sndHead" aria-label="Tick or untick all courses" title="Tick / untick all"></th><th>Course</th><th>Lecturer this semester</th><th>Rubrics</th><th>Flags</th></tr>
       ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td><td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td></tr>`).join('')}</table></div>
       <div class="btns"><button class="sec" id="sndPreview">Preview (no email sent)</button><button id="sndSend">✉ Send to lecturers</button><button class="sec" id="sndLog">↻ Receipts for this semester</button></div>
       <div id="sndStatus" class="sndStatus" role="status" aria-live="polite" hidden></div>
       <div id="sndOut" style="margin-top:12px"></div>
     </section>`;
     $('sndSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.sel = new Set(st.d.courses.map((c) => c.code)); render(); });
-    $('sndAll').addEventListener('click', () => { d.courses.forEach((c) => st.sel.add(c.code)); render(); });
-    $('sndNone').addEventListener('click', () => { st.sel.clear(); render(); });
-    v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); }));
+    const count = () => { const n = chosen().length, h = $('sndHead'); $('sndCount').textContent = n + ' of ' + d.courses.length + ' ticked'; h.checked = n === d.courses.length; h.indeterminate = n > 0 && n < d.courses.length; };
+    const tickAll = (on) => { st.sel = new Set(on ? d.courses.map((c) => c.code) : []); v.querySelectorAll('.sndC').forEach((b) => { b.checked = on; }); count(); };
+    $('sndAll').addEventListener('click', () => tickAll(true));
+    $('sndNone').addEventListener('click', () => tickAll(false));
+    $('sndHead').addEventListener('change', (e) => tickAll(e.target.checked));
+    count();
+    v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); count(); }));
     ['sndUrl', 'sndKey', 'sndNote', 'sndFlags', 'sndTpl'].forEach((id) => $(id).addEventListener('change', saveCfg));
     $('sndSem').addEventListener('change', () => { saveCfg(); render(); });
     $('sndSem').addEventListener('input', (e) => e.target.classList.toggle('need', !e.target.value.trim()));
