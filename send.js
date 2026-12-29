@@ -106,8 +106,8 @@
         <button class="sec" id="${P}sndAdd">＋ Add lecturer</button>
       </div>
       <div class="btns" style="align-items:center"><button class="sec" id="${P}sndAll">☑ Tick all</button><button class="sec" id="${P}sndNone">☐ Untick all</button><span class="hint" id="${P}sndCount"></span></div>
-      <div class="scroll" style="margin-top:10px"><table><tr><th><input type="checkbox" id="${P}sndHead" aria-label="Tick or untick all courses" title="Tick / untick all"></th><th>Course</th><th>Lecturer this semester</th>${opt.signedOnly ? '' : '<th>Rubrics</th><th>Flags</th>'}</tr>
-      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td>${opt.signedOnly ? '' : `<td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td>`}</tr>`).join('')}</table></div>
+      <div class="scroll" style="margin-top:10px"><table><tr><th><input type="checkbox" id="${P}sndHead" aria-label="Tick or untick all courses" title="Tick / untick all"></th><th>Course</th><th>Lecturer this semester</th>${opt.signedOnly ? '<th>Rubrics</th>' : '<th>Rubrics</th><th>Flags</th>'}</tr>
+      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td>${opt.signedOnly ? `<td>${c.inforce ? '✓ attached' : '—'}</td>` : `<td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td>`}</tr>`).join('')}</table></div>
       <div class="btns"><button class="sec" id="${P}sndPreview">Preview (no email sent)</button><button id="${P}sndSend">✉ Send to lecturers</button><button class="sec" id="${P}sndLog">↻ Receipts for this semester</button></div>
       <div id="${P}sndStatus" class="sndStatus" role="status" aria-live="polite" hidden></div>
       <div id="${P}sndOut" style="margin-top:12px"></div>
@@ -159,7 +159,7 @@
       }
       st.armed = false; clearTimeout(st.armT); b.textContent = '✉ Send to lecturers'; b.classList.remove('arm');
       status('busy', `Sending ${list.length} course(s) for ${cfg.semester}… this can take a minute. Keep this tab open.`);
-      const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
+      const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: c.inforce || (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
       const j = await call('send', { semester: cfg.semester, note: cfg.note, templates: cfg.tpl, packs });
       const sent = j.sent || [], failed = j.failed || [], problems = j.problems || [];
       const when = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
