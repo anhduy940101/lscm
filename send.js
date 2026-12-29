@@ -73,6 +73,7 @@
     const d = st.d;
     v.innerHTML = `<section class="card">
       <h2>Send syllabi and rubrics to lecturers</h2>
+      <p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Check before sending for HK 2632.</b> This tab uses the 2026 course codes, so it may attach a revision still under review, or find no file. Rubrics and flags also come from the 2026 revisions. Click <b>Preview</b> to see which file is found; the signed versions are in <b>Syllabi in force</b>.</p>
       <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet. The Sheet keeps lecturer emails (they are not stored on this public site) and a send log with receipt confirmations. Each lecturer gets one email with the signed syllabus from your Drive folder, the rubrics as PDF, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>
       <div class="grid">
         <div><label>Apps Script web app URL</label><input type="text" id="sndUrl" value="${esc(cfg.url)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
