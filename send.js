@@ -3,7 +3,6 @@
 (function () {
   'use strict';
   const Al = window.Align, R = window.Rubrics;
-  const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   (function css() {
     if (document.getElementById('sndCss')) return;
@@ -15,27 +14,21 @@
 .sndStatus.busy{background:#e8f0fb;border-color:#a9c6ec;color:var(--accent)}
 .sndStatus.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sndSpin .8s linear infinite}
 @keyframes sndSpin{to{transform:rotate(360deg)}}
-#viewSend button.arm{background:#b42318;color:#fff}
-#viewSend button:disabled{opacity:.55;cursor:wait}
-#viewSend input.need{border-color:#b42318;box-shadow:0 0 0 3px #fde4e1}`;
+.sndRoot button.arm{background:#b42318;color:#fff}
+.sndRoot button:disabled{opacity:.55;cursor:wait}
+.sndRoot input.need{border-color:#b42318;box-shadow:0 0 0 3px #fde4e1}`;
     document.head.appendChild(el);
   })();
-  const KEY = 'cmsSend';
-  // Signed syllabi in force (Drive folder "01 Đề cương Học phần"): sent without the rubrics and flags, which belong to the 2026 revisions.
-  let inForce = null;
-  function forceSet() {
-    const D = window.ORIGINAL_SYLLABI; if (!D) return null;
-    if (!inForce) {
-      const all = (window.CMS_DATASETS || []).flatMap((d) => d.courses);
-      const owner = (code) => (all.find((c) => c.code === code) || all.find((c) => c.code.slice(0, 5) === code.slice(0, 5)) || {}).owner || '';
-      inForce = { inForce: true, semester: D.semester, folder: D.folder, courses: D.files.map((f) => ({ code: f.code, title: f.title, owner: owner(f.code), lang: f.lang === 'DE' ? 'en' : 'vi', assess: [], clo: [] })) };
-    }
-    return inForce;
-  }
-  const datasets = () => (window.CMS_DATASETS || []).concat(forceSet() || []);
-  const setLabel = (x) => (x.inForce ? `Signed syllabi in force · HK ${x.semester} (${x.courses.length} courses)` : `${x.programme.code} · ${x.programme.cohort} · syllabi ${x.programme.year} (under review)`);
+  // One sender per section. The connection (URL, key) and the lecturer list are shared; semester, message and course choice are not.
+  const all = [];
+  function make(opt) {
+  const KEY = opt.key, P = opt.prefix || '';
+  const $ = (id) => document.getElementById(/^snd/.test(id) ? P + id : id);
+  const datasets = opt.datasets, setLabel = opt.label;
   let cfg = { url: '', key: '', semester: '', note: '', flags: true, tpl: false };
-  try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
+  try { cfg = Object.assign(cfg, opt.defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
+  function useConn() { try { const m = JSON.parse(localStorage.getItem('cmsSend') || '{}'); cfg.url = m.url || cfg.url; cfg.key = m.key || cfg.key; } catch (e) { /* ignore */ } }
+  useConn();
   const st = { d: null, sel: new Set(), busy: false, staff: [] };
   try { st.staff = JSON.parse(localStorage.getItem('cmsStaff') || '[]'); } catch (e) { /* ignore */ }
   const aKey = () => 'cmsAssign:' + (cfg.semester || 'default');
@@ -52,8 +45,12 @@
 
   function saveCfg() {
     cfg.url = $('sndUrl').value.trim(); cfg.key = $('sndKey').value.trim(); cfg.semester = $('sndSem').value.trim();
-    cfg.note = $('sndNote').value; cfg.flags = $('sndFlags').checked; cfg.tpl = $('sndTpl').checked;
-    try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
+    cfg.note = $('sndNote').value; if ($('sndFlags')) cfg.flags = $('sndFlags').checked; cfg.tpl = $('sndTpl').checked;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(cfg));
+      if (KEY !== 'cmsSend') localStorage.setItem('cmsSend', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('cmsSend') || '{}'), { url: cfg.url, key: cfg.key })));
+    } catch (e) { /* ignore */ }
+    all.forEach((x) => { if (x !== self) x.conn(cfg.url, cfg.key); });
   }
   async function call(action, extra) {
     saveCfg();
@@ -74,47 +71,46 @@
     return j;
   }
   function flagsOf(c) {
-    if (st.d.inForce) return [];
+    if (opt.signedOnly) return [];
     try { return Al.analyse(c, st.d.programme, st.d.review).flags.filter((f) => f.sev !== 'Low').map((f) => `${f.sev}: ${f.msg}${f.fix ? ' → ' + f.fix : ''}`); } catch (e) { return []; }
   }
   const chosen = () => st.d.courses.filter((c) => st.sel.has(c.code));
 
+  const connFields = () => `<div><label>Apps Script web app URL</label><input type="text" id="${P}sndUrl" value="${esc(cfg.url)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div><label>Access key (from setup)</label><input type="text" id="${P}sndKey" value="${esc(cfg.key)}" autocomplete="off"></div>`;
   function render() {
-    const v = $('viewSend'); if (!v) return;
+    const v = $(opt.mount); if (!v) return; v.classList.add('sndRoot');
     const ds = datasets(); if (!ds.length) { v.innerHTML = '<section class="card hint">No dataset loaded.</section>'; return; }
     if (!st.d) { st.d = ds[ds.length - 1]; st.d.courses.forEach((c) => st.sel.add(c.code)); }
     const d = st.d;
     v.innerHTML = `<section class="card">
-      <h2>Send syllabi and rubrics to lecturers</h2>
-      ${d.inForce ? `<p class="hint" style="background:#e8f0fb;border:1px solid #a9c6ec;color:#1d4f86;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>HK ${esc(d.semester)}: signed syllabi only.</b> Rubrics and revision flags are left out because they belong to the 2026 revisions under review. In the Apps Script, set <b>SYLLABUS_FOLDER_ID</b> to <code>${esc(d.folder)}</code>, then click <b>Preview</b> to check the file found for each course.</p>` : `<p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Under review.</b> The 2026 syllabi, rubrics and flags are not applied in HK 2632. To send the versions in force, choose <b>Signed syllabi in force</b> under Dataset.</p>`}
-      <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet. The Sheet keeps lecturer emails (they are not stored on this public site) and a send log with receipt confirmations. Each lecturer gets one email with the signed syllabus from your Drive folder, the rubrics as PDF, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>
+      ${opt.intro()}
       <div class="grid">
-        <div><label>Apps Script web app URL</label><input type="text" id="sndUrl" value="${esc(cfg.url)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
-        <div><label>Access key (from setup)</label><input type="text" id="sndKey" value="${esc(cfg.key)}" autocomplete="off"></div>
-        <div><label>Semester</label><input type="text" id="sndSem" value="${esc(cfg.semester)}" placeholder="HK2 2026–2027"></div>
+        ${opt.signedOnly ? '' : connFields()}
+        <div><label>Semester</label><input type="text" id="${P}sndSem" value="${esc(cfg.semester)}" placeholder="HK2 2026–2027"></div>
       </div>
-      <div style="margin-top:10px"><label>Message to lecturers (optional, added to every email)</label><textarea id="sndNote" placeholder="Ví dụ: Thầy/Cô vui lòng gửi lại đề cương đã chỉnh sửa trước ngày …">${esc(cfg.note)}</textarea></div>
-      <label style="color:var(--ink);font-size:14px;margin-top:8px"><input type="checkbox" id="sndFlags" ${cfg.flags ? 'checked' : ''}> Include the revision flags (high and medium) for each course</label>
-      <label style="color:var(--ink);font-size:14px;margin-top:4px"><input type="checkbox" id="sndTpl" ${cfg.tpl ? 'checked' : ''}> Attach each course's templates pack (chosen in <b>Course documents</b>), e.g. the BM forms and guides for internship supervisors</label>
-      <div class="btns"><button class="sec" id="sndTest">Test connection</button><button class="sec" id="sndSeed">Fill the Sheet from this dataset</button></div>
-      <p class="hint" id="sndMsg"></p>
+      <div style="margin-top:10px"><label>Message to lecturers (optional, added to every email)</label><textarea id="${P}sndNote" placeholder="Ví dụ: Thầy/Cô vui lòng gửi lại đề cương đã chỉnh sửa trước ngày …">${esc(cfg.note)}</textarea></div>
+      ${opt.signedOnly ? '' : `<label style="color:var(--ink);font-size:14px;margin-top:8px"><input type="checkbox" id="${P}sndFlags" ${cfg.flags ? 'checked' : ''}> Include the revision flags (high and medium) for each course</label>`}
+      <label style="color:var(--ink);font-size:14px;margin-top:4px"><input type="checkbox" id="${P}sndTpl" ${cfg.tpl ? 'checked' : ''}> Attach each course's templates pack (chosen in <b>Course documents</b>), e.g. the BM forms and guides for internship supervisors</label>
+      ${opt.signedOnly ? `<details ${cfg.url && cfg.key ? '' : 'open'} style="margin-top:8px"><summary>Connection (shared with Send to lecturers)</summary><div class="grid" style="margin-top:8px">${connFields()}</div><div class="btns"><button class="sec" id="${P}sndTest">Test connection</button><button class="sec" id="${P}sndSeed">Fill the Sheet from this dataset</button></div></details>` : `<div class="btns"><button class="sec" id="${P}sndTest">Test connection</button><button class="sec" id="${P}sndSeed">Fill the Sheet from this dataset</button></div>`}
+      <p class="hint" id="${P}sndMsg"></p>
     </section>
     <section class="card">
-      <div class="toolbar"><div><label>Dataset</label><select id="sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(setLabel(x))}</option>`).join('')}</select></div></div>
+      <div class="toolbar"><div ${ds.length > 1 ? '' : 'class="hidden"'}><label>Dataset</label><select id="${P}sndSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(setLabel(x))}</option>`).join('')}</select></div></div>
       <p class="hint" style="margin-top:10px">Choose the lecturer who teaches each course in <b>${esc(cfg.semester || 'this semester')}</b>. Choices are remembered per semester in this browser; the email comes from the <b>Staff</b> tab of your Sheet.</p>
       <div class="btns" style="margin-top:4px;align-items:flex-end">
-        <button class="sec" id="sndStaff">↻ Load lecturer list from Sheet</button>
-        <button class="sec" id="sndOwners">Reset to syllabus owners</button>
-        <div><label>New lecturer: name</label><input type="text" id="sndNewName" placeholder="Nguyễn Văn A" style="width:200px"></div>
-        <div><label>Email</label><input type="text" id="sndNewMail" placeholder="a.nguyenvan@hoasen.edu.vn" style="width:240px"></div>
-        <button class="sec" id="sndAdd">＋ Add lecturer</button>
+        <button class="sec" id="${P}sndStaff">↻ Load lecturer list from Sheet</button>
+        <button class="sec" id="${P}sndOwners">Reset to syllabus owners</button>
+        <div><label>New lecturer: name</label><input type="text" id="${P}sndNewName" placeholder="Nguyễn Văn A" style="width:200px"></div>
+        <div><label>Email</label><input type="text" id="${P}sndNewMail" placeholder="a.nguyenvan@hoasen.edu.vn" style="width:240px"></div>
+        <button class="sec" id="${P}sndAdd">＋ Add lecturer</button>
       </div>
-      <div class="btns" style="align-items:center"><button class="sec" id="sndAll">☑ Tick all</button><button class="sec" id="sndNone">☐ Untick all</button><span class="hint" id="sndCount"></span></div>
-      <div class="scroll" style="margin-top:10px"><table><tr><th><input type="checkbox" id="sndHead" aria-label="Tick or untick all courses" title="Tick / untick all"></th><th>Course</th><th>Lecturer this semester</th><th>Rubrics</th><th>Flags</th></tr>
-      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td><td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td></tr>`).join('')}</table></div>
-      <div class="btns"><button class="sec" id="sndPreview">Preview (no email sent)</button><button id="sndSend">✉ Send to lecturers</button><button class="sec" id="sndLog">↻ Receipts for this semester</button></div>
-      <div id="sndStatus" class="sndStatus" role="status" aria-live="polite" hidden></div>
-      <div id="sndOut" style="margin-top:12px"></div>
+      <div class="btns" style="align-items:center"><button class="sec" id="${P}sndAll">☑ Tick all</button><button class="sec" id="${P}sndNone">☐ Untick all</button><span class="hint" id="${P}sndCount"></span></div>
+      <div class="scroll" style="margin-top:10px"><table><tr><th><input type="checkbox" id="${P}sndHead" aria-label="Tick or untick all courses" title="Tick / untick all"></th><th>Course</th><th>Lecturer this semester</th>${opt.signedOnly ? '' : '<th>Rubrics</th><th>Flags</th>'}</tr>
+      ${d.courses.map((c) => `<tr><td><input type="checkbox" class="sndC" data-code="${esc(c.code)}" ${st.sel.has(c.code) ? 'checked' : ''}></td><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div></td><td><select class="sndL" data-code="${esc(c.code)}"><option value="">— choose —</option>${names().map((n) => `<option ${n === lecturerOf(c) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><div class="hint">${lecturerOf(c) ? (emailOf(lecturerOf(c)) ? esc(emailOf(lecturerOf(c))) : '<span class="warn">no email yet</span>') : ''}${lecturerOf(c) && c.owner && lecturerOf(c) !== c.owner ? ' · syllabus owner: ' + esc(c.owner) : ''}</div></td>${opt.signedOnly ? '' : `<td>${(c.assess || []).length}</td><td>${flagsOf(c).length}</td>`}</tr>`).join('')}</table></div>
+      <div class="btns"><button class="sec" id="${P}sndPreview">Preview (no email sent)</button><button id="${P}sndSend">✉ Send to lecturers</button><button class="sec" id="${P}sndLog">↻ Receipts for this semester</button></div>
+      <div id="${P}sndStatus" class="sndStatus" role="status" aria-live="polite" hidden></div>
+      <div id="${P}sndOut" style="margin-top:12px"></div>
     </section>`;
     $('sndSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.sel = new Set(st.d.courses.map((c) => c.code)); render(); });
     const count = () => { const n = chosen().length, h = $('sndHead'); $('sndCount').textContent = n + ' of ' + d.courses.length + ' ticked'; h.checked = n === d.courses.length; h.indeterminate = n > 0 && n < d.courses.length; };
@@ -124,7 +120,7 @@
     $('sndHead').addEventListener('change', (e) => tickAll(e.target.checked));
     count();
     v.querySelectorAll('.sndC').forEach((b) => b.addEventListener('change', () => { if (b.checked) st.sel.add(b.dataset.code); else st.sel.delete(b.dataset.code); count(); }));
-    ['sndUrl', 'sndKey', 'sndNote', 'sndFlags', 'sndTpl'].forEach((id) => $(id).addEventListener('change', saveCfg));
+    ['sndUrl', 'sndKey', 'sndNote', 'sndFlags', 'sndTpl'].forEach((id) => { if ($(id)) $(id).addEventListener('change', saveCfg); });
     $('sndSem').addEventListener('change', () => { saveCfg(); render(); });
     $('sndSem').addEventListener('input', (e) => e.target.classList.toggle('need', !e.target.value.trim()));
     v.querySelectorAll('.sndL').forEach((sel) => sel.addEventListener('change', () => { setAssign(sel.dataset.code, sel.value); render(); }));
@@ -192,7 +188,7 @@
   const out = (h) => { const o = $('sndOut'); if (o) o.innerHTML = h; };
   async function run(where, fn) {
     if (st.busy) return; st.busy = true;
-    const v = $('viewSend'), btns = v ? Array.from(v.querySelectorAll('button')) : [];
+    const v = $(opt.mount), btns = v ? Array.from(v.querySelectorAll('button')) : [];
     btns.forEach((x) => { x.disabled = true; });
     if (where === 'top') msg('Working…'); else if (!st.armed) status('busy', 'Working…');
     try { await fn(); if (where === 'top' && $('sndMsg') && $('sndMsg').textContent === 'Working…') msg(''); }
@@ -204,5 +200,20 @@
       const sb = $('sndStatus'); if (sb && sb.textContent === 'Working…') status('', '');
     }
   }
-  window.Sender = { init: render, render, call: (a, x) => { if (!$('sndUrl')) render(); return call(a, x); } };
+  const self = {
+    init: render, render, call: (a, x) => { if (!$('sndUrl')) render(); return call(a, x); },
+    conn: (u, k) => { cfg.url = u; cfg.key = k; if ($('sndUrl')) { $('sndUrl').value = u; $('sndKey').value = k; } },
+  };
+  all.push(self);
+  return self;
+  }
+  // Main sender: the new syllabi (pending signature), with rubrics and flags.
+  window.Sender = make({
+    mount: 'viewSend', key: 'cmsSend', datasets: () => window.CMS_DATASETS || [],
+    label: (x) => `${x.programme.code} · ${x.programme.cohort} · syllabi ${x.programme.year}`,
+    intro: () => `<h2>Send new syllabi and rubrics to lecturers</h2>
+      <p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Pending signature (đang trình ký).</b> These syllabi are not in force yet. For the current semester, send from <b>Syllabi in force</b>. Once they are signed, set <b>SYLLABUS_FOLDER_ID</b> in the Apps Script to the folder with the new signed files before sending: until then the script looks in the old signed folder.</p>
+      <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet, which keeps lecturer emails and a send log with receipts. Each lecturer gets one email with the syllabus from your Drive folder, the rubrics as PDF, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>`,
+  });
+  window.Sender.make = make;
 })();
