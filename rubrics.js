@@ -349,6 +349,149 @@
       body{margin:0;padding:16px;background:#f6f7f9} @page{size:A4 landscape;margin:10mm} @media print{body{padding:0;background:#fff}.rsheet{break-after:page;border:0;padding:0;margin:0}}</style></head><body>${body}</body></html>`;
   }
 
+  // ---------- Excel export: one rubric per sheet, A4 landscape, fitted to one page ----------
+  const xml = (s) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const colName = (n) => { let s = ''; while (n > 0) { s = String.fromCharCode(65 + (n - 1) % 26) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const BAND_FILL = { bHD: '1D7A46', bD: '4A9B63', bC: '0B5CAD', bP: 'C27A00', bF: 'B42318', mkh: '0F2A4A' };
+  const SIZE = 9, TOTAL_W = 150;
+  function styleBook() {
+    const fonts = [], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'], xfs = [];
+    const at = (list, x) => { let i = list.indexOf(x); if (i < 0) i = list.push(x) - 1; return i; };
+    const get = (o) => {
+      const f = at(fonts, `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || SIZE}"/><color rgb="FF${o.color || '1D2433'}"/><name val="Arial"/><family val="2"/></font>`);
+      const l = o.fill ? at(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+      return at(xfs, `<xf numFmtId="${o.fmt || 0}" fontId="${f}" fillId="${l}" borderId="${o.line ? 1 : 0}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${o.h || 'left'}" vertical="${o.v || 'top'}" wrapText="1"/></xf>`);
+    };
+    get({});
+    const side = (n) => `<${n} style="thin"><color rgb="FFB4BECB"/></${n}>`;
+    const out = () => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left', 'right', 'top', 'bottom'].map(side).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    return { get, out };
+  }
+  // Text of a cell as formatted runs, so the criterion name, CLO and question keep their look.
+  function runsOf(el) {
+    const runs = [], push = (text, o) => { const t = text.replace(/\s+/g, ' '); if (t.trim() || (t && runs.length)) runs.push(Object.assign({ text: t }, o)); };
+    const br = () => { if (runs.length) runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/ $/, '') + '\n'; };
+    (function walk(n, o) {
+      n.childNodes.forEach((c) => {
+        if (c.nodeType === 3) { push(c.nodeValue, o); return; }
+        if (c.nodeType !== 1) return;
+        if (c.tagName === 'BR') { br(); return; }
+        const p = Object.assign({}, o);
+        if (c.tagName === 'B') p.b = true;
+        if (c.classList.contains('rc')) p.color = '0B5CAD';
+        if (c.classList.contains('rx')) { p.color = '5B6475'; p.sz = SIZE - 1; }
+        if (c.tagName === 'DIV' || c.tagName === 'P') br();
+        walk(c, p);
+      });
+    })(el, {});
+    if (runs.length) { runs[0].text = runs[0].text.replace(/^\s+/, ''); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, ''); }
+    return runs;
+  }
+  function sheetXML(root, S, total) {
+    const mains = Array.from(root.querySelectorAll('table')).filter((t) => !t.classList.contains('info'));
+    const span = (tr) => Array.from(tr.cells).reduce((s, c) => s + c.colSpan, 0);
+    const N = Math.max(4, ...mains.map((t) => Math.max(...Array.from(t.rows).map(span))));
+    // Column widths: from the table when it states them, otherwise by the amount of text.
+    const cg = mains.length === 1 ? Array.from(mains[0].querySelectorAll('col')).map((c) => parseFloat(c.style.width) || 0) : [];
+    let w = cg.length === N && cg.every((x) => x) ? cg : Array.from({ length: N }, (_, i) => {
+      let m = 6; mains.forEach((t) => Array.from(t.rows).forEach((tr) => { if (tr.cells.length === span(tr) && tr.cells[i]) m = Math.max(m, Math.sqrt(tr.cells[i].textContent.length) * 3); })); return Math.min(m, 40);
+    });
+    const sw = w.reduce((a, b) => a + b, 0); w = w.map((x) => Math.max(7, (x / sw) * total));
+    const rows = [], merges = [], checks = []; let high = 0;
+    const lines = (runs, width, sz) => runs.map((r) => r.text).join('').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil((l.length * (sz || SIZE) / 10) / Math.max(4, width - 1))), 0);
+    function add(cells, minH) {
+      const r = rows.length + 1; let col = 1, h = minH || 0, x = '';
+      cells.forEach((c) => {
+        const from = col, to = Math.min(N, col + (c.span || 1) - 1), st = S.get(c.style || {}), ref = colName(from) + r;
+        const width = w.slice(from - 1, to).reduce((a, b) => a + b, 0);
+        if (c.runs && c.runs.length) h = Math.max(h, lines(c.runs, width, (c.style || {}).sz) * ((c.style || {}).sz || SIZE) * 1.32 + 5);
+        if (c.f) x += `<c r="${ref}" s="${st}" t="str"><f>${xml(c.f)}</f><v>${xml(c.v || '')}</v></c>`;
+        else if (c.num != null) x += `<c r="${ref}" s="${st}"><v>${c.num}</v></c>`;
+        else if (c.runs && c.runs.length) x += `<c r="${ref}" s="${st}" t="inlineStr"><is>${c.runs.map((q) => { const o = Object.assign({}, c.style, q); return `<r><rPr>${o.b ? '<b/>' : ''}<sz val="${o.sz || SIZE}"/><color rgb="FF${o.color || '1D2433'}"/><rFont val="Arial"/><family val="2"/></rPr><t xml:space="preserve">${xml(q.text)}</t></r>`; }).join('')}</is></c>`;
+        else x += `<c r="${ref}" s="${st}"/>`;
+        for (let i = from + 1; i <= to; i++) x += `<c r="${colName(i)}${r}" s="${st}"/>`;
+        if (to > from) merges.push(`${ref}:${colName(to)}${r}`);
+        col = to + 1;
+      });
+      h = Math.round(Math.max(h, SIZE * 1.32 + 5) * 10) / 10; high += h;
+      rows.push(`<row r="${r}" ht="${h}" customHeight="1">${x}</row>`);
+      return r;
+    }
+    const numOf = (t) => { const s = t.trim().replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
+    const half = Math.floor(N / 2);
+    Array.from(root.children).forEach((el) => {
+      if (el.classList.contains('rh')) {
+        add([{ span: N - 2, runs: runsOf(el.children[0]), style: { color: '3B4A60' } }, { span: 2, runs: [{ text: el.querySelector('.rt').textContent, b: true, color: '0F2A4A', sz: 10 }], style: { h: 'right', sz: 10 } }]);
+      } else if (el.tagName === 'H3' || el.tagName === 'H4') {
+        add([{ span: N, runs: [{ text: el.textContent.trim(), b: true }], style: { sz: el.tagName === 'H3' ? 12 : 10, color: '0F2A4A' } }]);
+      } else if (el.classList.contains('noai')) {
+        add([{ span: N, runs: runsOf(el), style: { line: 1, fill: 'FDF1EF', color: '3B1A16' } }]);
+      } else if (el.tagName === 'P') {
+        if (el.textContent.trim()) add([{ span: N, runs: runsOf(el), style: { color: '5B6475', sz: SIZE - 0.5 } }]);
+      } else if (el.classList.contains('info')) {
+        Array.from(el.rows).forEach((tr) => {
+          const c = Array.from(tr.cells), th = { line: 1, fill: 'F0F3F7', b: true, v: 'center' }, td = { line: 1, v: 'center' };
+          if (c.length === 2) add([{ runs: runsOf(c[0]), style: th }, { span: N - 1, runs: runsOf(c[1]), style: td }], 20);
+          else add([{ runs: runsOf(c[0]), style: th }, { span: half - 1, runs: runsOf(c[1]), style: td }, { runs: runsOf(c[2]), style: th }, { span: N - half - 1, runs: runsOf(c[3]), style: td }], 20);
+        });
+      } else if (el.tagName === 'TABLE') {
+        const rub = el.classList.contains('rub'), terms = [], marks = [];
+        Array.from(el.rows).forEach((tr) => {
+          const cs = Array.from(tr.cells), tot = tr.classList.contains('tot'), n = span(tr), r = rows.length + 1; let at = 1;
+          const cells = cs.map((c, i) => {
+            const o = { span: c.colSpan + (i === cs.length - 1 ? N - n : 0), style: { line: 1 } }, col = at; at += o.span;
+            const fill = Object.keys(BAND_FILL).find((k) => c.classList.contains(k));
+            if (c.tagName === 'TH') Object.assign(o.style, { b: true, v: 'center', fill: fill ? BAND_FILL[fill] : tot ? 'E8EDF4' : 'F0F3F7', color: fill ? 'FFFFFF' : '1D2433', h: tot ? 'right' : 'left' });
+            else if (tot) Object.assign(o.style, { b: true, fill: 'E8EDF4' });
+            const t = c.textContent.trim(), v = numOf(t.replace(/%$/, ''));
+            if (c.classList.contains('tv')) {
+              Object.assign(o.style, { b: true, h: 'center', v: 'center', sz: 11, fill: 'E8EDF4', fmt: 2 });
+              if (terms.length) { o.f = `IF(COUNT(${marks.join(',')})=0,"",ROUND(${terms.join('+')},2))`; o.v = t; return o; }
+            } else if (c.classList.contains('mk')) {
+              Object.assign(o.style, { b: true, h: 'center', v: 'center', sz: 11 });
+              const ref = colName(col) + r; marks.push(ref);
+              if (rub) { terms.push(`${ref}*B${r}`); checks.push(ref); } else if (c.dataset.w) { terms.push(`${ref}*${parseFloat(c.dataset.w) / 100}`); checks.push(ref); } else if (el.querySelector('td.tv')) terms.push(ref);
+              if (v != null) { o.num = v; return o; }
+            } else if (c.classList.contains('w')) {
+              Object.assign(o.style, { b: true, h: 'center', v: 'center' });
+              if (v != null) { o.num = /%$/.test(t) ? v / 100 : v; if (/%$/.test(t)) o.style.fmt = 9; return o; }
+            }
+            o.runs = runsOf(c); return o;
+          });
+          add(cells);
+        });
+      }
+    });
+    const code = root.dataset.code || '', tag = (root.querySelector('.rt') || {}).textContent || '';
+    return {
+      ratio: high / (w.reduce((a, b) => a + b, 0) * 5.25),
+      area: `$A$1:$${colName(N)}$${rows.length}`,
+      xml: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${colName(N)}${rows.length}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${w.map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.round(x * 100) / 100}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.join('')}</sheetData>${merges.length ? `<mergeCells count="${merges.length}">${merges.map((m) => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : ''}${checks.length ? `<dataValidations count="1"><dataValidation type="decimal" allowBlank="1" showErrorMessage="1" errorTitle="0 – 10" error="0 – 10" sqref="${checks.join(' ')}"><formula1>0</formula1><formula2>10</formula2></dataValidation></dataValidations>` : ''}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.4" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/><headerFooter><oddFooter>&amp;L&amp;8${xml(xml(code + ' ' + tag).replace(/&amp;/g, '&&'))}&amp;R&amp;8&amp;D</oddFooter></headerFooter></worksheet>`,
+    };
+  }
+  async function xlsx(roots) {
+    const S = styleBook(), used = new Set(), sheets = roots.map((root) => {
+      const base = `${root.dataset.code || ''} ${(root.querySelector('.rt') || {}).textContent || ''}`.replace(/RUBRIC /i, 'R').replace(/[\\/?*:[\]']/g, ' ').trim().slice(0, 28) || 'Rubric';
+      let name = base, k = 2; while (used.has(name.toLowerCase())) name = `${base} ${k++}`; used.add(name.toLowerCase());
+      // Long rubrics get wider columns, so the page is filled instead of shrunk to a narrow strip.
+      let total = TOTAL_W, out = sheetXML(root, S, total);
+      for (let i = 0; i < 4 && out.ratio > 0.66; i++) { total *= Math.sqrt(out.ratio / 0.64); out = sheetXML(root, S, total); }
+      return Object.assign({ name }, out);
+    });
+    const z = new window.JSZip(), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PK = 'http://schemas.openxmlformats.org/package/2006', M = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    z.file('[Content_Types].xml', `${H}<Types xmlns="${PK}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${M}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${M}styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${M}worksheet+xml"/>`).join('')}</Types>`);
+    z.file('_rels/.rels', `${H}<Relationships xmlns="${PK}/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+    z.file('xl/workbook.xml', `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${O}"><sheets>${sheets.map((s, i) => `<sheet name="${xml(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames>${sheets.map((s, i) => `<definedName name="_xlnm.Print_Area" localSheetId="${i}">'${xml(s.name)}'!${s.area}</definedName>`).join('')}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
+    z.file('xl/_rels/workbook.xml.rels', `${H}<Relationships xmlns="${PK}/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${O}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${O}/styles" Target="styles.xml"/></Relationships>`);
+    sheets.forEach((s, i) => z.file(`xl/worksheets/sheet${i + 1}.xml`, s.xml));
+    z.file('xl/styles.xml', S.out());
+    return z.generateAsync({ type: 'blob', mimeType: `${M}sheet`, compression: 'DEFLATE' });
+  }
+  async function saveXlsx(name, roots, btn) {
+    const old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
+    try { await save(name, await xlsx(roots)); } catch (e) { console.error(e); $('rubCheck').textContent = 'Could not create the Excel file: ' + (e.message || e); } finally { btn.disabled = false; btn.textContent = old; }
+  }
+
   // ---------- view ----------
   const st = { d: null, i: 0, src: LS('rubricSrc') || 'syl' };
   function render() {
@@ -366,11 +509,13 @@
       </div>
       <div class="btns">
         <button id="rubPrint">🖨 Print / Save as PDF</button>
+        <button class="sec" id="rubXlsx">⬇ Excel (.xlsx)</button>
+        <button class="sec" id="rubXlsxAll">⬇ Excel, all courses</button>
         <button class="sec" id="rubHTML">⬇ Download rubrics (.html)</button>
         <button class="sec" id="rubAll">🖨 Print all courses</button>
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
-      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window.</p>
+      <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window. The Excel file has one sheet per rubric, set to print on one A4 landscape page, with the total calculated from the marks.</p>
       ${ir ? `<p class="hint"><b>${ir.origin === 'new' ? 'New rubric.</b> The signed syllabus has a group presentation but no rubric for it.' : 'Rewritten rubrics.</b> They replace the four-band rubrics in the signed syllabus appendix.'} Each criterion measures one thing, Pass is the minimum for the CLO, and each level adds to the one before it. If several lecturers teach the course, mark two or three pieces together and compare before marking the rest.${ir.sheets.some((h) => h.part) ? ' The final report comes with a compulsory presentation; choose the 30 – 70 or 40 – 60 split above. It also applies to the emailed rubrics.' : ''}</p>` : hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
       <div id="rubCheck"></div></section>
       <div id="rubSheets">${(ir || useOfficial(c) || (c.assess && c.assess.length)) ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
@@ -380,6 +525,8 @@
     $('rubSrc').addEventListener('change', (e) => { st.src = e.target.value; LS('rubricSrc', st.src); render(); });
     $('rubPrint').addEventListener('click', () => printNow());
     $('rubAll').addEventListener('click', () => print(d.courses.filter((x) => x.inforce || (x.assess && x.assess.length))));
+    $('rubXlsx').addEventListener('click', (e) => saveXlsx(`Rubrics_${c.code}.xlsx`, Array.from(v.querySelectorAll('.rsheet')), e.target));
+    $('rubXlsxAll').addEventListener('click', (e) => { const box = document.createElement('div'); box.innerHTML = d.courses.map((x) => courseSheets(x)).join(''); saveXlsx(`Rubrics_${(d.label ? 'HK' + IR.semester : d.programme.code + '_' + d.programme.cohort)}.xlsx`, Array.from(box.querySelectorAll('.rsheet')), e.target); });
     $('rubHTML').addEventListener('click', () => save(`Rubrics_${c.code}.html`, new Blob([courseHTML(c)], { type: 'text/html' })));
     $('rubReset').addEventListener('click', () => { (ir ? ir.sheets : useOfficial(c) ? SR()[c.code] : (c.assess || [])).forEach((a, i) => LS(key(c, i), null)); render(); });
     v.querySelectorAll('.rsheet').forEach((s) => s.addEventListener('input', (e) => { total(s); if (!e.target.closest('td.mk, td.iv')) LS(key(c, +s.dataset.i), blankHTML(s)); check(c); }));
