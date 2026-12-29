@@ -1,5 +1,7 @@
-/* Syllabi in force (signed): index of Drive folder "01 Đề cương Học phần" (DV, DE). The PDFs stay in Drive. */
-window.ORIGINAL_SYLLABI = {"updated": "2026-12-29", "semester": "2632", "folder": "1uI0Hg8jRqgORk5lW_gfLfSezA2MnLkIO", "folders": {"DV": "13-UQ2WkhL-1jPawxsK1NDHsdIx-YJ1jU", "DE": "1ICO-lYp0W8HXgaFwHszTW6NpLg7sYIgw"}, "files": [
+/* Syllabi in force (signed): index of Drive folder "01 Đề cương Học phần" (DV, DE). The PDFs stay in Drive.
+   When a new syllabus is signed, add the old course code to "retired", e.g. ["LG205DE01"]: it moves to the archive list and can no longer be sent.
+   When the whole set is replaced, set "archived" to true. */
+window.ORIGINAL_SYLLABI = {"updated": "2026-12-29", "semester": "2632", "retired": [], "archived": false, "folder": "1uI0Hg8jRqgORk5lW_gfLfSezA2MnLkIO", "folders": {"DV": "13-UQ2WkhL-1jPawxsK1NDHsdIx-YJ1jU", "DE": "1ICO-lYp0W8HXgaFwHszTW6NpLg7sYIgw"}, "files": [
   {"code": "LG203DV01", "lang": "DV", "title": "Quản trị thu mua", "sem": "24.1A", "id": "14NYWtMAC1rc-IhNwWkBgRLNdlOrfZB4a", "file": "LG203DV01_Quan tri thu mua_24.1A.pdf", "kb": 1403},
   {"code": "LG206DV01", "lang": "DV", "title": "Nguyên lý Logistics & SCM", "sem": "", "id": "1_i0ONpjkr-PYZAG0rCSS0Mo27btFB159", "file": "LG206DV01_Nguyên lý Logistics & SCM.pdf", "kb": 2344},
   {"code": "LG303DV01", "lang": "DV", "title": "Quản lý và khai thác cảng biển", "sem": "22.1A", "id": "10Nh_V1WwG_f9ookexDGq-a-tRBQ0NuOv", "file": "LG303DV01_Quan ly va khai thac cang bien - 22.1A.pdf", "kb": 1441},
