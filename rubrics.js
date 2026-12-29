@@ -7,7 +7,12 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } return null; };
-  const datasets = () => window.CMS_DATASETS || [];
+  // Signed syllabi in force have their own rubrics (inforce_rubrics.js) and are listed as a dataset of this view.
+  const IR = window.INFORCE_RUBRICS;
+  const irSet = IR && { label: `Signed syllabi in force · HK ${IR.semester}`, courses: IR.courses.map((c) => ({ code: c.code, title: c.title, owner: c.lecturer, clo: [], assess: [], inforce: true })) };
+  const irOf = (c) => (c.inforce && IR ? IR.courses.find((x) => x.code === c.code) : null);
+  const splitOf = (c) => { const k = LS('rubSplit:' + c.code); return IR.splits[k] ? k : '30-70'; };
+  const datasets = () => (window.CMS_DATASETS || []).concat(irSet || []);
   const cut = (s, n) => { s = String(s || ''); if (s.length <= n) return s; const t = s.slice(0, n), sp = t.lastIndexOf(' '); return (sp > n * 0.6 ? t.slice(0, sp) : t).replace(/[,;:]$/, '') + '…'; };
 
   const BANDS = [
@@ -97,6 +102,7 @@
   .rsheet td.w { text-align:center; font-weight:700; }
   .rsheet .rn { font-size:11px; color:#5b6475; margin-top:8px; }
   .rsheet [contenteditable]:hover { background:#fffbe6; outline:1px dashed #c9a400; } .rsheet [contenteditable]:focus { background:#fff7cc; outline:none; }
+  .rsheet .noai { border:1.5px solid #b42318; background:#fdf1ef; border-radius:6px; padding:6px 9px; margin:8px 0 0; font-size:11px; color:#3b1a16; } .rsheet .noai b { color:#b42318; } .rsheet tr { break-inside:avoid; }
   .rsheet table.info { margin-top:6px; } .rsheet table.info th { width:auto; font-weight:600; } .rsheet table.info td { height:22px; }
   .rsheet th.mkh { background:#0f2a4a; color:#fff; text-align:center; } .rsheet td.mk { text-align:center; font-weight:700; font-size:13px; background:#fbfcfd; }
   .rsheet tr.tot th { text-align:right; background:#e8edf4; } .rsheet td.tv { text-align:center; font-weight:800; font-size:14px; background:#e8edf4; }
@@ -241,6 +247,31 @@
       <tr class="tot"><th colspan="4">${t.totx}</th><th>10</th><td class="tv"></td></tr></table><p class="rn" contenteditable="true">${t.xnote}</p>`;
   }
 
+  // ---------- rubrics for the signed syllabi in force ----------
+  function inforceInner(c, h) {
+    const en = L(c) === 'en', t = T[L(c)], x = irOf(c), ai = IR.ai[en ? 'en' : 'vi'], sp = IR.splits[splitOf(c)];
+    const share = h.part ? sp[h.part === 'P' ? 0 : 1] : 100, num = (v) => (en ? String(v) : String(v).replace('.', ','));
+    const wt = h.wtext || (h.part ? (en ? `${share}% of the final assessment = ${num(h.weight * share / 100)}% of the course` : `${share}% điểm cuối kỳ = ${num(h.weight * share / 100)}% điểm học phần`) : h.weight + '%');
+    const notes = [t.note];
+    if (h.part) notes.push(en ? `Final mark = presentation × ${sp[0]}% + report × ${sp[1]}%. Both parts are compulsory.` : `Điểm cuối kỳ = thuyết trình × ${sp[0]}% + báo cáo × ${sp[1]}%. Phải hoàn thành cả hai phần.`);
+    if (x.groupMark) notes.push('All members receive the same mark, as the syllabus states; tell the lecturer if a member does not contribute.');
+    else if (h.rows.some((r) => /individual|cá nhân/.test(r[0]))) notes.push(en ? 'Criteria marked "individual" are marked for each student; use one sheet per student when the marks differ.' : 'Tiêu chí ghi "cá nhân" chấm riêng cho từng sinh viên; dùng mỗi sinh viên một phiếu khi điểm khác nhau.');
+    if (x.origin === 'new') notes.push('The signed syllabus has no rubric for this task; this rubric supplements it.');
+    return `<div class="rh"><div><b>${t.uni}</b><br>${t.fac}</div><div class="rt">${esc(h.label)}</div></div>
+      <h3 contenteditable="true">${esc(h.name)} – ${esc(c.code)} ${esc(c.title)}</h3>
+      <p class="rm" contenteditable="true">${t.w}: ${esc(wt)} · ${t.when}: ${esc(h.when)} · CLO: ${esc(h.clos)} · ${t.lect}: ${esc(c.owner)}</p>
+      <p class="rm" contenteditable="true">${esc(h.task)}</p>
+      <div class="noai"><b>${esc(ai[0])}</b> ${esc(ai[1])}</div>
+      <table class="info"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>
+      <tr><th>${t.grp}</th><td class="iv" contenteditable="true"></td><th>${t.mkr}</th><td class="iv" contenteditable="true"></td></tr>
+      <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr>
+      <tr><th>${esc(ai[2])}</th><td class="iv" colspan="3" contenteditable="true"></td></tr></table>
+      <table class="rub"><colgroup><col style="width:19%"><col style="width:6%">${BANDS.map(() => '<col style="width:13.4%">').join('')}<col style="width:8%"></colgroup>
+      <tr><th>${en ? 'Criterion' : 'Tiêu chí'}</th><th>${t.wt}</th>${BANDS.map((b) => `<th class="b${b.k}">${b.k} – ${b[en ? 'en' : 'vi']}<br><span>${en ? b.r : b.r.replace(/\./g, ',')}</span></th>`).join('')}<th class="mkh">${t.mark}</th></tr>
+      ${h.rows.map((r) => `<tr><td contenteditable="true"><b>${esc(r[0])}</b><div class="rc">${esc(r[1])}</div><div class="rx">${esc(r[3])}</div></td><td class="w" contenteditable="true">${r[2]}%</td>${r.slice(4).map((d) => `<td contenteditable="true">${esc(d)}</td>`).join('')}<td class="mk" contenteditable="true"></td></tr>`).join('')}
+      <tr class="tot"><th colspan="7">${t.tot}</th><td class="tv"></td></tr></table>${notes.map((n) => `<p class="rn" contenteditable="true">${esc(n)}</p>`).join('')}`;
+  }
+
   // ---------- official rubrics copied from the syllabus appendix ----------
   const SR = () => window.CMS_SYL_RUBRICS || {};
   const hasOfficial = (c) => !!(SR()[c.code] && SR()[c.code].length);
@@ -275,7 +306,7 @@
       <tr><th>${t.mem}</th><td class="iv" contenteditable="true"></td><th>${t.date}</th><td class="iv" contenteditable="true"></td></tr></table>`;
     return hd + tables + (r.notes || []).map((n) => `<p class="rn" contenteditable="true">${esc(n)}</p>`).join('');
   }
-  const key = (c, i) => (useOfficial(c) ? `rubricS1:${c.code}:${i}` : `rubric3:${c.code}:${i}`);
+  const key = (c, i) => (c.inforce ? `rubricF1:${c.code}:${i}:${splitOf(c)}` : useOfficial(c) ? `rubricS1:${c.code}:${i}` : `rubric3:${c.code}:${i}`);
   // Save the rubric layout only: marks and group details are cleared so the next group starts blank.
   function blankHTML(sheet) { const x = sheet.cloneNode(true); x.querySelectorAll('td.mk, td.iv, td.tv').forEach((td) => { td.innerHTML = ''; }); return x.innerHTML; }
   function total(sheet) {
@@ -305,9 +336,9 @@
     tv.textContent = any ? (Math.round(sum * 100) / 100).toString() + (bad ? ' ?' : '') : '';
     tv.title = bad ? 'Check the marks: each criterion is marked 0–10.' : '';
   }
-  function sheetInner(c, i) { return LS(key(c, i)) || (useOfficial(c) ? officialInner(c, SR()[c.code][i]) : rubricInner(c, c.assess[i], i)); }
+  function sheetInner(c, i) { return LS(key(c, i)) || (c.inforce ? inforceInner(c, irOf(c).sheets[i]) : useOfficial(c) ? officialInner(c, SR()[c.code][i]) : rubricInner(c, c.assess[i], i)); }
   function courseSheets(c) {
-    const list = useOfficial(c) ? SR()[c.code] : (c.assess || []);
+    const list = c.inforce ? (irOf(c) || { sheets: [] }).sheets : useOfficial(c) ? SR()[c.code] : (c.assess || []);
     return list.map((a, i) => `<div class="rsheet${useOfficial(c) ? ' off' : ''}" data-code="${esc(c.code)}" data-i="${i}">${sheetInner(c, i)}</div>`).join('');
   }
   function courseHTML(c) {
@@ -322,11 +353,13 @@
     const v = $('viewRubrics'); if (!v) return;
     const ds = datasets(); if (!ds.length) { v.innerHTML = '<section class="card hint">No dataset loaded.</section>'; return; }
     if (!st.d) st.d = ds[ds.length - 1];
+    const ir = irOf(st.d.courses[st.i] || st.d.courses[0]);
     const d = st.d, c = d.courses[st.i] || d.courses[0];
     v.innerHTML = `<section class="card">
       <div class="toolbar">
-        <div><label>Dataset</label><select id="rubSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.programme.code)} · ${esc(x.programme.cohort)} · syllabi ${esc(x.programme.year)}</option>`).join('')}</select></div>
-        <div><label>Rubric source</label><select id="rubSrc"><option value="syl" ${st.src !== 'gen' ? 'selected' : ''}>Syllabus appendix (official)</option><option value="gen" ${st.src === 'gen' ? 'selected' : ''}>Generated draft</option></select></div>
+        <div><label>Dataset</label><select id="rubSet">${ds.map((x, i) => `<option value="${i}" ${x === d ? 'selected' : ''}>${esc(x.label || `${x.programme.code} · ${x.programme.cohort} · syllabi ${x.programme.year} (pending signature)`)}</option>`).join('')}</select></div>
+        <div class="${ir && ir.sheets.some((h) => h.part) ? '' : 'hidden'}"><label>Final: presentation – report</label><select id="rubSplit" style="min-width:0">${Object.keys(IR ? IR.splits : {}).map((k) => `<option value="${k}" ${ir && splitOf(c) === k ? 'selected' : ''}>${k.replace('-', ' – ')}</option>`).join('')}</select></div>
+        <div class="${ir ? 'hidden' : ''}"><label>Rubric source</label><select id="rubSrc"><option value="syl" ${st.src !== 'gen' ? 'selected' : ''}>Syllabus appendix (official)</option><option value="gen" ${st.src === 'gen' ? 'selected' : ''}>Generated draft</option></select></div>
         <div><label>Course</label><select id="rubCourse">${d.courses.map((x, i) => `<option value="${i}" ${x === c ? 'selected' : ''}>${esc(x.code)} – ${esc(titleOf(x))} · ${L(x) === 'en' ? 'EN' : 'VI'}${hasOfficial(x) ? ' · ✓ syllabus rubrics' : ''}${x.owner ? ' · ' + esc(x.owner) : ''}</option>`).join('')}</select></div>
       </div>
       <div class="btns">
@@ -336,22 +369,23 @@
         <button class="sec" id="rubReset">↺ Regenerate from syllabus</button>
       </div>
       <p class="hint">Australian grade bands on the faculty LG26 scale: HD 8.5–10 · D 7.5–8.4 · C 6.5–7.4 · P 5.0–6.4 · F &lt; 5.0. Descriptors follow the CLO's domain: SOLO levels for knowledge, the skill scale for skills, the attitude scale for attitudes. Language follows the course code: DE and DI in English, DV in Vietnamese. One rubric per assessment component; exams get the question – CLO – level – points matrix (Mẫu 01.2). Click any text to edit; edits stay in this browser until you regenerate. Type the group name and a mark (0–10) for each criterion to get the weighted total; marks are not saved, and blank copies print for marking by hand. To save a PDF, choose "Save as PDF" in the print window.</p>
-      ${hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
+      ${ir ? `<p class="hint"><b>${ir.origin === 'new' ? 'New rubric.</b> The signed syllabus has a group presentation but no rubric for it.' : 'Rewritten rubrics.</b> They replace the four-band rubrics in the signed syllabus appendix.'} Layout follows Australian universities: a guiding question for each criterion, then HD to F. Generative AI is not allowed.${ir.sheets.some((h) => h.part) ? ' The final report comes with a compulsory presentation; choose the 30 – 70 or 40 – 60 split above. It also applies to the emailed rubrics.' : ''}</p>` : hasOfficial(c) ? (useOfficial(c) ? '<p class="hint"><b>Showing the rubrics written in this syllabus (Phụ lục 1).</b> Type a mark for each criterion to get the total; weighted rubrics use the weight column.</p>' : '<p class="hint"><b>Showing a generated draft.</b> This course has official rubrics in its syllabus; switch the source to see them.</p>') : '<p class="hint">No syllabus rubrics imported for this course yet, so a generated draft is shown.</p>'}
       <div id="rubCheck"></div></section>
-      <div id="rubSheets">${(useOfficial(c) || (c.assess && c.assess.length)) ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
+      <div id="rubSheets">${(ir || useOfficial(c) || (c.assess && c.assess.length)) ? courseSheets(c) : '<section class="card hint">This syllabus has no assessment components.</section>'}</div>`;
     $('rubSet').addEventListener('change', (e) => { st.d = ds[+e.target.value]; st.i = 0; render(); });
     $('rubCourse').addEventListener('change', (e) => { st.i = +e.target.value; render(); });
+    $('rubSplit').addEventListener('change', (e) => { LS('rubSplit:' + c.code, e.target.value); render(); });
     $('rubSrc').addEventListener('change', (e) => { st.src = e.target.value; LS('rubricSrc', st.src); render(); });
     $('rubPrint').addEventListener('click', () => printNow());
-    $('rubAll').addEventListener('click', () => print(d.courses.filter((x) => x.assess && x.assess.length)));
+    $('rubAll').addEventListener('click', () => print(d.courses.filter((x) => x.inforce || (x.assess && x.assess.length))));
     $('rubHTML').addEventListener('click', () => save(`Rubrics_${c.code}.html`, new Blob([courseHTML(c)], { type: 'text/html' })));
-    $('rubReset').addEventListener('click', () => { (useOfficial(c) ? SR()[c.code] : (c.assess || [])).forEach((a, i) => LS(key(c, i), null)); render(); });
+    $('rubReset').addEventListener('click', () => { (ir ? ir.sheets : useOfficial(c) ? SR()[c.code] : (c.assess || [])).forEach((a, i) => LS(key(c, i), null)); render(); });
     v.querySelectorAll('.rsheet').forEach((s) => s.addEventListener('input', (e) => { total(s); if (!e.target.closest('td.mk, td.iv')) LS(key(c, +s.dataset.i), blankHTML(s)); check(c); }));
     check(c);
   }
   function check(c) {
     const out = [];
-    if (useOfficial(c)) { const el = $('rubCheck'); if (el) el.innerHTML = ''; return; }
+    if (c.inforce || useOfficial(c)) { const el = $('rubCheck'); if (el) el.innerHTML = ''; return; }
     if (!(c.assess || []).length) out.push(['sevH', `${c.code}: no assessment components were read from the syllabus, so no rubric can be built and no CLO is graded. Check section on assessment in the .docx.`]);
     document.querySelectorAll('#rubSheets .rsheet').forEach((s, i) => {
       const tb = s.querySelector('table.rub'); if (!tb) return;
@@ -393,5 +427,5 @@
     const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
     render();
   }
-  window.Rubrics = { init, render, courseHTML, criteria, kind, labelOf, domainOf, levelOf };
+  window.Rubrics = { init, render, inforce: (code) => !!IR && IR.courses.some((x) => x.code === code), courseHTML, criteria, kind, labelOf, domainOf, levelOf };
 })();
