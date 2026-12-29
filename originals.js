@@ -24,7 +24,7 @@
     lang: (n) => `<span class="sp sevL">other language only</span> ${esc(n.code)}`,
     none: () => '<span class="sp sevH">no new version</span>',
   };
-  const link = (f) => `<a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener" title="${esc(f.file)}">Open PDF ↗</a> <span class="hint">${(f.kb / 1024).toFixed(1)} MB</span>`;
+  const link = (f) => `<a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener" title="${esc(f.file)}">Open file ↗</a> <span class="hint">${(f.kb / 1024).toFixed(1)} MB</span>${f.note ? `<div class="warn">${esc(f.note)}</div>` : ''}`;
   const table = (L) => `<div class="scroll"><table><tr><th>Course</th><th>Title</th><th>Issued</th><th>Will be replaced by</th><th>Signed file</th></tr>
     ${L.map((f) => `<tr><td class="small"><b>${esc(f.code)}</b></td><td>${esc(f.title)}</td><td class="small">${esc(f.sem || '—')}</td><td>${isRetired(f) ? 'replaced' : (PILL[next(f).kind])(next(f))}</td><td>${link(f)}</td></tr>`).join('')}</table></div>`;
 
@@ -69,12 +69,13 @@
     $('origSub').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => sub(b.dataset.sub)));
     draw();
 
-    const owner = (f) => { const F = fresh(); return (F.find((c) => c.code === f.code) || F.find((c) => base(c.code) === base(f.code)) || {}).owner || ''; };
-    const set = [{ courses: A.map((f) => ({ code: f.code, title: f.title, owner: owner(f), assess: [], clo: [] })) }];
+    const IR = window.INFORCE_RUBRICS ? window.INFORCE_RUBRICS.courses : [], rub = (f) => IR.find((c) => c.code === f.code);
+    const owner = (f) => { const F = fresh(), x = rub(f); return x ? x.lecturer : (F.find((c) => c.code === f.code) || F.find((c) => base(c.code) === base(f.code)) || {}).owner || ''; };
+    const set = [{ courses: A.map((f) => ({ code: f.code, title: f.title, owner: owner(f), assess: [], clo: [], inforce: !!rub(f) })) }];
     let sem = 'HK ' + D.semester; try { sem = JSON.parse(localStorage.getItem('cmsSend') || '{}').semester || sem; } catch (e) { /* storage unavailable */ }
     window.Sender.make({
       mount: 'origSend', key: 'cmsSendCurrent', prefix: 'cur', signedOnly: true, defaults: { semester: sem }, datasets: () => set, label: () => 'Signed syllabi in force',
-      intro: () => `<h2>Send signed syllabi to lecturers</h2><p class="hint">One email per lecturer with the signed PDF of each ticked course and a link to confirm receipt. No rubrics or revision flags: those belong to the new syllabi. The Apps Script property <b>SYLLABUS_FOLDER_ID</b> must be <code>${esc(D.folder)}</code>.</p>`,
+      intro: () => `<h2>Send signed syllabi to lecturers</h2><p class="hint">One email per lecturer with the signed PDF of each ticked course its HK ${esc(D.semester)} rubrics where they exist (see the <b>Rubrics</b> tab), and a link to confirm receipt. Revision flags are left out: they belong to the new syllabi. The Apps Script property <b>SYLLABUS_FOLDER_ID</b> must be <code>${esc(D.folder)}</code>.</p>`,
     }).init();
   }
   window.Originals = { init };
