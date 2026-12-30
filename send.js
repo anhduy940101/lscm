@@ -159,7 +159,10 @@
       }
       st.armed = false; clearTimeout(st.armT); b.textContent = '✉ Send to lecturers'; b.classList.remove('arm');
       status('busy', `Sending ${list.length} course(s) for ${cfg.semester}… this can take a minute. Keep this tab open.`);
-      const packs = list.map((c) => ({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricHtml: c.inforce || (c.assess || []).length ? R.courseHTML(c) : '', flags: cfg.flags ? flagsOf(c) : [] }));
+      // An older Code.gs ignores the Excel file and would email the syllabus without rubrics.
+      if (!(await call('ping')).rubricXlsx) throw new Error('Not sent: the Apps Script is an older version that cannot attach Excel rubrics. Paste the new Code.gs, then Deploy → Manage deployments → Edit → New version.');
+      const packs = [];
+      for (const c of list) packs.push({ code: c.code, title: c.title, lecturer: lecturerOf(c), lang: c.lang, rubricXlsx: await R.courseXlsx(c), flags: cfg.flags ? flagsOf(c) : [] });
       const j = await call('send', { semester: cfg.semester, note: cfg.note, templates: cfg.tpl, packs });
       const sent = j.sent || [], failed = j.failed || [], problems = j.problems || [];
       const when = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -213,7 +216,7 @@
     label: (x) => `${x.programme.code} · ${x.programme.cohort} · syllabi ${x.programme.year}`,
     intro: () => `<h2>Send new syllabi and rubrics to lecturers</h2>
       <p class="hint" style="background:#fdf0d5;border:1px solid #f0c97a;color:#8a5300;border-radius:8px;padding:9px 13px;margin:0 0 12px"><b>Pending signature (đang trình ký).</b> These syllabi are not in force yet. For the current semester, send from <b>Syllabi in force</b>. Once they are signed, set <b>SYLLABUS_FOLDER_ID</b> in the Apps Script to the folder with the new signed files before sending: until then the script looks in the old signed folder.</p>
-      <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet, which keeps lecturer emails and a send log with receipts. Each lecturer gets one email with the syllabus from your Drive folder, the rubrics as PDF, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>`,
+      <p class="hint">Emails go out from your HSU Gmail through a Google Apps Script linked to a Google Sheet, which keeps lecturer emails and a send log with receipts. Each lecturer gets one email with the syllabus from your Drive folder, the rubrics as an Excel file, the revision flags if you tick the box, and a link to confirm receipt. <a href="https://github.com/anhduy940101/lscm/blob/main/tools/apps-script/README.md" target="_blank" rel="noopener">One-time setup (about 10 minutes)</a></p>`,
   });
   window.Sender.make = make;
 })();

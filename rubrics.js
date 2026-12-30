@@ -487,6 +487,14 @@
     z.file('xl/styles.xml', S.out());
     return z.generateAsync({ type: 'blob', mimeType: `${M}sheet`, compression: 'DEFLATE' });
   }
+  // The same workbook as base64, for the email attachment ('' when the course has no rubric).
+  async function courseXlsx(c) {
+    const box = document.createElement('div'); box.innerHTML = courseSheets(c);
+    const roots = Array.from(box.querySelectorAll('.rsheet')); if (!roots.length) return '';
+    const bytes = new Uint8Array(await (await xlsx(roots)).arrayBuffer()); let s = '';
+    for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(s);
+  }
   async function saveXlsx(name, roots, btn) {
     const old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
     try { await save(name, await xlsx(roots)); } catch (e) { console.error(e); $('rubCheck').textContent = 'Could not create the Excel file: ' + (e.message || e); } finally { btn.disabled = false; btn.textContent = old; }
@@ -576,5 +584,5 @@
     const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
     render();
   }
-  window.Rubrics = { init, render, inforce: (code) => !!IR && IR.courses.some((x) => x.code === code), courseHTML, criteria, kind, labelOf, domainOf, levelOf };
+  window.Rubrics = { init, render, inforce: (code) => !!IR && IR.courses.some((x) => x.code === code), courseHTML, courseXlsx, criteria, kind, labelOf, domainOf, levelOf };
 })();
