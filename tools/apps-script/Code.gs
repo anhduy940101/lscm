@@ -1,6 +1,6 @@
 /**
  * LSCM Course Management System – course mailer.
- * Sends each lecturer their syllabus (from Drive) and rubrics (PDF) and logs receipts.
+ * Sends each lecturer their syllabus (from Drive) and rubrics (Excel) and logs receipts.
  * Bound to a Google Sheet. Setup: see README.md in this folder.
  */
 const SHEET_LECT = 'Lecturers';
@@ -32,7 +32,7 @@ function doPost(e) {
   if (!req.key || req.key !== prop_('ACCESS_KEY')) return out_({ ok: false, error: 'Wrong access key' });
   try {
     switch (req.action) {
-      case 'ping': return out_({ ok: true, account: Session.getEffectiveUser().getEmail(), quota: MailApp.getRemainingDailyQuota() });
+      case 'ping': return out_({ ok: true, account: Session.getEffectiveUser().getEmail(), quota: MailApp.getRemainingDailyQuota(), rubricXlsx: true });
       case 'seed': return out_(seed_(req.courses || []));
       case 'staff': return out_({ ok: true, staff: staff_() });
       case 'addStaff': return out_(addStaff_(req.name, req.email));
@@ -138,12 +138,17 @@ function send_(req) {
   const log = sheet_(SpreadsheetApp.getActive(), SHEET_LOG, LOG_HEAD);
   const sender = prop_('SENDER_NAME') || 'CTĐT Logistics và Quản lý chuỗi cung ứng – ĐH Hoa Sen';
   const ccAll = prop_('CC');
-  const sent = [];
+  if (!sem) return { ok: false, error: 'Semester is missing.' };
+  const sent = [], failed = [];
   P.list.forEach(function (g) {
+    try {
     const files = [], names = [];
     g.courses.forEach(function (c) {
       if (c.fileId) { const b = fileBlob_(DriveApp.getFileById(c.fileId)); files.push(b); names.push(b.getName()); }
-      if (c.pack.rubricHtml) {
+      if (c.pack.rubricXlsx) {
+        const x = Utilities.newBlob(Utilities.base64Decode(c.pack.rubricXlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Rubrics_' + c.code + '.xlsx');
+        files.push(x); names.push(x.getName());
+      } else if (c.pack.rubricHtml) { // page still open from before the change to Excel
         const pdf = Utilities.newBlob(c.pack.rubricHtml, 'text/html', 'Rubrics_' + c.code + '.html').getAs('application/pdf').setName('Rubrics_' + c.code + '.pdf');
         files.push(pdf); names.push(pdf.getName());
       }
@@ -167,8 +172,11 @@ function send_(req) {
     GmailApp.sendEmail(g.email, subject, html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), opts);
     log.appendRow([new Date(), sem, g.lecturer, g.email, codes, names.join(', '), id, '']);
     sent.push({ lecturer: g.lecturer, email: g.email, courses: g.courses.map(function (c) { return c.code; }), attachments: names.length });
+    } catch (err) {
+      failed.push({ lecturer: g.lecturer, email: g.email, courses: g.courses.map(function (c) { return c.code; }), error: String(err && err.message || err) });
+    }
   });
-  return { ok: true, sent: sent, problems: P.problems };
+  return { ok: true, sent: sent, failed: failed, problems: P.problems };
 }
 
 function log_(sem) {
