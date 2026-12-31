@@ -130,18 +130,72 @@
     return `<p class="hint" style="margin:12px 0 6px">Suggested lecturers (skill 3 or higher${english(code) ? '; 4–5 preferred for DE / FIATA classes' : ''}), with periods already planned in HK ${st.sem}:</p>
       <div class="btns" style="margin:0">${L.map((x) => `<button class="sec" data-pick="${esc(x.n)}" style="padding:5px 10px"><span class="pi ${TONE(x.s)}">${x.s}</span> ${esc(x.n)} <span class="hint">${f1(load[x.n] || 0)}</span></button>`).join('') || '<span class="hint">Nobody scores 3 or higher, or the row is still empty.</span>'}</div>${r.note ? `<p class="hint">Note in the matrix: ${esc(r.note)}</p>` : ''}`;
   }
+  // The matrix as last loaded is kept in "orig", so only the cells changed here are written back to the Sheet.
+  const copySkills = (s) => ({ people: s.people.slice(), courses: JSON.parse(JSON.stringify(s.courses)) });
+  function loadSkills() { const s = read('cmsSkills', null); if (s && !s.orig) s.orig = copySkills(s); return s; }
+  function keepSkills() { try { localStorage.setItem('cmsSkills', JSON.stringify(SK)); return true; } catch (e) { return false; } }
+  function skillEdits() {
+    const O = SK.orig, cells = [];
+    SK.courses.forEach((c) => {
+      const o = O.courses.find((x) => x.code === c.code);
+      SK.people.forEach((p, i) => { const k = O.people.indexOf(p), from = o && k >= 0 ? o.score[k] : null; if (from !== c.score[i]) cells.push({ code: c.code, person: p, from, to: c.score[i] }); });
+      if (((o && o.note) || '') !== c.note) cells.push({ code: c.code, person: '', from: (o && o.note) || '', to: c.note });
+    });
+    return { cells, courses: SK.courses.filter((c) => !O.courses.some((x) => x.code === c.code)).map((c) => ({ code: c.code, title: c.title })), people: SK.people.filter((p) => !O.people.includes(p)) };
+  }
+  const editCount = () => { const e = skillEdits(); return e.cells.length + e.courses.length + e.people.length; };
+  const pendingText = () => { const n = editCount(); return n ? `<span class="warn">● ${n} change(s) kept in this browser, not in the Google Sheet yet.</span>` : `✓ No changes since the matrix was loaded (${dmy(SK.at)}).`; };
+  const readyCell = (c) => { const n = c.score.filter((x) => x >= 3).length; return c.score.every((x) => x == null) ? '<span class="hint">not scored</span>' : n < 2 ? `<span class="sp sevH">${n}</span>` : n; };
   function vSkills() {
-    const top = `<div class="btns" style="margin:0 0 12px"><button id="skPull">↓ Load from Sheet</button><button class="sec" id="skCsv">Load file (.csv)</button><input type="file" id="skFile" accept=".csv,.txt">${SK && /^https:\/\/docs\.google\.com\//.test(SK.link) ? `<a class="hint" style="align-self:center" href="${esc(SK.link)}" target="_blank" rel="noopener">Edit in Google Sheets ↗</a>` : ''}</div>`;
+    const top = `<div class="btns" style="margin:0 0 12px">${SK ? '<button id="skPush">↑ Save to Sheet</button>' : ''}<button class="${SK ? 'sec' : ''}" id="skPull">↓ Load from Sheet</button><button class="sec" id="skCsv">Load file (.csv)</button><input type="file" id="skFile" accept=".csv,.txt">${SK ? '<button class="sec" id="skSave">⬇ Download (.csv)</button>' : ''}${SK && /^https:\/\/docs\.google\.com\//.test(SK.link) ? `<a class="hint" style="align-self:center" href="${esc(SK.link)}" target="_blank" rel="noopener">Open Google Sheet ↗</a>` : ''}</div>`;
     if (!SK) return `${top}<p class="hint">The skills matrix (ma trận kỹ năng) is not loaded in this browser. Scores are private: they are read from your Google Sheet and never published on the site.</p>`;
-    const used = new Set(st.d.classes.map((c) => c.code.slice(0, 5) + '|' + c.lecturer));
-    return `${top}<p class="hint">Loaded ${dmy(SK.at)}. To change a score, edit the Google Sheet, then load it again. A blue outline marks who teaches the course in HK ${st.sem}.</p>
-      <div class="scroll"><table><tr><th>Course</th>${SK.people.map((p) => `<th title="${esc(full(p))}">${esc(p)}</th>`).join('')}<th>Can teach (≥ 3)</th></tr>
-      ${SK.courses.map((c) => { const n = c.score.filter((x) => x >= 3).length, blank = c.score.every((x) => x == null); return `<tr><td><b>${esc(c.code)}</b><div class="hint">${esc(c.title)}</div>${c.note ? `<div class="hint">${esc(c.note)}</div>` : ''}</td>${c.score.map((x, i) => `<td style="text-align:center${used.has(c.code.slice(0, 5) + '|' + full(SK.people[i])) ? ';box-shadow:inset 0 0 0 2px var(--accent)' : ''}">${x == null ? '<span class="hint">–</span>' : `<span class="pi ${TONE(x)}" title="${LEVEL[x]}">${x}</span>`}</td>`).join('')}<td>${blank ? '<span class="hint">not scored</span>' : n < 2 ? `<span class="sp sevH">${n}</span>` : n}</td></tr>`; }).join('')}</table></div>
+    const used = new Set(st.d.classes.map((c) => { const r = skillRow(c.code); return r ? r.code + '|' + c.lecturer : ''; }));
+    const isNew = (c) => !SK.orig.courses.some((x) => x.code === c.code);
+    return `${top}<p class="hint">Choose a score in any cell (chọn điểm ngay trong ô); it is saved in this browser at once. A blue outline marks who teaches the course in HK ${st.sem}.</p><p class="hint" id="skPending">${pendingText()}</p>
+      <div class="scroll"><table><tr><th>Course</th>${SK.people.map((p, i) => `<th title="${esc(full(p))}">${esc(p)}${SK.orig.people.includes(p) ? '' : ` <button class="sec" data-skdelp="${i}" aria-label="Remove ${esc(p)}" style="padding:0 6px">×</button>`}</th>`).join('')}<th>Can teach (≥ 3)</th><th>Note (ghi chú)</th></tr>
+      ${SK.courses.map((c, r) => `<tr><td><b>${esc(c.code)}</b>${isNew(c) ? ` <button class="sec" data-skdelc="${r}" aria-label="Remove ${esc(c.code)}" style="padding:0 6px">×</button>` : ''}<div class="hint">${esc(c.title)}</div></td>${c.score.map((x, i) => `<td style="text-align:center${used.has(c.code + '|' + full(SK.people[i])) ? ';box-shadow:inset 0 0 0 2px var(--accent)' : ''}"><select class="pi ${TONE(x)}" data-sk="${r},${i}" aria-label="${esc(c.code)}, ${esc(SK.people[i])}" style="width:52px;padding:3px 4px">${[null, 0, 1, 2, 3, 4, 5].map((n) => `<option value="${n == null ? '' : n}" ${n === x ? 'selected' : ''}>${n == null ? '–' : n}</option>`).join('')}</select></td>`).join('')}<td data-skn="${r}">${readyCell(c)}</td><td style="min-width:170px"><input type="text" data-sknote="${r}" aria-label="Note for ${esc(c.code)}" value="${esc(c.note)}"></td></tr>`).join('')}</table></div>
+      <div class="grid" style="margin-top:14px;align-items:end">
+        <div><label for="skCode">Add a course (thêm môn)</label><input type="text" id="skCode" list="hrsCourses" placeholder="LG301DE01"></div><div><label for="skTitle">Title</label><input type="text" id="skTitle"></div><div><button class="sec" id="skAddC">＋ Add course</button></div>
+        <div><label for="skName">Add a lecturer (thêm giảng viên)</label><input type="text" id="skName" list="hrsPeople" placeholder="Nguyễn Văn A"></div><div><button class="sec" id="skAddP">＋ Add lecturer</button></div>
+      </div>
       <p class="hint" style="margin-top:10px">${LEVEL.map((t, i) => `${i} = ${t}`).join(' · ')}. Assign lecturers with 3 or higher; prefer 4–5 for DE (FIATA) classes. A dash means no score yet.</p>`;
   }
-  function setSkills(rows, link) {
-    SK = skills(rows, link); try { localStorage.setItem('cmsSkills', JSON.stringify(SK)); } catch (e) { /* kept for this visit only */ }
-    st.undo = null; render(); status('ok', `✓ Skills matrix loaded: ${SK.courses.length} courses, ${SK.people.length} lecturers.`);
+  function setSkills(rows, link, text) {
+    const s = skills(rows, link); s.orig = copySkills(s); SK = s; keepSkills();
+    st.undo = null; render(); status('ok', text || `✓ Skills matrix loaded: ${SK.courses.length} courses, ${SK.people.length} lecturers.`);
+  }
+  function wireSkills(v, on) {
+    const each = (k, ev, fn) => v.querySelectorAll(`[data-${k}]`).forEach((e) => e.addEventListener(ev, () => fn(e, e.getAttribute('data-' + k))));
+    const kept = () => { const ok = keepSkills(); $('skPending').innerHTML = pendingText(); if (!ok) status('err', '✗ This browser does not allow saving. Use Download before closing the page.'); };
+    const redraw = (text) => { const ok = keepSkills(); st.undo = null; render(); status(ok ? 'ok' : 'err', ok ? '✓ ' + text : '✗ This browser does not allow saving. Use Download before closing the page.'); };
+    each('sk', 'change', (e, k) => { const [r, i] = k.split(',').map(Number), c = SK.courses[r]; c.score[i] = e.value === '' ? null : +e.value; e.className = 'pi ' + TONE(c.score[i]); v.querySelector(`[data-skn="${r}"]`).innerHTML = readyCell(c); kept(); });
+    each('sknote', 'change', (e, r) => { SK.courses[+r].note = e.value.trim(); kept(); });
+    each('skdelc', 'click', (e, r) => { const c = SK.courses.splice(+r, 1)[0]; redraw(`${c.code} removed.`); });
+    each('skdelp', 'click', (e, i) => { const p = SK.people.splice(+i, 1)[0]; SK.courses.forEach((c) => c.score.splice(+i, 1)); redraw(`${p} removed.`); });
+    on('skCode', (e) => { const t = courses()[e.target.value.trim().toUpperCase()]; if (t) $('skTitle').value = t; }, 'change');
+    on('skAddC', () => {
+      const code = val('skCode').toUpperCase();
+      if (!/^LG\d{3}/.test(code)) { status('err', '✗ Type a course code such as LG301DE01.'); return; }
+      if (SK.courses.some((c) => c.code === code)) { status('err', `✗ ${code} is already in the matrix.`); return; }
+      SK.courses.push({ code, title: val('skTitle') || courses()[code] || '', note: '', score: SK.people.map(() => null) }); redraw(`${code} added as the last row. Fill in the scores.`);
+    });
+    on('skAddP', () => {
+      const name = val('skName').normalize('NFC'), low = name.toLowerCase();
+      if (!name || /^(tên môn|ghi chú|mã môn)/i.test(name)) { status('err', '✗ Type the lecturer\'s name.'); return; }
+      if (SK.people.some((p) => p.toLowerCase() === low || full(p).toLowerCase() === low)) { status('err', `✗ ${name} is already in the matrix.`); return; }
+      SK.people.push(name); SK.courses.forEach((c) => c.score.push(null)); redraw(`${name} added as the last column. Fill in the scores.`);
+    });
+    const replace = (id) => !SK || !editCount() || armed(id, 'Loading replaces the matrix changes that are only in this browser. Click the same button again within 10 seconds to continue.');
+    on('skPull', () => { if (replace('skPull')) run(async () => { const j = await sheet('skills'); setSkills(j.rows, j.link); }); });
+    on('skCsv', () => { if (replace('skCsv')) $('skFile').click(); });
+    on('skFile', async (e) => { const f = e.target.files[0]; if (!f) return; try { setSkills(parseCsv(await f.text()), SK && SK.link); } catch (err) { status('err', '✗ Could not read this file: ' + err.message); } }, 'change');
+    on('skSave', () => save(`Ma_tran_ky_nang_${today()}.csv`, csv([['Mã môn học', 'Tên môn học (Tiếng Việt)'].concat(SK.people, 'Ghi chú')].concat(SK.courses.map((c) => [c.code, c.title].concat(c.score, c.note)))), 'text/csv;charset=utf-8'));
+    on('skPush', () => run(async () => {
+      const e = skillEdits(); if (!editCount()) { status('ok', '✓ Nothing to save: the matrix has no changes.'); return; }
+      const j = await sheet('saveSkills', e), n = j.conflicts.length;
+      setSkills(j.rows, j.link, `✓ ${j.saved} cell(s) saved to the Google Sheet.`);
+      if (n) status('warn', `${j.saved} cell(s) saved. ${n} not saved because someone changed them in the Sheet meanwhile; the Sheet's value is shown: ${j.conflicts.join('; ')}.`);
+    }));
   }
 
   // ---------- view ----------
@@ -283,9 +337,7 @@
     each('hcopy', (s) => change(`Class list copied from HK ${s}. Check lecturers, schedule and planned periods.`, () => { st.d.classes = norm(read(KEY(s), null) || seed(s)).classes.map((c) => cls(Object.assign({}, c, { id: uid(), start: '' }))); }));
     on('hcCode', (e) => { const t = courses()[e.target.value.trim().toUpperCase()]; if (t) $('hcTitle').value = t; $('hcSuggest').innerHTML = suggest(e.target.value); }, 'change');
     on('hcSuggest', (e) => { const b = e.target.closest('[data-pick]'); if (b) $('hcLect').value = b.dataset.pick; });
-    on('skPull', () => run(async () => { const j = await sheet('skills'); setSkills(j.rows, j.link); }));
-    on('skCsv', () => $('skFile').click());
-    on('skFile', async (e) => { const f = e.target.files[0]; if (!f) return; try { setSkills(parseCsv(await f.text()), SK && SK.link); } catch (err) { status('err', '✗ Could not read this file: ' + err.message); } }, 'change');
+    wireSkills(v, on);
     on('hcCancel', () => { st.edit = null; render(); });
     on('hcSave', () => {
       const c = cls({ id: st.edit.id, code: val('hcCode'), title: val('hcTitle'), group: val('hcGroup'), lecturer: val('hcLect'), day: val('hcDay'), time: val('hcTime'), room: val('hcRoom'), start: val('hcStart'), planned: val('hcPlan'), per: val('hcPer'), coef: val('hcCoef'), note: val('hcNote') });
@@ -313,7 +365,7 @@
     });
   }
   function init() {
-    SK = read('cmsSkills', null); open(st.sem); render();
+    SK = loadSkills(); open(st.sem); render();
     // Another tab of this site changed the same semester.
     window.addEventListener('storage', (e) => { if (e.key === KEY(st.sem) && !st.edit && !st.check) { open(st.sem); render(); } });
   }
