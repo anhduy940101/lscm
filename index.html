@@ -36,7 +36,7 @@
   td.small { white-space:nowrap; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 14px; }
   label { display:block; font-size:13px; color:var(--muted); margin-bottom:3px; }
-  input[type=text], select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  input[type=text], input[type=number], input[type=date], select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
   textarea { min-height:70px; resize:vertical; }
   .row-edit textarea { min-height:60px; font-size:13px; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
@@ -101,7 +101,7 @@
 <header>
   <h1>Course Management System – Logistics &amp; Supply Chain Management</h1>
   <p>Course syllabi for 2026 and later years: CLO – PLO – PI alignment, revision flags, change requests (BM10 / BM11) under QT-CNCT08/25/HSU ver3, HD–F rubrics, and sending course packs to lecturers.</p>
-  <nav class="topnav"><button class="tn on" data-view="courses">Courses &amp; alignment</button><button class="tn" data-view="originals">Syllabi in force</button><button class="tn" data-view="forms">Change requests (BM10 / BM11)</button><button class="tn" data-view="rubrics">Rubrics (HD – F)</button><button class="tn" data-view="docs">Course documents</button><button class="tn" data-view="send">Send to lecturers</button></nav>
+  <nav class="topnav"><button class="tn on" data-view="courses">Courses &amp; alignment</button><button class="tn" data-view="originals">Syllabi in force</button><button class="tn" data-view="forms">Change requests (BM10 / BM11)</button><button class="tn" data-view="rubrics">Rubrics (HD – F)</button><button class="tn" data-view="docs">Course documents</button><button class="tn" data-view="send">Send to lecturers</button><button class="tn" data-view="hours">Teaching hours (Giờ giảng)</button></nav>
 </header>
 <main>
   <div class="err" id="err"></div>
@@ -216,6 +216,7 @@
   <div id="viewRubrics" class="hidden"></div>
   <div id="viewDocs" class="hidden"></div>
   <div id="viewSend" class="hidden"></div>
+  <div id="viewHours" class="hidden"></div>
 </main>
 <footer>Course Management System · Logistics and Supply Chain Management Programme · Faculty of Logistics – International Trade, Hoa Sen University</footer>
 <div id="printArea"></div>
@@ -235,11 +236,12 @@
 <script src="send.js"></script>
 <script src="docs.js"></script>
 <script src="originals.js"></script>
+<script src="hours.js"></script>
 <script>
   (function () {
     function go(v) {
       document.querySelectorAll('.tn').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
-      var V = { courses: 'viewCourses', originals: 'viewOriginals', forms: 'viewForms', rubrics: 'viewRubrics', docs: 'viewDocs', send: 'viewSend' };
+      var V = { courses: 'viewCourses', originals: 'viewOriginals', forms: 'viewForms', rubrics: 'viewRubrics', docs: 'viewDocs', send: 'viewSend', hours: 'viewHours' };
       Object.keys(V).forEach(function (k) { document.getElementById(V[k]).classList.toggle('hidden', v !== k); });
       window.scrollTo(0, 0);
     }
@@ -248,6 +250,7 @@
     window.CMS.init();
     try { window.Originals.init(); } catch (e) { console.error(e); }
     try { window.Rubrics.init(); window.Sender.init(); window.Docs.init(); } catch (e) { console.error(e); }
+    try { window.Hours.init(); } catch (e) { console.error(e); }
   })();
 </script>
 </body>
